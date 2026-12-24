@@ -1056,7 +1056,7 @@
         el('div', { className: 'nuance-box', style: 'margin-top: 14px; margin-bottom: 0;' }, [
           el('span', { className: 'nuance-title', text: '🔒 보안 안내' }),
           document.createTextNode(
-            '동기화 코드는 SHA-256으로 해시되어 저장되며, Gemini/OpenAI API 키는 보안을 위해 클라우드에 올리지 않고 각 기기에만 보관합니다.'
+            '동기화 코드는 SHA-256으로 해시되어 저장되며, API 키는 동기화 코드 기반 AES-GCM으로 종단간 암호화되어 모든 기기에 안전하게 자동 연동됩니다.'
           ),
         ])
       );
@@ -1116,8 +1116,8 @@
         id: 'ai-provider-select',
       },
       [
-        el('option', { value: 'gemini-aistudio', text: 'Gemini AI Studio (AIza... 키)', selected: currentProvider === 'gemini-aistudio' }),
-        el('option', { value: 'gemini-vertex-express', text: 'Gemini Vertex Express (AQ.... 키)', selected: currentProvider === 'gemini-vertex-express' }),
+        el('option', { value: 'gemini-aistudio', text: 'Gemini AI Studio (AQ. / AIza 키 · 권장)', selected: currentProvider === 'gemini-aistudio' }),
+        el('option', { value: 'gemini-vertex-express', text: 'Gemini Vertex Express (클라우드 전용)', selected: currentProvider === 'gemini-vertex-express' }),
         el('option', { value: 'openai-compat', text: 'OpenAI 호환 엔드포인트 (직접 입력)', selected: currentProvider === 'openai-compat' }),
       ]
     );
@@ -1144,19 +1144,19 @@
       type: 'text',
       className: 'text-input',
       id: 'ai-model-input',
-      placeholder: currentProvider === 'openai-compat' ? 'gpt-4o-mini' : 'gemini-2.5-flash-lite',
-      value: settings.aiModel || (currentProvider === 'openai-compat' ? '' : 'gemini-2.5-flash-lite'),
+      placeholder: currentProvider === 'openai-compat' ? 'gpt-4o-mini' : 'gemini-3.5-flash-lite',
+      value: settings.aiModel || (currentProvider === 'openai-compat' ? '' : 'gemini-3.5-flash-lite'),
     });
     const keyInput = el('input', {
       type: 'password',
       className: 'text-input',
       id: 'ai-key-input',
-      placeholder: 'API Key (이 기기 localStorage에만 저장)',
+      placeholder: 'API Key (동기화 시 AES-GCM 암호화 연동)',
       value: settings.aiApiKey || '',
     });
     const keyHint = el('p', {
       className: 'form-hint',
-      text: '보안을 위해 클라우드 기기 연동에는 API 키가 전송되지 않습니다.',
+      text: '기기 연동이 켜져 있으면 동기화 코드로 종단간 암호화되어 다른 기기에도 자동 적용됩니다.',
     });
 
     providerSelect.addEventListener('change', () => {
@@ -1168,23 +1168,21 @@
       } else {
         endpointInput.placeholder = '비워두면 자동 설정됩니다';
         endpointHint.textContent = 'Gemini 프리셋은 엔드포인트를 비워두면 모델명에 맞춰 자동으로 채워집니다.';
-        modelInput.placeholder = 'gemini-2.5-flash-lite';
-        if (!modelInput.value.trim() || modelInput.value.trim() === 'gpt-4o-mini') {
-          modelInput.value = 'gemini-2.5-flash-lite';
+        modelInput.placeholder = 'gemini-3.5-flash-lite';
+        if (!modelInput.value.trim() || modelInput.value.trim() === 'gpt-4o-mini' || /^gemini-2\.5-flash/.test(modelInput.value.trim())) {
+          modelInput.value = 'gemini-3.5-flash-lite';
         }
       }
     });
 
     keyInput.addEventListener('input', () => {
       const v = keyInput.value.trim();
-      if (v.startsWith('AQ.') && providerSelect.value !== 'gemini-vertex-express') {
-        providerSelect.value = 'gemini-vertex-express';
-        providerSelect.dispatchEvent(new Event('change'));
-        keyHint.textContent = 'AQ. 키가 감지되어 Gemini Vertex Express로 자동 선택했어요.';
-      } else if (v.startsWith('AIza') && providerSelect.value !== 'gemini-aistudio') {
-        providerSelect.value = 'gemini-aistudio';
-        providerSelect.dispatchEvent(new Event('change'));
-        keyHint.textContent = 'AIza 키가 감지되어 Gemini AI Studio로 자동 선택했어요.';
+      if (v.startsWith('AQ.') || v.startsWith('AIza')) {
+        if (providerSelect.value !== 'gemini-aistudio') {
+          providerSelect.value = 'gemini-aistudio';
+          providerSelect.dispatchEvent(new Event('change'));
+        }
+        keyHint.textContent = 'Gemini 키가 감지되어 AI Studio (gemini-3.5-flash-lite)로 자동 설정했어요.';
       }
     });
 

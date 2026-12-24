@@ -42,7 +42,7 @@
         aiProvider: 'gemini-aistudio', // 'gemini-aistudio' | 'gemini-vertex-express' | 'openai-compat'
         aiEndpoint: '',
         aiApiKey: '',
-        aiModel: '',
+        aiModel: 'gemini-3.5-flash-lite',
         aiTimeoutMs: 5000,
       },
     };
@@ -74,8 +74,14 @@
       def.settings,
       parsed.settings && typeof parsed.settings === 'object' ? parsed.settings : {}
     );
-    if (!settings.aiProvider) {
+    if (!settings.aiProvider || settings.aiProvider === 'gemini-vertex-express') {
       settings.aiProvider = 'gemini-aistudio';
+    }
+    if (!settings.aiModel || /^gemini-2\.5-flash/.test(settings.aiModel)) {
+      settings.aiModel = settings.aiProvider === 'openai-compat' ? 'gpt-4o-mini' : 'gemini-3.5-flash-lite';
+    }
+    if (settings.aiEndpoint && settings.aiEndpoint.includes('aiplatform.googleapis.com')) {
+      settings.aiEndpoint = '';
     }
     return {
       version: 1,

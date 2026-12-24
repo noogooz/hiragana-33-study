@@ -4,6 +4,7 @@
   const FIREBASE_CONFIG = {
     apiKey: 'AIzaSyDGuiJZibtA6GE911WzO-TzJrtpgqrZJFo',
     authDomain: 'hiragana-33-noogooz.firebaseapp.com',
+    databaseURL: 'https://hiragana-33-noogooz-default-rtdb.asia-southeast1.firebasedatabase.app',
     projectId: 'hiragana-33-noogooz',
     storageBucket: 'hiragana-33-noogooz.firebasestorage.app',
     messagingSenderId: '573395024316',
@@ -26,15 +27,39 @@
     return `KANA-${part1}-${part2}`;
   }
 
+  function getSubtle() {
+    if (typeof crypto !== 'undefined' && crypto.subtle) return crypto.subtle;
+    return null;
+  }
+
+  function bytesToBase64(bytes) {
+    if (typeof btoa === 'function') {
+      let binary = '';
+      for (let i = 0; i < bytes.length; i++) binary += String.fromCharCode(bytes[i]);
+      return btoa(binary);
+    }
+    return Buffer.from(bytes).toString('base64');
+  }
+
+  function base64ToBytes(b64) {
+    if (typeof atob === 'function') {
+      const binary = atob(b64);
+      const out = new Uint8Array(binary.length);
+      for (let i = 0; i < binary.length; i++) out[i] = binary.charCodeAt(i);
+      return out;
+    }
+    return new Uint8Array(Buffer.from(b64, 'base64'));
+  }
+
   async function hashSyncCode(code) {
     const normalized = normalizeSyncCode(code).toLowerCase();
-    if (typeof crypto !== 'undefined' && crypto.subtle && typeof TextEncoder !== 'undefined') {
+    const subtle = getSubtle();
+    if (subtle && typeof TextEncoder !== 'undefined') {
       const data = new TextEncoder().encode(`kana33-sync-v1:${normalized}`);
-      const digest = await crypto.subtle.digest('SHA-256', data);
+      const digest = await subtle.digest('SHA-256', data);
       const bytes = Array.from(new Uint8Array(digest));
       return bytes.map((b) => b.toString(16).padStart(2, '0')).join('');
     }
-    // 비보안 컨텍스트(file:// 등) 폴백 64자 hex 생성
     let h1 = 0xdeadbeef ^ normalized.length;
     let h2 = 0x41c6ce57 ^ normalized.length;
     for (let i = 0; i < normalized.length; i++) {
@@ -51,6 +76,51 @@
     return hex.slice(0, 64);
   }
 
+  async function deriveAesKey(syncCode) {
+    const subtle = getSubtle();
+    if (!subtle || typeof TextEncoder === 'undefined') return null;
+    const normalized = normalizeSyncCode(syncCode).toLowerCase();
+    const rawMaterial = new TextEncoder().encode(`kana33-aes-v1:${normalized}`);
+    const hash = await subtle.digest('SHA-256', rawMaterial);
+    return subtle.importKey('raw', hash, { name: 'AES-GCM' }, false, ['encrypt', 'decrypt']);
+  }
+
+  async function encryptSecretWithCode(plain, syncCode) {
+    const text = String(plain || '').trim();
+    if (!text) return '';
+    const subtle = getSubtle();
+    const key = await deriveAesKey(syncCode);
+    if (!subtle || !key || typeof crypto === 'undefined' || !crypto.getRandomValues) {
+      return '';
+    }
+    const iv = new Uint8Array(12);
+    crypto.getRandomValues(iv);
+    const encoded = new TextEncoder().encode(text);
+    const cipherBuf = await subtle.encrypt({ name: 'AES-GCM', iv }, key, encoded);
+    const cipherBytes = new Uint8Array(cipherBuf);
+    const combined = new Uint8Array(iv.length + cipherBytes.length);
+    combined.set(iv, 0);
+    combined.set(cipherBytes, iv.length);
+    return bytesToBase64(combined);
+  }
+
+  async function decryptSecretWithCode(cipherB64, syncCode) {
+    if (!cipherB64 || typeof cipherB64 !== 'string') return '';
+    const subtle = getSubtle();
+    const key = await deriveAesKey(syncCode);
+    if (!subtle || !key) return '';
+    try {
+      const combined = base64ToBytes(cipherB64);
+      if (combined.length <= 12) return '';
+      const iv = combined.slice(0, 12);
+      const data = combined.slice(12);
+      const plainBuf = await subtle.decrypt({ name: 'AES-GCM', iv }, key, data);
+      return new TextDecoder().decode(plainBuf);
+    } catch (_) {
+      return '';
+    }
+  }
+
   function getSyncLink(code) {
     if (typeof window === 'undefined' || !window.location) return '';
     const clean = normalizeSyncCode(code);
@@ -60,23 +130,24 @@
     return url.toString();
   }
 
-  function initFirestore() {
-    if (typeof firebase === 'undefined' || typeof firebase.firestore !== 'function') {
+  function initDatabase() {
+    if (typeof firebase === 'undefined' || typeof firebase.database !== 'function') {
       return null;
     }
     if (!firebase.apps || firebase.apps.length === 0) {
       firebase.initializeApp(FIREBASE_CONFIG);
     }
-    return firebase.firestore();
+    return firebase.database();
   }
 
   function createSyncManager(store, onStatusChange, onRemoteApplied) {
     let db = null;
-    let unsubscribeSnapshot = null;
+    let activeRef = null;
+    let activeValueHandler = null;
     let pushTimer = null;
-    let activeDocRef = null;
     let activeCode = '';
     let unsubscribeStore = null;
+    let lastPushedAt = 0;
 
     let status = {
       state: 'disconnected', // 'disconnected' | 'connecting' | 'synced' | 'syncing' | 'error'
@@ -101,49 +172,58 @@
         clearTimeout(pushTimer);
         pushTimer = null;
       }
-      if (unsubscribeSnapshot) {
+      if (activeRef && activeValueHandler) {
         try {
-          unsubscribeSnapshot();
+          activeRef.off('value', activeValueHandler);
         } catch (_) {
           // ignore
         }
-        unsubscribeSnapshot = null;
       }
       if (unsubscribeStore) {
         unsubscribeStore();
         unsubscribeStore = null;
       }
-      activeDocRef = null;
+      activeRef = null;
+      activeValueHandler = null;
       activeCode = '';
+      lastPushedAt = 0;
     }
 
-    function describeFirestoreError(err) {
-      const code = err && err.code ? String(err.code) : '';
-      if (code === 'permission-denied') {
-        return 'Firestore 권한 오류 (데이터베이스 규칙/활성화 상태를 확인해 주세요)';
+    function describeDatabaseError(err) {
+      const code = err && err.code ? String(err.code).toLowerCase() : '';
+      if (code.includes('permission')) {
+        return '데이터베이스 권한 오류 (규칙/동기화 코드를 확인해 주세요)';
       }
-      if (code === 'unavailable' || code === 'failed-precondition') {
+      if (code.includes('network') || code.includes('unavailable')) {
         return '클라우드 서버에 잠시 연결할 수 없어요. 오프라인 로컬 저장은 계속됩니다.';
-      }
-      if (code === 'not-found') {
-        return 'Firestore 데이터베이스가 아직 생성되지 않았어요.';
       }
       return err && err.message ? `동기화 오류: ${err.message}` : '동기화 연결에 실패했어요.';
     }
 
-    async function pushNow() {
-      if (!activeDocRef) return { ok: false, reason: 'disconnected' };
+    async function buildEnvelope() {
       const st = store.getState();
       const updatedAt = st.updatedAt || Date.now();
       const payload = store.exportCloudPayload();
+      const localKey = (st.settings && st.settings.aiApiKey) || '';
+      const envelope = {
+        version: 1,
+        updatedAt,
+        payload,
+      };
+      if (localKey && activeCode) {
+        const encryptedAiKey = await encryptSecretWithCode(localKey, activeCode);
+        if (encryptedAiKey) envelope.encryptedAiKey = encryptedAiKey;
+      }
+      return envelope;
+    }
 
+    async function pushNow() {
+      if (!activeRef) return { ok: false, reason: 'disconnected' };
       emitStatus({ state: 'syncing', message: '클라우드에 저장하는 중...' });
       try {
-        await activeDocRef.set({
-          version: 1,
-          updatedAt,
-          payload,
-        });
+        const envelope = await buildEnvelope();
+        lastPushedAt = envelope.updatedAt;
+        await activeRef.set(envelope);
         emitStatus({
           state: 'synced',
           code: activeCode,
@@ -154,14 +234,14 @@
       } catch (err) {
         emitStatus({
           state: 'error',
-          message: describeFirestoreError(err),
+          message: describeDatabaseError(err),
         });
         return { ok: false, reason: err && err.code ? err.code : 'error' };
       }
     }
 
     function schedulePush() {
-      if (!activeDocRef) return;
+      if (!activeRef) return;
       if (pushTimer) clearTimeout(pushTimer);
       pushTimer = setTimeout(() => {
         pushTimer = null;
@@ -181,7 +261,7 @@
 
       teardownListener();
       if (!db) {
-        db = initFirestore();
+        db = initDatabase();
       }
       if (!db) {
         emitStatus({
@@ -200,26 +280,43 @@
 
       try {
         const docId = await hashSyncCode(code);
-        const docRef = db.collection(COLLECTION_NAME).doc(docId);
-        activeDocRef = docRef;
+        const ref = db.ref(`${COLLECTION_NAME}/${docId}`);
+        activeRef = ref;
 
         store.updateSettings({ syncCode: code }, { silent: true, skipTimestamp: true });
 
-        const snap = await docRef.get();
-        if (snap.exists) {
-          const data = snap.data() || {};
-          store.mergeInitialCloudPayload(data.payload, data.updatedAt);
+        const snap = await ref.once('value');
+        const existing = snap.val();
+        if (existing && existing.payload) {
+          // 기존 로컬 기록과 원격 기록을 손실 없이 병합
+          store.mergeInitialCloudPayload(existing.payload, existing.updatedAt);
+
+          // 원격에 E2E 암호화된 AI 키가 있고 로컬에 키가 없으면 복호화해 자동 적용
+          const curSettings = store.getState().settings;
+          if (existing.encryptedAiKey && !curSettings.aiApiKey) {
+            const decryptedKey = await decryptSecretWithCode(existing.encryptedAiKey, code);
+            if (decryptedKey) {
+              store.updateSettings(
+                {
+                  aiApiKey: decryptedKey,
+                  aiEnabled: true,
+                  aiProvider: existing.payload.settings?.aiProvider || 'gemini-aistudio',
+                  aiModel: existing.payload.settings?.aiModel || 'gemini-3.5-flash-lite',
+                },
+                { silent: true, skipTimestamp: true }
+              );
+            }
+          }
+
           if (typeof onRemoteApplied === 'function') {
             onRemoteApplied();
           }
         }
 
-        // 병합된 최신 상태를 클라우드에 저장해 다른 기기와 일치시킴
-        await docRef.set({
-          version: 1,
-          updatedAt: store.getState().updatedAt || Date.now(),
-          payload: store.exportCloudPayload(),
-        });
+        // 병합된 최신 상태를 클라우드에 저장
+        const envelope = await buildEnvelope();
+        lastPushedAt = envelope.updatedAt;
+        await ref.set(envelope);
 
         // 로컬 변경 감지 시 자동 디바운스 업로드
         unsubscribeStore = store.onChange(() => {
@@ -227,43 +324,50 @@
         });
 
         // 원격 실시간 변경 감지
-        unsubscribeSnapshot = docRef.onSnapshot(
-          (liveSnap) => {
-            if (!liveSnap.exists || liveSnap.metadata.hasPendingWrites) return;
-            const liveData = liveSnap.data() || {};
-            const changed = store.applyRemoteCloudPayload(liveData.payload, liveData.updatedAt);
-            if (changed) {
-              emitStatus({
-                state: 'synced',
-                code: activeCode,
-                lastSyncedAt: Date.now(),
-                message: '다른 기기의 학습 기록을 자동으로 불러왔어요!',
-              });
-              if (typeof onRemoteApplied === 'function') {
-                onRemoteApplied();
-              }
+        activeValueHandler = async (liveSnap) => {
+          const liveData = liveSnap.val();
+          if (!liveData || !liveData.payload) return;
+          if (liveData.updatedAt && liveData.updatedAt === lastPushedAt) return;
+
+          const changed = store.applyRemoteCloudPayload(liveData.payload, liveData.updatedAt);
+          if (liveData.encryptedAiKey) {
+            const decryptedKey = await decryptSecretWithCode(liveData.encryptedAiKey, code);
+            if (decryptedKey && decryptedKey !== store.getState().settings.aiApiKey) {
+              store.updateSettings({ aiApiKey: decryptedKey }, { silent: true, skipTimestamp: true });
             }
-          },
-          (err) => {
-            emitStatus({
-              state: 'error',
-              message: describeFirestoreError(err),
-            });
           }
-        );
+          if (changed) {
+            emitStatus({
+              state: 'synced',
+              code: activeCode,
+              lastSyncedAt: Date.now(),
+              message: '다른 기기의 학습 기록을 자동으로 불러왔어요!',
+            });
+            if (typeof onRemoteApplied === 'function') {
+              onRemoteApplied();
+            }
+          }
+        };
+
+        ref.on('value', activeValueHandler, (err) => {
+          emitStatus({
+            state: 'error',
+            message: describeDatabaseError(err),
+          });
+        });
 
         emitStatus({
           state: 'synced',
           code: activeCode,
           lastSyncedAt: Date.now(),
-          message: '실시간 동기화 중 (모든 기기 자동 반영)',
+          message: '실시간 동기화 중 (학습 기록 + AI 설정 자동 연동)',
         });
         return { ok: true, code };
       } catch (err) {
         teardownListener();
         emitStatus({
           state: 'error',
-          message: describeFirestoreError(err),
+          message: describeDatabaseError(err),
         });
         return { ok: false, reason: err && err.code ? err.code : 'error' };
       }
@@ -297,6 +401,8 @@
     normalizeSyncCode,
     generateSyncCode,
     hashSyncCode,
+    encryptSecretWithCode,
+    decryptSecretWithCode,
     getSyncLink,
     createSyncManager,
   };

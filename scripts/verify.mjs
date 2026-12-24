@@ -9,6 +9,7 @@ const corpus = require('../js/corpus.js');
 const storageMod = require('../js/storage.js');
 const generatorMod = require('../js/generator.js');
 const speechMod = require('../js/speech.js');
+const syncMod = require('../js/sync.js');
 
 const EXPECTED_BASIC = ['あ', 'い', 'お', 'か', 'く', 'こ', 'し', 'す', 'せ', 'と', 'な', 'に', 'は', 'ひ', 'へ', 'ほ', 'ま', 'み', 'も', 'や', 'れ', 'ん'];
 const EXPECTED_DAKUTEN = ['げ', 'ご', 'ざ', 'じ', 'ず', 'ぜ', 'だ', 'で', 'ば', 'び', 'べ'];
@@ -312,7 +313,20 @@ assert.equal(geminiNormalized[0].jp, 'おみせ へ いく');
   assert.equal(syncStore.getWrongNotes().length, 0);
   assert.equal(syncStore.getState().settings.aiApiKey, 'AIzaSECRET_LOCAL_ONLY');
 }
-console.log('✅ 5-3. Gemini 네이티브 파싱 & 클라우드 동기화 병합·보안 검증 통과');
+
+// AES-GCM API 키 종단간 암호화/복호화 왕복 테스트
+{
+  const testCode = 'KANA-AB12-CD34';
+  const sampleSecret = 'TEST_SECRET_KEY_1234567890';
+  const cipher = await syncMod.encryptSecretWithCode(sampleSecret, testCode);
+  assert.ok(cipher && cipher.length > 20, '암호문이 생성되어야 함');
+  assert.equal(cipher.includes(sampleSecret), false, '암호문에 평문 키가 노출되면 안 됨');
+  const decrypted = await syncMod.decryptSecretWithCode(cipher, testCode);
+  assert.equal(decrypted, sampleSecret, '같은 코드로 복호화 시 원본과 일치해야 함');
+  const wrongDecrypted = await syncMod.decryptSecretWithCode(cipher, 'KANA-WRNG-CODE');
+  assert.equal(wrongDecrypted, '', '다른 코드로 복호화 시 실패해야 함');
+}
+console.log('✅ 5-3. Gemini 네이티브 파싱 & 클라우드 동기화 병합·AES-GCM 암호화 검증 통과');
 
 // AI 타임아웃 / AbortController 폴백 테스트
 store.updateSettings({

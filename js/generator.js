@@ -505,10 +505,10 @@
       const systemPrompt =
         'Return strictly valid JSON {"items":[{"jp":"...","readingKo":"...","meaningKo":"...","toneTag":"존댓말|반말/친한 형·친구|중립/공통","situationTag":"...","nuanceNote":"...","tokens":[{"jp":"...","readingKo":"...","meaningKo":"...","pos":"명사|조사|형용사|표현"}]}]} with natural Japanese daily conversation using ONLY these hiragana characters (no kanji, no katakana, no small kana, no handakuten): ' +
         allowedList;
-      const userPrompt = `Generate 3 natural ${level === 'all' ? 'beginner' : level} Japanese sentences in JSON. Mark particle は pronunciation as 와 in Korean readingKo and tokens.`;
+      const userPrompt = `Generate 6 natural ${level === 'all' ? 'beginner' : level} Japanese sentences in JSON. Mark particle は pronunciation as 와 in Korean readingKo and tokens.`;
 
       if (provider === 'gemini-vertex-express' || provider === 'gemini-aistudio') {
-        const model = String(settings.aiModel || 'gemini-2.5-flash-lite').trim() || 'gemini-2.5-flash-lite';
+        const model = String(settings.aiModel || 'gemini-3.5-flash-lite').trim() || 'gemini-3.5-flash-lite';
         const defaultUrl =
           provider === 'gemini-vertex-express'
             ? `https://aiplatform.googleapis.com/v1/publishers/google/models/${encodeURIComponent(model)}:generateContent`
