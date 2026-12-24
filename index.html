@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="description" content="배운 히라가나 33자만으로 일상 회화 읽기·발음·뜻을 연습하는 인터랙티브 학습 웹 앱" />
+  <title>히라가나 33 일상 회화</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=Noto+Sans+KR:wght@400;500;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- 상단 헤더 -->
+    <header class="app-header">
+      <div class="header-inner">
+        <div class="brand-group">
+          <div class="brand-mark" aria-hidden="true">あ</div>
+          <div class="brand-text">
+            <h1 class="brand-title">히라가나 33 일상 회화</h1>
+            <p class="brand-subtitle">배운 글자만으로 바로 읽고 말하기</p>
+          </div>
+        </div>
+
+        <!-- PC 상단 탭 네비게이션 -->
+        <nav class="top-nav" aria-label="메인 메뉴">
+          <button type="button" class="nav-tab is-active" data-tab="quiz">
+            <span>퀴즈 학습</span>
+          </button>
+          <button type="button" class="nav-tab" data-tab="wrong">
+            <span>오답 노트</span>
+            <span class="nav-badge" id="nav-wrong-count" hidden>0</span>
+          </button>
+          <button type="button" class="nav-tab" data-tab="bookmarks">
+            <span>즐겨찾기</span>
+            <span class="nav-badge is-subtle" id="nav-bookmark-count" hidden>0</span>
+          </button>
+          <button type="button" class="nav-tab" data-tab="chart">
+            <span id="nav-chart-label">배운 글자표 (33)</span>
+          </button>
+        </nav>
+
+        <div class="header-actions">
+          <button type="button" class="charset-pill" id="btn-open-charset" title="허용 문자셋 시뮬레이터 열기">
+            <span class="charset-dot" aria-hidden="true"></span>
+            <span id="header-charset-label">33자 엄격</span>
+          </button>
+          <button type="button" class="icon-btn" id="btn-open-settings" aria-label="설정 열기" title="설정 (문자셋 해금 / AI 확장)">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="3"></circle>
+              <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c0 .66.39 1.26 1 1.51.32.13.66.2 1 .2H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- 학습 진행도 요약 바 -->
+    <section class="summary-strip" aria-label="학습 진행 요약">
+      <div class="summary-inner" id="summary-bar"></div>
+    </section>
+
+    <!-- 메인 콘텐츠 -->
+    <main class="app-main">
+      <!-- 1. 퀴즈 학습 뷰 -->
+      <section id="view-quiz" class="view is-active" aria-label="퀴즈 학습"></section>
+
+      <!-- 2. 오답 노트 뷰 -->
+      <section id="view-wrong" class="view" aria-label="오답 노트" hidden></section>
+
+      <!-- 3. 즐겨찾기 뷰 -->
+      <section id="view-bookmarks" class="view" aria-label="즐겨찾기" hidden></section>
+
+      <!-- 4. 배운 글자표 뷰 -->
+      <section id="view-chart" class="view" aria-label="배운 글자표" hidden></section>
+    </main>
+
+    <!-- 모바일 하단 고정 네비게이션 -->
+    <nav class="bottom-nav" aria-label="모바일 메인 메뉴">
+      <button type="button" class="bottom-tab is-active" data-tab="quiz">
+        <span class="tab-icon" aria-hidden="true">✎</span>
+        <span class="tab-label">퀴즈</span>
+      </button>
+      <button type="button" class="bottom-tab" data-tab="wrong">
+        <span class="tab-icon" aria-hidden="true">↺</span>
+        <span class="tab-label">오답</span>
+        <span class="bottom-badge" id="mobile-wrong-count" hidden>0</span>
+      </button>
+      <button type="button" class="bottom-tab" data-tab="bookmarks">
+        <span class="tab-icon" aria-hidden="true">★</span>
+        <span class="tab-label">즐겨찾기</span>
+      </button>
+      <button type="button" class="bottom-tab" data-tab="chart">
+        <span class="tab-icon" aria-hidden="true">あ</span>
+        <span class="tab-label">글자표</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- 설정 모달 (33자 해금 시뮬레이터 & AI 확장) -->
+  <div class="modal-backdrop" id="settings-modal" hidden>
+    <div class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="settings-modal-title">
+      <div class="modal-header">
+        <h2 id="settings-modal-title" class="modal-title">학습 설정</h2>
+        <button type="button" class="icon-btn" id="btn-close-settings" aria-label="설정 닫기">✕</button>
+      </div>
+      <div class="modal-tabs" role="tablist">
+        <button type="button" class="modal-tab is-active" role="tab" data-modal-tab="charset">33자 해금 시뮬레이터</button>
+        <button type="button" class="modal-tab" role="tab" data-modal-tab="ai">AI 확장 설정</button>
+      </div>
+      <div class="modal-body" id="settings-modal-body"></div>
+    </div>
+  </div>
+
+  <!-- 토스트 알림 -->
+  <div class="toast-container" id="toast-container" aria-live="polite"></div>
+
+  <!-- 스크립트 (file:// 및 로컬 서버 양쪽 호환을 위한 defer 순서 로드) -->
+  <script src="js/charset.js" defer></script>
+  <script src="js/corpus.js" defer></script>
+  <script src="js/storage.js" defer></script>
+  <script src="js/speech.js" defer></script>
+  <script src="js/generator.js" defer></script>
+  <script src="js/ui.js" defer></script>
+  <script src="js/app.js" defer></script>
+</body>
+</html>

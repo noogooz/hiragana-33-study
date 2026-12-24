@@ -1,0 +1,252 @@
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import path from 'node:path';
+import { createRequire } from 'node:module';
+
+const require = createRequire(import.meta.url);
+const charset = require('../js/charset.js');
+const corpus = require('../js/corpus.js');
+const storageMod = require('../js/storage.js');
+const generatorMod = require('../js/generator.js');
+const speechMod = require('../js/speech.js');
+
+const EXPECTED_BASIC = ['あ', 'い', 'お', 'か', 'く', 'こ', 'し', 'す', 'せ', 'と', 'な', 'に', 'は', 'ひ', 'へ', 'ほ', 'ま', 'み', 'も', 'や', 'れ', 'ん'];
+const EXPECTED_DAKUTEN = ['げ', 'ご', 'ざ', 'じ', 'ず', 'ぜ', 'だ', 'で', 'ば', 'び', 'べ'];
+
+// 1. 33자 정확한 구성 검증
+assert.equal(charset.BASIC_22.length, 22, '기본음은 22자여야 합니다.');
+assert.equal(charset.DAKUTEN_11.length, 11, '탁음은 11자여야 합니다.');
+assert.equal(charset.ALLOWED_33_CHARS.length, 33, '총 허용 히라가나는 33자여야 합니다.');
+assert.deepEqual(charset.BASIC_22.map((x) => x.char), EXPECTED_BASIC);
+assert.deepEqual(charset.DAKUTEN_11.map((x) => x.char), EXPECTED_DAKUTEN);
+console.log('✅ 1. 33자 문자셋 구성 정확 (기본음 22 + 탁음 11 = 33)');
+
+// 2. isStrictlyAllowed33 단위 테스트
+const mustPass = ['おやすみ', 'こんばんは', 'これ は なん です か', 'にほん へ いく', 'はは は いま おみせ に います'];
+for (const s of mustPass) {
+  assert.equal(charset.isStrictlyAllowed33(s), true, `허용되어야 할 문자열이 차단됨: ${s}`);
+}
+const mustFail = [
+  '',
+  '   ',
+  'おはよう', // う
+  'ありがとう', // り, が, う
+  'また あした ね', // た, ね
+  'おみず を ください', // を, さ
+  'アイスクリーム', // 가타카나
+  '日本語', // 한자
+  'ぱぴぷぺぽ', // 반탁음
+  'きゃ', // 요음
+  'きって', // 촉음
+  'hello', // 영문
+  '{"jp":"おやすみ"}', // JSON
+];
+for (const s of mustFail) {
+  assert.equal(charset.isStrictlyAllowed33(s), false, `차단되어야 할 문자열이 통과됨: ${s}`);
+}
+console.log('✅ 2. isStrictlyAllowed33 긍정/부정 테스트 100% 통과');
+
+// 3. CORPUS_33 전수 검증
+const ids = new Set();
+const counts = { beginner: 0, intermediate: 0, advanced: 0 };
+for (const item of corpus.CORPUS_33) {
+  assert.ok(!ids.has(item.id), `중복 ID: ${item.id}`);
+  ids.add(item.id);
+  counts[item.level] += 1;
+
+  assert.equal(
+    charset.isStrictlyAllowed33(item.jp),
+    true,
+    `[CORPUS_33] jp 위반 (${item.id}): ${item.jp} -> ${charset.findDisallowedChars(item.jp).join(',')}`
+  );
+  assert.equal(
+    charset.isStrictlyAllowed33(item.jpCompact),
+    true,
+    `[CORPUS_33] jpCompact 위반 (${item.id}): ${item.jpCompact}`
+  );
+  assert.equal(item.jpCompact, charset.stripToCompact(item.jp), `jpCompact 불일치 (${item.id})`);
+
+  assert.ok(Array.isArray(item.tokens) && item.tokens.length > 0, `토큰 누락 (${item.id})`);
+  for (const t of item.tokens) {
+    assert.equal(
+      charset.isStrictlyAllowed33(t.jp),
+      true,
+      `[CORPUS_33] token 위반 (${item.id}): ${t.jp} -> ${charset.findDisallowedChars(t.jp).join(',')}`
+    );
+    if (t.pos === '조사' && t.jp === 'は') {
+      assert.equal(t.readingKo, '와', `조사 は 발음 누락 (${item.id})`);
+    }
+  }
+
+  // 문장 내 독립 조사 は가 있으면 readingKo에도 '와'가 있어야 함
+  if (item.jp.split(/\s+/).includes('は')) {
+    assert.ok(item.readingKo.includes('와'), `조사 は→와 표기 누락 (${item.id}): ${item.readingKo}`);
+  }
+
+  // 오답 보기 검증
+  assert.ok(item.distractorsReading.length >= 3, `발음 오답 3개 미만 (${item.id})`);
+  assert.ok(!item.distractorsReading.includes(item.readingKo), `발음 오답에 정답 포함 (${item.id})`);
+  assert.ok(new Set(item.distractorsReading).size === item.distractorsReading.length, `발음 오답 중복 (${item.id})`);
+
+  assert.ok(item.distractorsMeaning.length >= 3, `뜻 오답 3개 미만 (${item.id})`);
+  assert.ok(!item.distractorsMeaning.includes(item.meaningKo), `뜻 오답에 정답 포함 (${item.id})`);
+  assert.ok(new Set(item.distractorsMeaning).size === item.distractorsMeaning.length, `뜻 오답 중복 (${item.id})`);
+}
+console.log(`✅ 3. CORPUS_33 전수 검증 통과 (총 ${corpus.CORPUS_33.length}개: 초급 ${counts.beginner} / 중급 ${counts.intermediate} / 고급 ${counts.advanced})`);
+
+// 4. CORPUS_UNLOCKABLE 검증: 기본 33자에서 100% 차단, 전체 확장 문자셋에서 100% 통과 + 구조/조사/오답 검증
+const fullSet = new Set(charset.ALLOWED_33_CHARS.concat(charset.EXTRA_HIRAGANA.map((x) => x.char)));
+const extIds = new Set();
+for (const item of corpus.CORPUS_UNLOCKABLE) {
+  assert.ok(!extIds.has(item.id) && !ids.has(item.id), `중복 ID: ${item.id}`);
+  extIds.add(item.id);
+  assert.equal(
+    charset.isStrictlyAllowed33(item.jp),
+    false,
+    `해금용 문장이 기본 33자를 통과하면 안 됨 (${item.id}): ${item.jp}`
+  );
+  assert.equal(
+    charset.isAllowedByCharset(item.jp, fullSet),
+    true,
+    `해금용 문장이 전체 해금 시에도 통과 실패 (${item.id}): ${item.jp} -> ${charset.findDisallowedChars(item.jp, fullSet).join(',')}`
+  );
+  assert.equal(item.jpCompact, charset.stripToCompact(item.jp), `ext jpCompact 불일치 (${item.id})`);
+  assert.ok(Array.isArray(item.tokens) && item.tokens.length > 0, `ext 토큰 누락 (${item.id})`);
+  for (const t of item.tokens) {
+    assert.equal(
+      charset.isAllowedByCharset(t.jp, fullSet),
+      true,
+      `[CORPUS_UNLOCKABLE] token 위반 (${item.id}): ${t.jp} -> ${charset.findDisallowedChars(t.jp, fullSet).join(',')}`
+    );
+    if (t.pos === '조사' && t.jp === 'は') {
+      assert.equal(t.readingKo, '와', `ext 조사 は 발음 누락 (${item.id})`);
+    }
+    if (t.pos === '조사' && t.jp === 'へ') {
+      assert.equal(t.readingKo, '에', `ext 조사 へ 발음 누락 (${item.id})`);
+    }
+    if (t.pos === '조사' && t.jp === 'を') {
+      assert.equal(t.readingKo, '오', `ext 조사 を 발음 누락 (${item.id})`);
+    }
+  }
+  if (item.jp.split(/\s+/).includes('は')) {
+    assert.ok(item.readingKo.includes('와'), `ext 조사 は→와 표기 누락 (${item.id}): ${item.readingKo}`);
+  }
+  assert.ok(item.distractorsReading.length >= 3, `ext 발음 오답 3개 미만 (${item.id})`);
+  assert.ok(!item.distractorsReading.includes(item.readingKo), `ext 발음 오답에 정답 포함 (${item.id})`);
+  assert.ok(new Set(item.distractorsReading).size === item.distractorsReading.length, `ext 발음 오답 중복 (${item.id})`);
+  assert.ok(item.distractorsMeaning.length >= 3, `ext 뜻 오답 3개 미만 (${item.id})`);
+  assert.ok(!item.distractorsMeaning.includes(item.meaningKo), `ext 뜻 오답에 정답 포함 (${item.id})`);
+  assert.ok(new Set(item.distractorsMeaning).size === item.distractorsMeaning.length, `ext 뜻 오답 중복 (${item.id})`);
+}
+console.log(`✅ 4. CORPUS_UNLOCKABLE ${corpus.CORPUS_UNLOCKABLE.length}개 차단/해금/구조 검증 통과`);
+
+// 4-1. EXTRA_HIRAGANA 31자 전수 단독 해금 보장 및 우선 출제 검증
+assert.equal(charset.EXTRA_HIRAGANA.length, 31, '확장 히라가나는 31자여야 합니다.');
+for (const extra of charset.EXTRA_HIRAGANA) {
+  const testStore = storageMod.createStorage();
+  const testGen = generatorMod.createGenerator(testStore);
+  testStore.toggleCharsetChar(extra.char);
+  assert.equal(testStore.isStrict33Mode(), false, `${extra.char} 해금 후 커스텀 모드여야 합니다.`);
+
+  for (const lv of ['beginner', 'intermediate', 'advanced']) {
+    const unlockedForLevel = testGen.getUnlockedMatchingItems(lv);
+    assert.ok(
+      unlockedForLevel.length >= 1,
+      `'${extra.char}' 단독 해금 시 ${lv} 난이도 문장이 최소 1개 이상 열려야 합니다.`
+    );
+    const qSet = testGen.buildQuestionSet({ level: lv, mode: 'reading', count: 10 });
+    assert.equal(qSet.length, 10, `'${extra.char}'/${lv} 세트 길이 오류`);
+    const hasUnlockedChar = qSet.some(
+      (q) => q.item.jp.includes(extra.char) && Array.isArray(q.unlockedChars) && q.unlockedChars.includes(extra.char)
+    );
+    assert.equal(
+      hasUnlockedChar,
+      true,
+      `'${extra.char}' 단독 해금 후 ${lv} 10문제 세트에 해당 글자 문장이 포함되지 않았습니다.`
+    );
+  }
+}
+console.log('✅ 4-1. EXTRA_HIRAGANA 31자 전수 단독 해금(초/중/고 각 1개↑) 및 우선 출제 검증 통과');
+
+// 5. Storage / Generator / 0초 즉시 출제 / 중복 제외 / AI 필터링·타임아웃 폴백 검증
+const store = storageMod.createStorage();
+const gen = generatorMod.createGenerator(store);
+
+assert.equal(store.isStrict33Mode(), true);
+const t0 = Date.now();
+const set1 = gen.buildQuestionSet({ level: 'beginner', mode: 'mix', count: 10 });
+const set2 = gen.buildQuestionSet({ level: 'beginner', mode: 'reading', count: 10 });
+const elapsed = Date.now() - t0;
+
+assert.equal(set1.length, 10);
+assert.equal(set2.length, 10);
+assert.ok(elapsed < 100, `즉석 출제가 느림: ${elapsed}ms`);
+
+const set1Ids = new Set(set1.map((q) => q.item.id));
+assert.equal(set1Ids.size, 10, '한 세트 내 중복 출제 발생');
+const overlap = set2.filter((q) => set1Ids.has(q.item.id)).length;
+assert.equal(overlap, 0, `최근 출제 이력 제외 실패 (overlap=${overlap})`);
+
+for (const q of set2) {
+  assert.equal(q.choices.length, 4);
+  assert.equal(q.choices.filter((c) => c.isCorrect).length, 1);
+  assert.equal(charset.isStrictlyAllowed33(q.item.jp), true);
+}
+
+// 음성 인식 정답 매칭
+const beg02 = corpus.CORPUS_33.find((x) => x.id === 'beg-02');
+assert.equal(speechMod.evaluateSpeechAnswer('こんばんは', beg02).isCorrect, true);
+assert.equal(speechMod.evaluateSpeechAnswer('今晩は', beg02).isCorrect, true);
+assert.equal(speechMod.evaluateSpeechAnswer('콘반와', beg02).isCorrect, true);
+assert.equal(speechMod.evaluateSpeechAnswer('おはよう', beg02).isCorrect, false);
+
+// AI 응답 필터링 (금지 문자 및 코드 누출 차단)
+const normalized = gen.normalizeAiResponseItems(
+  {
+    items: [
+      {
+        jp: 'これ は いい です',
+        readingKo: '코레 와 이이 데스',
+        meaningKo: '이건 좋아요',
+        tokens: [{ jp: 'これ', readingKo: '코레', meaningKo: '이것', pos: '명사' }],
+      },
+      {
+        jp: 'ありがとう', // 금지 문자 포함
+        readingKo: '아리가토우',
+        meaningKo: '고마워',
+        tokens: [{ jp: 'ありがとう', readingKo: '아리가토우', meaningKo: '고마워', pos: '표현' }],
+      },
+      {
+        jp: 'おやすみ',
+        readingKo: '```json {"x":1}```', // 코드 누출
+        meaningKo: '잘 자',
+        tokens: [{ jp: 'おやすみ', readingKo: '오야스미', meaningKo: '잘 자', pos: '표현' }],
+      },
+    ],
+  },
+  'beginner',
+  charset.ALLOWED_33_SET,
+  true
+);
+assert.equal(normalized.length, 1, 'AI 응답 필터링이 정확히 1건만 통과시켜야 함');
+assert.equal(normalized[0].jp, 'これ は いい です');
+
+// AI 타임아웃 / AbortController 폴백 테스트
+store.updateSettings({
+  aiEnabled: true,
+  aiEndpoint: 'https://example.invalid/chat',
+  aiApiKey: 'test-key',
+  aiTimeoutMs: 3000,
+});
+const abortRes = await gen.prefetchAiInBackground('beginner', () => Promise.reject(Object.assign(new Error('aborted'), { name: 'AbortError' })));
+assert.equal(abortRes.ok, false);
+assert.equal(abortRes.reason, 'timeout');
+console.log(`✅ 5. 0초 즉석 출제(${elapsed}ms), 중복 제외, AI 필터링·AbortController 폴백 검증 통과`);
+
+// 6. JS 파일 내 안전하지 않은 innerHTML 사용 여부 확인
+for (const file of ['js/ui.js', 'js/app.js', 'js/generator.js']) {
+  const src = fs.readFileSync(path.resolve(process.cwd(), file), 'utf8');
+  assert.equal(/\binnerHTML\b|\bouterHTML\b|document\.write/.test(src), false, `${file}에 안전하지 않은 HTML 삽입이 있음`);
+}
+console.log('✅ 6. DOM 렌더링 안전성(innerHTML 미사용) 검증 통과');
+console.log('\n🎉 모든 자동 검증 항목을 통과했습니다!');
