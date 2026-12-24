@@ -74,6 +74,71 @@
     return new Set(unlockedList);
   }
 
+  function getFirstTokenKey(item) {
+    if (!item || typeof item.jp !== 'string') return '';
+    return item.jp.trim().split(/\s+/)[0] || '';
+  }
+
+  /**
+   * 한 세트 안에서 첫 어절과 상황 태그가 최대한 겹치지 않도록 분산 선발한다.
+   */
+  function pickDiverseItems(candidates, needed, existingItems) {
+    if (!Array.isArray(candidates) || needed <= 0) return [];
+    const shuffled = fisherYatesShuffle(candidates);
+    const chosen = [];
+    const chosenIds = new Set();
+    const usedFirstWords = new Set();
+    const usedSituations = new Set();
+
+    if (Array.isArray(existingItems)) {
+      for (const ex of existingItems) {
+        if (!ex) continue;
+        const fw = getFirstTokenKey(ex);
+        if (fw) usedFirstWords.add(fw);
+        if (ex.situationTag) usedSituations.add(ex.situationTag);
+      }
+    }
+
+    // Pass 1: 첫 어절 + 상황 태그 모두 안 겹치는 항목 우선
+    for (const item of shuffled) {
+      if (chosen.length >= needed) break;
+      const fw = getFirstTokenKey(item);
+      const sit = item.situationTag || '';
+      if (!usedFirstWords.has(fw) && (!sit || !usedSituations.has(sit))) {
+        chosen.push(item);
+        chosenIds.add(item.id);
+        if (fw) usedFirstWords.add(fw);
+        if (sit) usedSituations.add(sit);
+      }
+    }
+
+    // Pass 2: 첫 어절만 안 겹치는 항목 우선
+    if (chosen.length < needed) {
+      for (const item of shuffled) {
+        if (chosen.length >= needed) break;
+        if (chosenIds.has(item.id)) continue;
+        const fw = getFirstTokenKey(item);
+        if (!usedFirstWords.has(fw)) {
+          chosen.push(item);
+          chosenIds.add(item.id);
+          if (fw) usedFirstWords.add(fw);
+        }
+      }
+    }
+
+    // Pass 3: 남은 슬롯 채우기
+    if (chosen.length < needed) {
+      for (const item of shuffled) {
+        if (chosen.length >= needed) break;
+        if (chosenIds.has(item.id)) continue;
+        chosen.push(item);
+        chosenIds.add(item.id);
+      }
+    }
+
+    return chosen;
+  }
+
   function getItemUnlockedChars(item, unlockedExtraSet) {
     if (!item || typeof item.jp !== 'string' || !(unlockedExtraSet instanceof Set) || unlockedExtraSet.size === 0) {
       return [];
@@ -174,11 +239,27 @@
       return pool.filter((item) => getItemUnlockedChars(item, unlockedExtraSet).length > 0);
     }
 
+    function getDeckProgress(level) {
+      const lv = level || 'beginner';
+      const activeCharset = storage.getActiveCharset();
+      const strict = storage.isStrict33Mode();
+      let pool = getEligiblePool(lv, activeCharset, strict);
+      if (pool.length < 4) {
+        pool = getEligiblePool('all', activeCharset, strict);
+      }
+      const recentSet = new Set(storage.getRecentIds(lv));
+      const remaining = pool.filter((item) => !recentSet.has(item.id)).length;
+      return { total: pool.length, remaining };
+    }
+
     function buildQuestionSet(options) {
       const level = options.level || 'beginner';
       const mode = options.mode || 'reading';
       const count = options.count || 10;
       const customItems = Array.isArray(options.customItems) ? options.customItems : null;
+      const prioritizeCharsSet = Array.isArray(options.prioritizeChars) && options.prioritizeChars.length > 0
+        ? new Set(options.prioritizeChars)
+        : null;
 
       const activeCharset = storage.getActiveCharset();
       const strict = storage.isStrict33Mode();
@@ -199,7 +280,7 @@
         for (const entry of aiPrefetchBuffer) {
           if (
             matchingAi.length < 2 &&
-            entry.level === level &&
+            (level === 'all' || entry.level === level) &&
             passesCharsetGate(entry.item, activeCharset, strict)
           ) {
             matchingAi.push(entry.item);
@@ -210,63 +291,103 @@
         aiPrefetchBuffer = remainingAi;
 
         const recentSet = new Set(storage.getRecentIds(level));
+        const lastSetSet = new Set(
+          typeof storage.getLastSetIds === 'function' ? storage.getLastSetIds(level) : []
+        );
 
-        // 새로 해금한 추가 히라가나가 포함된 문장 우선 추출 (체감 반영 보장)
-        const unlockedSelected = [];
-        if (unlockedExtraSet.size > 0) {
-          const maxUnlockedQuota = Math.max(0, Math.min(Math.ceil(count / 2), count - matchingAi.length));
-          const levelUnlocked = fallbackPool.filter((item) => getItemUnlockedChars(item, unlockedExtraSet).length > 0);
+        // 미출제 풀: 전체 덱을 다 돌기 전까지 recentSet과 직전 세트를 모두 배제
+        const unseenPool = fallbackPool.filter(
+          (item) => !recentSet.has(item.id) && !lastSetSet.has(item.id)
+        );
 
-          if (levelUnlocked.length > 0) {
-            let freshUnlocked = levelUnlocked.filter((item) => !recentSet.has(item.id));
-            if (freshUnlocked.length === 0) {
-              freshUnlocked = levelUnlocked.slice();
-            }
-            const pickFresh = fisherYatesShuffle(freshUnlocked).slice(0, maxUnlockedQuota);
-            unlockedSelected.push(...pickFresh);
-            if (unlockedSelected.length < maxUnlockedQuota && unlockedSelected.length < levelUnlocked.length) {
-              const chosenIds = new Set(unlockedSelected.map((x) => x.id));
-              const restUnlocked = fisherYatesShuffle(levelUnlocked.filter((item) => !chosenIds.has(item.id)));
-              for (const extra of restUnlocked) {
-                unlockedSelected.push(extra);
-                if (unlockedSelected.length >= maxUnlockedQuota) break;
-              }
-            }
-          } else {
-            const allUnlocked = getEligiblePool('all', activeCharset, strict).filter(
-              (item) => getItemUnlockedChars(item, unlockedExtraSet).length > 0
+        const picked = matchingAi.slice();
+        const pickedIds = new Set(picked.map((x) => x.id));
+
+        // 1) 방금 해금한 글자(prioritizeChars)가 있으면 해당 글자 포함 문장을 미출제에서 우선 포함
+        if (prioritizeCharsSet && prioritizeCharsSet.size > 0) {
+          const prioCandidatesLevel = fallbackPool.filter(
+            (item) => !pickedIds.has(item.id) && getItemUnlockedChars(item, prioritizeCharsSet).length > 0
+          );
+          const prioUnseen = prioCandidatesLevel.filter((item) => !recentSet.has(item.id) && !lastSetSet.has(item.id));
+          const prioPool = prioUnseen.length > 0 ? prioUnseen : prioCandidatesLevel;
+          const prioQuota = Math.max(0, Math.min(3, count - picked.length));
+          const prioPicked = pickDiverseItems(prioPool, prioQuota, picked);
+          for (const item of prioPicked) {
+            picked.push(item);
+            pickedIds.add(item.id);
+          }
+          // 현재 난이도에 방금 해금한 글자 문장이 전혀 없으면 전체 난이도에서 보충
+          if (prioPicked.length === 0 && count - picked.length > 0) {
+            const allPrio = getEligiblePool('all', activeCharset, strict).filter(
+              (item) => !pickedIds.has(item.id) && getItemUnlockedChars(item, prioritizeCharsSet).length > 0
             );
-            const fallbackQuota = Math.min(2, maxUnlockedQuota, allUnlocked.length);
-            unlockedSelected.push(...fisherYatesShuffle(allUnlocked).slice(0, fallbackQuota));
+            const fallbackPrioPicked = pickDiverseItems(allPrio, Math.min(2, count - picked.length), picked);
+            for (const item of fallbackPrioPicked) {
+              picked.push(item);
+              pickedIds.add(item.id);
+            }
+          }
+        } else if (unlockedExtraSet.size > 0) {
+          // 평소에는 직전 세트/최근 이력에 없는 "미출제" 해금 문장만 우선 선발 (매 세트 반복 방지)
+          const unseenUnlocked = unseenPool.filter(
+            (item) => !pickedIds.has(item.id) && getItemUnlockedChars(item, unlockedExtraSet).length > 0
+          );
+          if (unseenUnlocked.length > 0) {
+            const maxUnlockedQuota = Math.max(0, Math.min(Math.ceil(count / 2), count - picked.length));
+            const unlockedPicked = pickDiverseItems(unseenUnlocked, maxUnlockedQuota, picked);
+            for (const item of unlockedPicked) {
+              picked.push(item);
+              pickedIds.add(item.id);
+            }
           }
         }
 
-        const reservedIds = new Set(matchingAi.concat(unlockedSelected).map((x) => x.id));
-        const needLocal = Math.max(0, count - matchingAi.length - unlockedSelected.length);
-        let freshPool = fallbackPool.filter((item) => !recentSet.has(item.id) && !reservedIds.has(item.id));
+        // 2) 남은 슬롯은 미출제 풀에서 첫 어절·상황 태그가 겹치지 않게 분산 선발
+        let needMore = Math.max(0, count - picked.length);
+        if (needMore > 0) {
+          const remainingUnseen = unseenPool.filter((item) => !pickedIds.has(item.id));
+          const unseenPicked = pickDiverseItems(remainingUnseen, needMore, picked);
+          for (const item of unseenPicked) {
+            picked.push(item);
+            pickedIds.add(item.id);
+          }
+          needMore = Math.max(0, count - picked.length);
+        }
 
-        if (freshPool.length === 0) {
+        // 3) 한 사이클을 모두 소진해 부족하면 recentIds 리셋 후 직전 세트(lastSetSet)를 피해 채움
+        if (needMore > 0) {
           storage.resetRecentIds(level);
-          freshPool = fallbackPool.filter((item) => !reservedIds.has(item.id));
+          const notLastSet = fallbackPool.filter(
+            (item) => !pickedIds.has(item.id) && !lastSetSet.has(item.id)
+          );
+          const cyclePicked = pickDiverseItems(notLastSet, needMore, picked);
+          for (const item of cyclePicked) {
+            picked.push(item);
+            pickedIds.add(item.id);
+          }
+          needMore = Math.max(0, count - picked.length);
         }
 
-        const localSelected = fisherYatesShuffle(freshPool).slice(0, needLocal);
-
-        // 최근 이력을 다 소진해 부족한 경우 나머지 풀에서 중복 없이 보충
-        if (localSelected.length < needLocal) {
-          const alreadyIds = new Set(localSelected.map((x) => x.id).concat(Array.from(reservedIds)));
-          const remainder = fisherYatesShuffle(fallbackPool.filter((item) => !alreadyIds.has(item.id)));
-          for (const extra of remainder) {
-            localSelected.push(extra);
-            if (localSelected.length >= needLocal) break;
+        // 4) 풀 자체가 count보다 작을 때만 최종 보충
+        if (needMore > 0) {
+          const anyLeft = fallbackPool.filter((item) => !pickedIds.has(item.id));
+          const finalPicked = pickDiverseItems(anyLeft, needMore, picked);
+          for (const item of finalPicked) {
+            picked.push(item);
+            pickedIds.add(item.id);
           }
         }
 
-        selected = fisherYatesShuffle(matchingAi.concat(unlockedSelected).concat(localSelected));
+        selected = fisherYatesShuffle(picked);
 
-        const localIds = localSelected.concat(unlockedSelected).filter((x) => x.level === level).map((x) => x.id);
-        if (localIds.length > 0) {
-          storage.pushRecentIds(level, localIds, Math.max(10, fallbackPool.length - 4));
+        const sameLevelIds = selected
+          .filter((x) => !x.isAiGenerated && (level === 'all' || x.level === level))
+          .map((x) => x.id);
+        if (sameLevelIds.length > 0) {
+          storage.pushRecentIds(level, sameLevelIds, fallbackPool.length);
+        }
+        if (typeof storage.setLastSetIds === 'function') {
+          storage.setLastSetIds(level, selected.map((x) => x.id));
         }
       }
 
@@ -475,6 +596,7 @@
       getEligiblePool: (level) => getEligiblePool(level, storage.getActiveCharset(), storage.isStrict33Mode()),
       getAllEligibleCount: () => getAllEligibleCount(storage.getActiveCharset(), storage.isStrict33Mode()),
       getUnlockedMatchingItems,
+      getDeckProgress,
       normalizeAiResponseItems,
     };
   }

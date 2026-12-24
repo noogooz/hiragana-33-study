@@ -2,6 +2,7 @@
   'use strict';
 
   const LEVEL_LABELS = {
+    all: '전체',
     beginner: '초급',
     intermediate: '중급',
     advanced: '고급',
@@ -182,7 +183,7 @@
     const levelGroup = el('div', { className: 'control-group' }, [
       el('span', { className: 'control-label', text: '난이도' }),
     ]);
-    for (const lv of ['beginner', 'intermediate', 'advanced']) {
+    for (const lv of ['all', 'beginner', 'intermediate', 'advanced']) {
       levelGroup.appendChild(
         el('button', {
           type: 'button',
@@ -315,12 +316,16 @@
     // 진행률 바
     const total = state.questions.length;
     const progressPct = Math.round(((state.currentIndex + (state.answered ? 1 : 0)) / total) * 100);
+    const deckLabel =
+      !state.reviewContextLabel && state.deckProgress && state.deckProgress.total > 0
+        ? ` · 새 문장 ${state.deckProgress.remaining}/${state.deckProgress.total}`
+        : '';
     nodes.push(
       el('div', { className: 'progress-wrap' }, [
         el('div', { className: 'progress-track' }, [
           el('div', { className: 'progress-fill', style: `width: ${progressPct}%` }),
         ]),
-        el('span', { className: 'progress-text', text: `${state.currentIndex + 1} / ${total}` }),
+        el('span', { className: 'progress-text', text: `${state.currentIndex + 1} / ${total}${deckLabel}` }),
       ])
     );
 

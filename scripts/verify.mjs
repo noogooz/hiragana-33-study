@@ -46,7 +46,7 @@ for (const s of mustFail) {
 }
 console.log('✅ 2. isStrictlyAllowed33 긍정/부정 테스트 100% 통과');
 
-// 3. CORPUS_33 전수 검증
+// 3. CORPUS_33 전수 검증 (총 140개: 초급 50 / 중급 50 / 고급 40)
 const ids = new Set();
 const counts = { beginner: 0, intermediate: 0, advanced: 0 };
 for (const item of corpus.CORPUS_33) {
@@ -92,6 +92,10 @@ for (const item of corpus.CORPUS_33) {
   assert.ok(!item.distractorsMeaning.includes(item.meaningKo), `뜻 오답에 정답 포함 (${item.id})`);
   assert.ok(new Set(item.distractorsMeaning).size === item.distractorsMeaning.length, `뜻 오답 중복 (${item.id})`);
 }
+assert.equal(corpus.CORPUS_33.length, 140, `CORPUS_33 총 개수는 140개여야 합니다 (현재 ${corpus.CORPUS_33.length})`);
+assert.equal(counts.beginner, 50, `초급 개수는 50개여야 합니다 (현재 ${counts.beginner})`);
+assert.equal(counts.intermediate, 50, `중급 개수는 50개여야 합니다 (현재 ${counts.intermediate})`);
+assert.equal(counts.advanced, 40, `고급 개수는 40개여야 합니다 (현재 ${counts.advanced})`);
 console.log(`✅ 3. CORPUS_33 전수 검증 통과 (총 ${corpus.CORPUS_33.length}개: 초급 ${counts.beginner} / 중급 ${counts.intermediate} / 고급 ${counts.advanced})`);
 
 // 4. CORPUS_UNLOCKABLE 검증: 기본 33자에서 100% 차단, 전체 확장 문자셋에서 100% 통과 + 구조/조사/오답 검증
@@ -241,7 +245,35 @@ store.updateSettings({
 const abortRes = await gen.prefetchAiInBackground('beginner', () => Promise.reject(Object.assign(new Error('aborted'), { name: 'AbortError' })));
 assert.equal(abortRes.ok, false);
 assert.equal(abortRes.reason, 'timeout');
-console.log(`✅ 5. 0초 즉석 출제(${elapsed}ms), 중복 제외, AI 필터링·AbortController 폴백 검증 통과`);
+// 5-1. 연속 3세트(30문제) 무중복 검증 (all / beginner / intermediate / advanced)
+for (const lv of ['all', 'beginner', 'intermediate', 'advanced']) {
+  const s = storageMod.createStorage();
+  const g = generatorMod.createGenerator(s);
+  const seen = new Set();
+  for (let round = 0; round < 3; round++) {
+    const qSet = g.buildQuestionSet({ level: lv, mode: 'reading', count: 10 });
+    assert.equal(qSet.length, 10, `${lv} round ${round} 길이 오류`);
+    for (const q of qSet) {
+      assert.equal(seen.has(q.item.id), false, `${lv} 연속 3세트 중 중복 출제됨: ${q.item.id}`);
+      seen.add(q.item.id);
+    }
+  }
+  assert.equal(seen.size, 30, `${lv} 연속 3세트는 모두 고유한 30문제여야 함`);
+}
+
+// 5-2. 해금 문장 비반복 검증: ち 단독 해금 직후 1세트에는 ち 포함, 2세트 연속 생성 시 1세트와 중복 0개
+{
+  const s = storageMod.createStorage();
+  const g = generatorMod.createGenerator(s);
+  s.toggleCharsetChar('ち');
+  const setA = g.buildQuestionSet({ level: 'beginner', mode: 'reading', count: 10, prioritizeChars: ['ち'] });
+  const setB = g.buildQuestionSet({ level: 'beginner', mode: 'reading', count: 10 });
+  assert.equal(setA.some((q) => q.item.jp.includes('ち')), true, '해금 직후 1세트에 ち 문장이 포함되어야 함');
+  const idsA = new Set(setA.map((q) => q.item.id));
+  const overlapAB = setB.filter((q) => idsA.has(q.item.id)).length;
+  assert.equal(overlapAB, 0, `해금 후 연속 2세트에 중복 출제 발생 (${overlapAB}개)`);
+}
+console.log('✅ 5-1/5-2. 연속 3세트(30문제) 무중복 & 해금 문장 비반복 검증 통과');
 
 // 6. JS 파일 내 안전하지 않은 innerHTML 사용 여부 확인
 for (const file of ['js/ui.js', 'js/app.js', 'js/generator.js']) {

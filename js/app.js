@@ -113,6 +113,7 @@
       mode: appState.mode,
       count,
       customItems: appState.reviewCustomItems,
+      prioritizeChars: opts.prioritizeChars,
     });
     appState.currentIndex = 0;
     appState.answered = false;
@@ -240,6 +241,7 @@
         speechTranscript: appState.speechTranscript,
         manualInputDraft: appState.manualInputDraft,
         stats: store.getStats(),
+        deckProgress: gen.getDeckProgress(appState.level),
         aiStatus: gen.getPrefetchStatus(),
       },
       {
@@ -472,7 +474,11 @@
           renderHeaderAndSummary();
           renderSettingsModal();
           renderChart();
-          startNewQuestionSet();
+          if (isExtra && !wasOn) {
+            startNewQuestionSet({ prioritizeChars: [ch] });
+          } else {
+            startNewQuestionSet();
+          }
         },
         onPracticeUnlocked: () => {
           const items = gen.getUnlockedMatchingItems('all');

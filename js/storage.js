@@ -22,6 +22,13 @@
         beginner: [],
         intermediate: [],
         advanced: [],
+        all: [],
+      },
+      lastSetIds: {
+        beginner: [],
+        intermediate: [],
+        advanced: [],
+        all: [],
       },
       settings: {
         level: 'beginner',
@@ -61,6 +68,13 @@
         beginner: parsed.recentIds && Array.isArray(parsed.recentIds.beginner) ? parsed.recentIds.beginner : [],
         intermediate: parsed.recentIds && Array.isArray(parsed.recentIds.intermediate) ? parsed.recentIds.intermediate : [],
         advanced: parsed.recentIds && Array.isArray(parsed.recentIds.advanced) ? parsed.recentIds.advanced : [],
+        all: parsed.recentIds && Array.isArray(parsed.recentIds.all) ? parsed.recentIds.all : [],
+      },
+      lastSetIds: {
+        beginner: parsed.lastSetIds && Array.isArray(parsed.lastSetIds.beginner) ? parsed.lastSetIds.beginner : [],
+        intermediate: parsed.lastSetIds && Array.isArray(parsed.lastSetIds.intermediate) ? parsed.lastSetIds.intermediate : [],
+        advanced: parsed.lastSetIds && Array.isArray(parsed.lastSetIds.advanced) ? parsed.lastSetIds.advanced : [],
+        all: parsed.lastSetIds && Array.isArray(parsed.lastSetIds.all) ? parsed.lastSetIds.all : [],
       },
       settings: Object.assign(def.settings, parsed.settings && typeof parsed.settings === 'object' ? parsed.settings : {}),
     };
@@ -262,6 +276,20 @@
       save();
     }
 
+    function getLastSetIds(level) {
+      return state.lastSetIds && Array.isArray(state.lastSetIds[level])
+        ? state.lastSetIds[level].slice()
+        : [];
+    }
+
+    function setLastSetIds(level, ids) {
+      if (!state.lastSetIds) {
+        state.lastSetIds = { beginner: [], intermediate: [], advanced: [], all: [] };
+      }
+      state.lastSetIds[level] = Array.isArray(ids) ? ids.slice() : [];
+      save();
+    }
+
     function updateSettings(partial) {
       if (!partial || typeof partial !== 'object') return state.settings;
       if (partial.aiTimeoutMs !== undefined) {
@@ -323,6 +351,8 @@
       getRecentIds,
       pushRecentIds,
       resetRecentIds,
+      getLastSetIds,
+      setLastSetIds,
       updateSettings,
       toggleCharsetChar,
       resetCharsetTo33,
