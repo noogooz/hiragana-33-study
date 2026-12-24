@@ -501,11 +501,23 @@
 
     function resolveAiRequest(settings, activeCharset, level) {
       const provider = settings.aiProvider || 'gemini-aistudio';
-      const allowedList = Array.from(activeCharset).join(',');
-      const systemPrompt =
-        'Return strictly valid JSON {"items":[{"jp":"...","readingKo":"...","meaningKo":"...","toneTag":"존댓말|반말/친한 형·친구|중립/공통","situationTag":"...","nuanceNote":"...","tokens":[{"jp":"...","readingKo":"...","meaningKo":"...","pos":"명사|조사|형용사|표현"}]}]} with natural Japanese daily conversation using ONLY these hiragana characters (no kanji, no katakana, no small kana, no handakuten): ' +
-        allowedList;
-      const userPrompt = `Generate 6 natural ${level === 'all' ? 'beginner' : level} Japanese sentences in JSON. Mark particle は pronunciation as 와 in Korean readingKo and tokens.`;
+      const allowedArr = Array.from(activeCharset);
+      const allowedList = allowedArr.join(',');
+      const allKnownExtra = charsetMod.EXTRA_HIRAGANA
+        .map((x) => x.char)
+        .filter((ch) => !activeCharset.has(ch));
+      const forbiddenLine = allKnownExtra.length > 0
+        ? `FORBIDDEN hiragana (NEVER use): ${allKnownExtra.join(',')},ぱ,ぴ,ぷ,ぺ,ぽ,っ,ゃ,ゅ,ょ.`
+        : 'FORBIDDEN: ぱ,ぴ,ぷ,ぺ,ぽ,っ,ゃ,ゅ,ょ.';
+      const systemPrompt = [
+        'You are a Japanese conversation teacher. Output STRICT JSON: {"items":[...]} with 8 natural daily phrases.',
+        `CRITICAL RULE: EVERY character in jp and tokens[].jp (except spaces) MUST be inside this exact allowed hiragana set: ${allowedList}`,
+        forbiddenLine,
+        'NO kanji, NO katakana, NO small kana, NO English in jp.',
+        'Format examples (DO NOT copy these verbatim; create NEW natural everyday combinations): "おやすみ", "これ は なん です か", "いま は ひま です", "こんや ばんごはん いく", "にほん へ いく", "ここ は しずか です".',
+        'Schema: {"jp":"space separated","readingKo":"Korean pronunciation (particle は->와, へ->에)","meaningKo":"Korean meaning","toneTag":"존댓말|반말/친한 형·친구|중립/공통","situationTag":"일상 대화|식당/주문|쇼핑|안부|밥 약속|시간 묻기|장소/이동|감정/반응|건강/배려","nuanceNote":"short Korean nuance note","tokens":[{"jp":"...","readingKo":"...","meaningKo":"...","pos":"명사|조사|형용사|표현"}]}',
+      ].join('\n');
+      const userPrompt = `Generate 8 NEW natural ${level === 'all' ? 'beginner' : level} Japanese everyday phrases strictly using only the allowed hiragana set.`;
 
       if (provider === 'gemini-vertex-express' || provider === 'gemini-aistudio') {
         const model = String(settings.aiModel || 'gemini-3.5-flash-lite').trim() || 'gemini-3.5-flash-lite';
