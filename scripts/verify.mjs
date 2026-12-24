@@ -205,58 +205,76 @@ assert.equal(speechMod.evaluateSpeechAnswer('今晩は', beg02).isCorrect, true)
 assert.equal(speechMod.evaluateSpeechAnswer('콘반와', beg02).isCorrect, true);
 assert.equal(speechMod.evaluateSpeechAnswer('おはよう', beg02).isCorrect, false);
 
-// AI 응답 필터링 (금지 문자 및 코드 누출 차단)
-const normalized = gen.normalizeAiResponseItems(
-  {
-    items: [
-      {
-        jp: 'これ は いい です',
-        readingKo: '코레 와 이이 데스',
-        meaningKo: '이건 좋아요',
-        tokens: [{ jp: 'これ', readingKo: '코레', meaningKo: '이것', pos: '명사' }],
-      },
-      {
-        jp: 'ありがとう', // 금지 문자 포함
-        readingKo: '아리가토우',
-        meaningKo: '고마워',
-        tokens: [{ jp: 'ありがとう', readingKo: '아리가토우', meaningKo: '고마워', pos: '표현' }],
-      },
-      {
-        jp: 'おやすみ',
-        readingKo: '```json {"x":1}```', // 코드 누출
-        meaningKo: '잘 자',
-        tokens: [{ jp: 'おやすみ', readingKo: '오야스미', meaningKo: '잘 자', pos: '표현' }],
-      },
-    ],
-  },
-  'beginner',
-  charset.ALLOWED_33_SET,
-  true
-);
-assert.equal(normalized.length, 1, 'AI 응답 필터링이 정확히 1건만 통과시켜야 함');
-assert.equal(normalized[0].jp, 'これ は いい です');
+// AI 응답 필터링 (금지 문자, 코드 누출, 내장 코퍼스 중복, seenJp 중복 차단)
+{
+  const aiStore = storageMod.createStorage();
+  aiStore.addSeenJp(['すでにみたぶんしょう']);
+  const aiGen = generatorMod.createGenerator(aiStore);
 
-// Gemini 네이티브 응답 + 마크다운 코드펜스 제거 파싱 테스트
-const geminiNormalized = gen.normalizeAiResponseItems(
-  {
-    candidates: [
-      {
-        content: {
-          parts: [
-            {
-              text: '```json\n{"items":[{"jp":"おみせ へ いく","readingKo":"오미세 에 이쿠","meaningKo":"가게에 가","tokens":[{"jp":"おみせ","readingKo":"오미세","meaningKo":"가게","pos":"명사"}]}]}\n```',
-            },
-          ],
+  const normalized = aiGen.normalizeAiResponseItems(
+    {
+      items: [
+        {
+          jp: 'あかい いす は やすい です', // 완전 신규 33자 문장 -> 통과
+          readingKo: '아카이 이스 와 야스이 데스',
+          meaningKo: '빨간 의자는 저렴해요',
+          tokens: [{ jp: 'あかい', readingKo: '아카이', meaningKo: '빨갛다', pos: '형용사' }],
         },
-      },
-    ],
-  },
-  'intermediate',
-  charset.ALLOWED_33_SET,
-  true
-);
-assert.equal(geminiNormalized.length, 1, 'Gemini 네이티브 응답 파싱이 통과해야 함');
-assert.equal(geminiNormalized[0].jp, 'おみせ へ いく');
+        {
+          jp: 'おやすみ', // 내장 코퍼스 중복 -> 차단
+          readingKo: '오야스미',
+          meaningKo: '잘 자',
+          tokens: [{ jp: 'おやすみ', readingKo: '오야스미', meaningKo: '잘 자', pos: '표현' }],
+        },
+        {
+          jp: 'すでに みた ぶんしょう', // seenJp 중복 -> 차단
+          readingKo: '스데니 미타',
+          meaningKo: '이미 본 문장',
+          tokens: [{ jp: 'すこし', readingKo: '스코시', meaningKo: '조금', pos: '명사' }],
+        },
+        {
+          jp: 'ありがとう', // 금지 문자 포함 -> 차단
+          readingKo: '아리가토우',
+          meaningKo: '고마워',
+          tokens: [{ jp: 'ありがとう', readingKo: '아리가토우', meaningKo: '고마워', pos: '표현' }],
+        },
+        {
+          jp: 'こいびと は すごい です',
+          readingKo: '```json {"x":1}```', // 코드 누출 -> 차단
+          meaningKo: '연인은 대단해요',
+          tokens: [{ jp: 'こいびと', readingKo: '코이비토', meaningKo: '연인', pos: '명사' }],
+        },
+      ],
+    },
+    'beginner',
+    charset.ALLOWED_33_SET,
+    true
+  );
+  assert.equal(normalized.length, 1, 'AI 응답 필터링이 신규 1건만 통과시켜야 함');
+  assert.equal(normalized[0].jp, 'あかい いす は やすい です');
+
+  // Gemini 네이티브 응답 + 마크다운 코드펜스 제거 파싱 테스트 (신규 문장)
+  const geminiNormalized = aiGen.normalizeAiResponseItems(
+    {
+      candidates: [
+        {
+          content: {
+            parts: [
+              {
+                text: '```json\n{"items":[{"jp":"あかい いす は やすい です","readingKo":"아카이 이스 와 야스이 데스","meaningKo":"빨간 의자는 싸요","tokens":[{"jp":"あかい","readingKo":"아카이","meaningKo":"빨갛다","pos":"형용사"}]}]}\n```',
+              },
+            ],
+          },
+        },
+      ],
+    },
+    'intermediate',
+    charset.ALLOWED_33_SET,
+    true
+  );
+  assert.equal(geminiNormalized.length, 1, 'Gemini 네이티브 응답 파싱이 통과해야 함');
+  assert.equal(geminiNormalized[0].jp, 'あかい いす は やすい です');
+}
 
 // 클라우드 동기화 페이로드 보안(API 키 제외) 및 스마트 병합 테스트
 {
@@ -338,20 +356,44 @@ store.updateSettings({
 const abortRes = await gen.prefetchAiInBackground('beginner', () => Promise.reject(Object.assign(new Error('aborted'), { name: 'AbortError' })));
 assert.equal(abortRes.ok, false);
 assert.equal(abortRes.reason, 'timeout');
-// 5-1. 연속 3세트(30문제) 무중복 검증 (all / beginner / intermediate / advanced)
-for (const lv of ['all', 'beginner', 'intermediate', 'advanced']) {
+// 5-1. 전 난이도 완주 무중복 테스트 (초50/중50/고40/전체140)
+for (const [lv, rounds] of [['beginner', 5], ['intermediate', 5], ['advanced', 4], ['all', 14]]) {
   const s = storageMod.createStorage();
   const g = generatorMod.createGenerator(s);
   const seen = new Set();
-  for (let round = 0; round < 3; round++) {
+  for (let round = 0; round < rounds; round++) {
     const qSet = g.buildQuestionSet({ level: lv, mode: 'reading', count: 10 });
     assert.equal(qSet.length, 10, `${lv} round ${round} 길이 오류`);
     for (const q of qSet) {
-      assert.equal(seen.has(q.item.id), false, `${lv} 연속 3세트 중 중복 출제됨: ${q.item.id}`);
+      assert.equal(seen.has(q.item.id), false, `${lv} 완주 전 중복 출제됨: ${q.item.id}`);
       seen.add(q.item.id);
     }
+    if (round === 0 && lv === 'all') {
+      // 세트 내 유사 문장 0쌍 확인
+      for (let i = 0; i < qSet.length; i++) {
+        for (let j = i + 1; j < qSet.length; j++) {
+          assert.equal(
+            generatorMod.areTooSimilar(qSet[i].item, qSet[j].item),
+            false,
+            `all 첫 세트 내 유사 문장 동시 출제: "${qSet[i].item.jp}" vs "${qSet[j].item.jp}"`
+          );
+        }
+      }
+    }
   }
-  assert.equal(seen.size, 30, `${lv} 연속 3세트는 모두 고유한 30문제여야 함`);
+  assert.equal(seen.size, rounds * 10, `${lv} 전체 완주 시 ${rounds * 10}개 전부 고유해야 함`);
+}
+
+// 5-1b. 난이도 전환(beginner -> all) 전역 무중복 테스트
+{
+  const s = storageMod.createStorage();
+  const g = generatorMod.createGenerator(s);
+  const b1 = g.buildQuestionSet({ level: 'beginner', mode: 'reading', count: 10 });
+  const b2 = g.buildQuestionSet({ level: 'beginner', mode: 'reading', count: 10 });
+  const seenBegin = new Set(b1.concat(b2).map((q) => q.item.jpCompact));
+  const all1 = g.buildQuestionSet({ level: 'all', mode: 'reading', count: 10 });
+  const crossOverlap = all1.filter((q) => seenBegin.has(q.item.jpCompact)).length;
+  assert.equal(crossOverlap, 0, `난이도 전환(beginner->all) 중 중복 발생: ${crossOverlap}`);
 }
 
 // 5-2. 해금 문장 비반복 검증: ち 단독 해금 직후 1세트에는 ち 포함, 2세트 연속 생성 시 1세트와 중복 0개
@@ -366,7 +408,7 @@ for (const lv of ['all', 'beginner', 'intermediate', 'advanced']) {
   const overlapAB = setB.filter((q) => idsA.has(q.item.id)).length;
   assert.equal(overlapAB, 0, `해금 후 연속 2세트에 중복 출제 발생 (${overlapAB}개)`);
 }
-console.log('✅ 5-1/5-2. 연속 3세트(30문제) 무중복 & 해금 문장 비반복 검증 통과');
+console.log('✅ 5-1/5-2. 전 난이도 완주(초50/중50/고40/전체140) 무중복 & 난이도 전환 무중복 & 유사문장 0쌍 검증 통과');
 
 // 6. JS 파일 내 안전하지 않은 innerHTML 사용 여부 확인
 for (const file of ['js/ui.js', 'js/app.js', 'js/generator.js']) {

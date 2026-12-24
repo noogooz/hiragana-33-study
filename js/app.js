@@ -19,7 +19,19 @@
           const s = store.getState().settings;
           if (s.level) appState.level = s.level;
           if (s.mode) appState.mode = s.mode;
-          renderAll();
+          const seenSet = new Set(typeof store.getSeenJp === 'function' ? store.getSeenJp() : []);
+          const unstarted =
+            !appState.answered &&
+            appState.currentIndex === 0 &&
+            !appState.reviewCustomItems &&
+            Array.isArray(appState.questions) &&
+            appState.questions.length > 0;
+          const hasAlreadySeen = unstarted && appState.questions.some((q) => seenSet.has(q.item.jpCompact));
+          if (hasAlreadySeen) {
+            startNewQuestionSet({ silentToast: true });
+          } else {
+            renderAll();
+          }
         }
       )
     : null;
@@ -170,8 +182,15 @@
 
     renderAll();
 
-    // 선택적 백그라운드 AI 프리패치 (UI 비차단)
-    if (!appState.reviewCustomItems && store.getState().settings.aiEnabled) {
+    if (!opts.silentToast && !appState.reviewCustomItems) {
+      const prog = gen.getDeckProgress(appState.level);
+      if (prog.total > 0 && prog.remaining === 0) {
+        ui.showToast('🎉 이 난이도의 모든 새 문장을 완주했어요! 다음 세트부터 새 순환을 시작해요.');
+      }
+    }
+
+    // 선택적 백그라운드 AI 프리패치 (버퍼 3개 미만일 때 UI 비차단 보충)
+    if (!appState.reviewCustomItems && store.getState().settings.aiEnabled && gen.getPrefetchStatus().bufferedCount < 3) {
       gen.prefetchAiInBackground(appState.level).then(() => {
         if (appState.activeTab === 'quiz') renderQuiz();
         if (appState.modalOpen && appState.modalTab === 'ai') renderSettingsModal();

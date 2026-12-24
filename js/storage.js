@@ -31,6 +31,7 @@
         advanced: [],
         all: [],
       },
+      seenJp: [], // 전역 출제 문장 이력 (jpCompact 배열, 최대 1000개)
       settings: {
         level: 'beginner',
         mode: 'reading',
@@ -92,6 +93,9 @@
       bookmarks: Array.isArray(parsed.bookmarks) ? parsed.bookmarks.filter((b) => b && b.id && b.item) : [],
       recentIds: normalizeLevelMap(parsed.recentIds),
       lastSetIds: normalizeLevelMap(parsed.lastSetIds),
+      seenJp: Array.isArray(parsed.seenJp)
+        ? parsed.seenJp.filter((s) => typeof s === 'string' && s.length > 0).slice(-1000)
+        : [],
       settings,
     };
   }
@@ -211,6 +215,7 @@
         bookmarks: cloneSnapshot(state.bookmarks),
         recentIds: cloneSnapshot(state.recentIds),
         lastSetIds: cloneSnapshot(state.lastSetIds),
+        seenJp: cloneSnapshot(state.seenJp || []),
         settings: safeSettings,
       };
     }
@@ -290,6 +295,7 @@
       const mergedLastSet = (remoteUpdatedAt || 0) >= (local.updatedAt || 0)
         ? remote.lastSetIds
         : local.lastSetIds;
+      const mergedSeenJp = mergeUniqueStrings(local.seenJp, remote.seenJp).slice(-1000);
 
       // settings: 해금 글자는 합집합, 로컬 aiApiKey & syncCode는 절대 덮어쓰지 않음
       const localApiKey = local.settings.aiApiKey || '';
@@ -318,6 +324,7 @@
         bookmarks: mergedBookmarks,
         recentIds: mergedRecent,
         lastSetIds: mergedLastSet,
+        seenJp: mergedSeenJp,
         settings: mergedSettings,
       };
       save({ silent: true, skipTimestamp: true });
@@ -495,6 +502,44 @@
       save();
     }
 
+    function getSeenJp() {
+      return Array.isArray(state.seenJp) ? state.seenJp.slice() : [];
+    }
+
+    function addSeenJp(compacts) {
+      if (!Array.isArray(compacts) || compacts.length === 0) return;
+      const current = Array.isArray(state.seenJp) ? state.seenJp : [];
+      const seen = new Set(current);
+      let changed = false;
+      for (const raw of compacts) {
+        const clean = typeof raw === 'string' ? raw.trim() : '';
+        if (clean && !seen.has(clean)) {
+          seen.add(clean);
+          current.push(clean);
+          changed = true;
+        }
+      }
+      if (current.length > 1000) {
+        state.seenJp = current.slice(-1000);
+        changed = true;
+      } else {
+        state.seenJp = current;
+      }
+      if (changed) save();
+    }
+
+    function removeSeenJp(compacts) {
+      if (!Array.isArray(compacts) || compacts.length === 0) return;
+      const toRemove = new Set(compacts.filter((s) => typeof s === 'string' && s));
+      if (toRemove.size === 0) return;
+      const current = Array.isArray(state.seenJp) ? state.seenJp : [];
+      const filtered = current.filter((s) => !toRemove.has(s));
+      if (filtered.length !== current.length) {
+        state.seenJp = filtered;
+        save();
+      }
+    }
+
     function updateSettings(partial, options) {
       if (!partial || typeof partial !== 'object') return state.settings;
       if (partial.aiTimeoutMs !== undefined) {
@@ -562,6 +607,9 @@
       resetRecentIds,
       getLastSetIds,
       setLastSetIds,
+      getSeenJp,
+      addSeenJp,
+      removeSeenJp,
       updateSettings,
       toggleCharsetChar,
       resetCharsetTo33,
