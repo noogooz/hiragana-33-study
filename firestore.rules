@@ -1,0 +1,17 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /sync_profiles/{profileHash} {
+      // 동기화 코드의 SHA-256 해시(64자 hex)를 아는 기기만 단일 문서 조회/저장 가능
+      allow list: if false;
+      allow get: if profileHash.size() == 64;
+      allow create, update: if profileHash.size() == 64
+        && request.resource.data.keys().hasOnly(['version', 'updatedAt', 'payload'])
+        && request.resource.data.version == 1
+        && request.resource.data.updatedAt is int
+        && request.resource.data.payload is map;
+      allow delete: if false;
+    }
+  }
+}

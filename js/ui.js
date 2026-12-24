@@ -959,17 +959,131 @@
       return;
     }
 
+    // 기기 연동 탭
+    if (modalTab === 'sync') {
+      const { syncStatus, syncLink } = data;
+      const nodes = [];
+      const isSynced = syncStatus.state === 'synced';
+      const isError = syncStatus.state === 'error';
+      const statusBoxClass = 'ai-status-box' + (isSynced ? ' is-ready' : isError ? ' is-error' : '');
+
+      const timeStr = syncStatus.lastSyncedAt
+        ? new Date(syncStatus.lastSyncedAt).toLocaleTimeString('ko-KR', { hour: '2-digit', minute: '2-digit', second: '2-digit' })
+        : '';
+
+      nodes.push(
+        el('div', { className: statusBoxClass }, [
+          el('strong', { text: '연동 상태: ' }),
+          document.createTextNode(syncStatus.message),
+          timeStr
+            ? el('div', { style: 'margin-top: 3px;', text: `최근 동기화: ${timeStr}` })
+            : null,
+        ])
+      );
+
+      if (syncStatus.code && syncStatus.state !== 'disconnected') {
+        nodes.push(
+          el('div', { className: 'sync-code-card' }, [
+            el('div', { style: 'font-size: 12px; color: var(--text-secondary); font-weight: 700;', text: '내 동기화 코드 (다른 기기에 동일하게 입력)' }),
+            el('div', { className: 'sync-code-value', text: syncStatus.code }),
+            el('div', { className: 'note-actions', style: 'justify-content: center;' }, [
+              syncLink
+                ? el('button', {
+                    type: 'button',
+                    className: 'btn btn-primary btn-sm',
+                    text: '🔗 연동 링크 복사',
+                    onClick: () => handlers.onCopySyncLink(syncLink),
+                  })
+                : null,
+              el('button', {
+                type: 'button',
+                className: 'btn btn-outline btn-sm',
+                text: '↻ 지금 동기화',
+                onClick: () => handlers.onPushSyncNow(),
+              }),
+              el('button', {
+                type: 'button',
+                className: 'btn btn-danger-outline btn-sm',
+                text: '연동 해제',
+                onClick: () => handlers.onDisconnectSync(),
+              }),
+            ]),
+          ])
+        );
+      } else {
+        const codeInput = el('input', {
+          type: 'text',
+          className: 'text-input',
+          id: 'sync-code-input',
+          placeholder: '예: KANA-AB12-CD34',
+          value: data.syncCodeDraft || '',
+          style: 'text-transform: uppercase; letter-spacing: 0.05em;',
+        });
+
+        nodes.push(
+          el('form', {
+            onSubmit: (e) => {
+              e.preventDefault();
+              handlers.onConnectSync(codeInput.value.trim());
+            },
+          }, [
+            el('div', { className: 'form-group' }, [
+              el('label', { className: 'form-label', for: 'sync-code-input', text: '동기화 코드 입력 또는 새로 생성' }),
+              codeInput,
+              el('p', {
+                className: 'form-hint',
+                text: '처음 연결하면 기존 이 기기의 학습 기록(정답률·오답·즐겨찾기·해금 글자)이 그대로 유지·병합됩니다.',
+              }),
+            ]),
+            el('div', { className: 'note-actions', style: 'justify-content: flex-end;' }, [
+              el('button', {
+                type: 'button',
+                className: 'btn btn-outline btn-sm',
+                text: '🎲 새 코드 생성',
+                onClick: () => handlers.onGenerateAndFillSyncCode(),
+              }),
+              el('button', {
+                type: 'submit',
+                className: 'btn btn-primary btn-sm',
+                text: '☁️ 연동 시작',
+              }),
+            ]),
+          ])
+        );
+      }
+
+      nodes.push(
+        el('div', { className: 'nuance-box', style: 'margin-top: 14px; margin-bottom: 0;' }, [
+          el('span', { className: 'nuance-title', text: '🔒 보안 안내' }),
+          document.createTextNode(
+            '동기화 코드는 SHA-256으로 해시되어 저장되며, Gemini/OpenAI API 키는 보안을 위해 클라우드에 올리지 않고 각 기기에만 보관합니다.'
+          ),
+        ])
+      );
+
+      clearAndAppend(container, nodes);
+      return;
+    }
+
     // AI 확장 설정 탭
     const { settings, prefetchStatus } = data;
     const nodes = [];
 
+    const aiStatusCls =
+      'ai-status-box' +
+      (prefetchStatus.state === 'ready'
+        ? ' is-ready'
+        : prefetchStatus.state === 'fallback' || prefetchStatus.state === 'error'
+          ? ' is-error'
+          : '');
+
     nodes.push(
-      el('div', { className: 'ai-status-box' }, [
-        el('strong', { text: '현재 상태: ' }),
+      el('div', { className: aiStatusCls }, [
+        el('strong', { text: 'AI 연결 상태: ' }),
         document.createTextNode(prefetchStatus.message),
         el('div', {
           style: 'margin-top: 3px;',
-          text: `버퍼 대기 중인 검증 문장: ${prefetchStatus.bufferedCount}개 · 실패/타임아웃 시 0초 로컬 풀 자동 폴백`,
+          text: `버퍼 대기 중인 검증 문장: ${prefetchStatus.bufferedCount}개 · 실패/타임아웃 시 0초 로컬 140문장 풀 자동 폴백`,
         }),
       ])
     );
@@ -987,34 +1101,93 @@
           el('strong', { text: '선택적 AI 백그라운드 프리패치' }),
           el('div', {
             style: 'font-size: 12px; color: var(--text-secondary);',
-            text: '외부 OpenAI 호환 엔드포인트를 연결해 33자 검증 문장을 미리 받아옵니다.',
+            text: 'Gemini 또는 OpenAI 호환 API로 33자 검증 문장을 미리 받아옵니다.',
           }),
         ]),
         enabledCheckbox,
       ])
     );
 
+    const currentProvider = settings.aiProvider || 'gemini-aistudio';
+    const providerSelect = el(
+      'select',
+      {
+        className: 'select-input',
+        id: 'ai-provider-select',
+      },
+      [
+        el('option', { value: 'gemini-aistudio', text: 'Gemini AI Studio (AIza... 키)', selected: currentProvider === 'gemini-aistudio' }),
+        el('option', { value: 'gemini-vertex-express', text: 'Gemini Vertex Express (AQ.... 키)', selected: currentProvider === 'gemini-vertex-express' }),
+        el('option', { value: 'openai-compat', text: 'OpenAI 호환 엔드포인트 (직접 입력)', selected: currentProvider === 'openai-compat' }),
+      ]
+    );
+
     const endpointInput = el('input', {
       type: 'url',
       className: 'text-input',
       id: 'ai-endpoint-input',
-      placeholder: 'https://api.openai.com/v1/chat/completions',
+      placeholder:
+        currentProvider === 'openai-compat'
+          ? 'https://api.openai.com/v1/chat/completions'
+          : '비워두면 자동 설정됩니다',
       value: settings.aiEndpoint || '',
     });
+    const endpointHint = el('p', {
+      className: 'form-hint',
+      text:
+        currentProvider === 'openai-compat'
+          ? 'OpenAI 호환 chat/completions 전체 URL을 입력하세요.'
+          : 'Gemini 프리셋은 엔드포인트를 비워두면 모델명에 맞춰 자동으로 채워집니다.',
+    });
+
     const modelInput = el('input', {
       type: 'text',
       className: 'text-input',
       id: 'ai-model-input',
-      placeholder: 'gpt-4o-mini',
-      value: settings.aiModel || '',
+      placeholder: currentProvider === 'openai-compat' ? 'gpt-4o-mini' : 'gemini-2.5-flash-lite',
+      value: settings.aiModel || (currentProvider === 'openai-compat' ? '' : 'gemini-2.5-flash-lite'),
     });
     const keyInput = el('input', {
       type: 'password',
       className: 'text-input',
       id: 'ai-key-input',
-      placeholder: 'API Key (브라우저 localStorage에만 저장)',
+      placeholder: 'API Key (이 기기 localStorage에만 저장)',
       value: settings.aiApiKey || '',
     });
+    const keyHint = el('p', {
+      className: 'form-hint',
+      text: '보안을 위해 클라우드 기기 연동에는 API 키가 전송되지 않습니다.',
+    });
+
+    providerSelect.addEventListener('change', () => {
+      const p = providerSelect.value;
+      if (p === 'openai-compat') {
+        endpointInput.placeholder = 'https://api.openai.com/v1/chat/completions';
+        endpointHint.textContent = 'OpenAI 호환 chat/completions 전체 URL을 입력하세요.';
+        modelInput.placeholder = 'gpt-4o-mini';
+      } else {
+        endpointInput.placeholder = '비워두면 자동 설정됩니다';
+        endpointHint.textContent = 'Gemini 프리셋은 엔드포인트를 비워두면 모델명에 맞춰 자동으로 채워집니다.';
+        modelInput.placeholder = 'gemini-2.5-flash-lite';
+        if (!modelInput.value.trim() || modelInput.value.trim() === 'gpt-4o-mini') {
+          modelInput.value = 'gemini-2.5-flash-lite';
+        }
+      }
+    });
+
+    keyInput.addEventListener('input', () => {
+      const v = keyInput.value.trim();
+      if (v.startsWith('AQ.') && providerSelect.value !== 'gemini-vertex-express') {
+        providerSelect.value = 'gemini-vertex-express';
+        providerSelect.dispatchEvent(new Event('change'));
+        keyHint.textContent = 'AQ. 키가 감지되어 Gemini Vertex Express로 자동 선택했어요.';
+      } else if (v.startsWith('AIza') && providerSelect.value !== 'gemini-aistudio') {
+        providerSelect.value = 'gemini-aistudio';
+        providerSelect.dispatchEvent(new Event('change'));
+        keyHint.textContent = 'AIza 키가 감지되어 Gemini AI Studio로 자동 선택했어요.';
+      }
+    });
+
     const timeoutInput = el('input', {
       type: 'number',
       className: 'text-input',
@@ -1022,7 +1195,7 @@
       min: '3000',
       max: '5000',
       step: '500',
-      value: String(settings.aiTimeoutMs || 4000),
+      value: String(settings.aiTimeoutMs || 5000),
     });
 
     nodes.push(
@@ -1031,16 +1204,17 @@
           e.preventDefault();
           handlers.onSaveAiSettings({
             aiEnabled: enabledCheckbox.checked,
+            aiProvider: providerSelect.value,
             aiEndpoint: endpointInput.value.trim(),
             aiModel: modelInput.value.trim(),
             aiApiKey: keyInput.value.trim(),
-            aiTimeoutMs: Number(timeoutInput.value) || 4000,
+            aiTimeoutMs: Number(timeoutInput.value) || 5000,
           });
         },
       }, [
         el('div', { className: 'form-group' }, [
-          el('label', { className: 'form-label', for: 'ai-endpoint-input', text: 'API 엔드포인트' }),
-          endpointInput,
+          el('label', { className: 'form-label', for: 'ai-provider-select', text: 'AI 제공자 프리셋' }),
+          providerSelect,
         ]),
         el('div', { className: 'form-group' }, [
           el('label', { className: 'form-label', for: 'ai-model-input', text: '모델명' }),
@@ -1049,6 +1223,12 @@
         el('div', { className: 'form-group' }, [
           el('label', { className: 'form-label', for: 'ai-key-input', text: 'API Key' }),
           keyInput,
+          keyHint,
+        ]),
+        el('div', { className: 'form-group' }, [
+          el('label', { className: 'form-label', for: 'ai-endpoint-input', text: 'API 엔드포인트 (선택)' }),
+          endpointInput,
+          endpointHint,
         ]),
         el('div', { className: 'form-group' }, [
           el('label', { className: 'form-label', for: 'ai-timeout-input', text: '타임아웃 (ms, 3000~5000)' }),

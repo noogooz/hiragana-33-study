@@ -235,6 +235,85 @@ const normalized = gen.normalizeAiResponseItems(
 assert.equal(normalized.length, 1, 'AI 응답 필터링이 정확히 1건만 통과시켜야 함');
 assert.equal(normalized[0].jp, 'これ は いい です');
 
+// Gemini 네이티브 응답 + 마크다운 코드펜스 제거 파싱 테스트
+const geminiNormalized = gen.normalizeAiResponseItems(
+  {
+    candidates: [
+      {
+        content: {
+          parts: [
+            {
+              text: '```json\n{"items":[{"jp":"おみせ へ いく","readingKo":"오미세 에 이쿠","meaningKo":"가게에 가","tokens":[{"jp":"おみせ","readingKo":"오미세","meaningKo":"가게","pos":"명사"}]}]}\n```',
+            },
+          ],
+        },
+      },
+    ],
+  },
+  'intermediate',
+  charset.ALLOWED_33_SET,
+  true
+);
+assert.equal(geminiNormalized.length, 1, 'Gemini 네이티브 응답 파싱이 통과해야 함');
+assert.equal(geminiNormalized[0].jp, 'おみせ へ いく');
+
+// 클라우드 동기화 페이로드 보안(API 키 제외) 및 스마트 병합 테스트
+{
+  const syncStore = storageMod.createStorage();
+  syncStore.updateSettings({ aiApiKey: 'AIzaSECRET_LOCAL_ONLY', syncCode: 'KANA-TEST-1234', unlockedExtraChars: ['ち'] });
+  const exported = syncStore.exportCloudPayload();
+  assert.equal('aiApiKey' in exported.settings, false, '클라우드 페이로드에 aiApiKey가 포함되면 안 됨');
+  assert.equal('syncCode' in exported.settings, false, '클라우드 페이로드에 syncCode가 포함되면 안 됨');
+
+  syncStore.mergeInitialCloudPayload(
+    {
+      stats: { totalAnswered: 12, totalCorrect: 10, currentStreak: 4, bestStreak: 7 },
+      charWeakness: { は: { wrong: 3, attempts: 5 } },
+      wrongNotes: [
+        {
+          id: 'beg-01',
+          wrongCount: 2,
+          lastWrongAt: Date.now(),
+          lastUserAnswer: '오하스미',
+          item: corpus.CORPUS_33[0],
+        },
+      ],
+      bookmarks: [{ id: 'beg-02', savedAt: Date.now(), item: corpus.CORPUS_33[1] }],
+      recentIds: { beginner: ['beg-01'], intermediate: [], advanced: [], all: [] },
+      lastSetIds: { beginner: [], intermediate: [], advanced: [], all: [] },
+      settings: { unlockedExtraChars: ['ね'], aiApiKey: 'SHOULD_NOT_OVERWRITE' },
+    },
+    Date.now() + 1000
+  );
+  assert.equal(syncStore.getStats().totalAnswered, 12);
+  assert.equal(syncStore.getWrongNotes().length, 1);
+  assert.equal(syncStore.getBookmarks().length, 1);
+  assert.equal(syncStore.getState().settings.aiApiKey, 'AIzaSECRET_LOCAL_ONLY', '로컬 aiApiKey 보존 필요');
+  assert.equal(syncStore.getState().settings.syncCode, 'KANA-TEST-1234', '로컬 syncCode 보존 필요');
+  assert.deepEqual(
+    syncStore.getState().settings.unlockedExtraChars.sort(),
+    ['ち', 'ね'].sort(),
+    '해금 글자는 합집합 병합 필요'
+  );
+  assert.equal(
+    syncStore.applyRemoteCloudPayload({ stats: { totalAnswered: 1, totalCorrect: 0 }, settings: {} }, 1),
+    false,
+    '구버전 원격 스냅샷은 무시되어야 함'
+  );
+  assert.equal(
+    syncStore.applyRemoteCloudPayload(
+      { stats: { totalAnswered: 20, totalCorrect: 18, currentStreak: 5, bestStreak: 9 }, wrongNotes: [], bookmarks: [], settings: {} },
+      Date.now() + 10000
+    ),
+    true,
+    '최신 원격 스냅샷은 반영되어야 함'
+  );
+  assert.equal(syncStore.getStats().totalAnswered, 20);
+  assert.equal(syncStore.getWrongNotes().length, 0);
+  assert.equal(syncStore.getState().settings.aiApiKey, 'AIzaSECRET_LOCAL_ONLY');
+}
+console.log('✅ 5-3. Gemini 네이티브 파싱 & 클라우드 동기화 병합·보안 검증 통과');
+
 // AI 타임아웃 / AbortController 폴백 테스트
 store.updateSettings({
   aiEnabled: true,

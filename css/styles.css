@@ -211,7 +211,8 @@ select:focus-visible {
   flex-shrink: 0;
 }
 
-.charset-pill {
+.charset-pill,
+.sync-pill {
   border: 1px solid var(--border);
   background: var(--surface);
   padding: 6px 11px;
@@ -225,9 +226,45 @@ select:focus-visible {
   transition: border-color 0.15s, background-color 0.15s;
 }
 
-.charset-pill:hover {
+.sync-pill {
+  color: var(--text-secondary);
+}
+
+.charset-pill:hover,
+.sync-pill:hover {
   border-color: var(--indigo);
   background: var(--indigo-soft);
+}
+
+.sync-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--text-muted);
+}
+
+.sync-pill.is-synced {
+  color: var(--matcha);
+  border-color: rgba(40, 117, 86, 0.35);
+  background: var(--matcha-soft);
+}
+
+.sync-pill.is-synced .sync-dot {
+  background: var(--matcha);
+}
+
+.sync-pill.is-error {
+  color: var(--vermilion);
+  border-color: rgba(201, 77, 59, 0.35);
+  background: var(--vermilion-soft);
+}
+
+.sync-pill.is-error .sync-dot {
+  background: var(--vermilion);
+}
+
+.sync-pill.is-syncing .sync-dot {
+  background: var(--amber);
 }
 
 .charset-dot {
@@ -1533,6 +1570,52 @@ select:focus-visible {
   font-size: 12px;
   color: var(--text-secondary);
   margin-bottom: 12px;
+}
+
+.ai-status-box.is-ready {
+  background: var(--matcha-soft);
+  border-color: rgba(40, 117, 86, 0.35);
+  color: #164b36;
+}
+
+.ai-status-box.is-error {
+  background: var(--vermilion-soft);
+  border-color: rgba(201, 77, 59, 0.35);
+  color: #7c2216;
+}
+
+.sync-code-card {
+  background: var(--surface-tint);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 14px;
+  margin-bottom: 14px;
+  text-align: center;
+}
+
+.sync-code-value {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 20px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  color: var(--indigo);
+  margin: 6px 0 10px;
+  user-select: all;
+}
+
+.form-hint {
+  margin: 4px 0 0;
+  font-size: 11px;
+  color: var(--text-muted);
+}
+
+.select-input {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1.5px solid var(--border-strong);
+  border-radius: 10px;
+  background: var(--surface);
+  font-size: 14px;
 }
 
 /* ==================== 모바일 하단 네비 ==================== */

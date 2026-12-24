@@ -1,12 +1,48 @@
 (function () {
   'use strict';
 
-  const { charset, storage: storageMod, speech, generator: generatorMod, ui } = window.KanaApp;
+  const { charset, storage: storageMod, sync: syncMod, speech, generator: generatorMod, ui } = window.KanaApp;
 
   const store = storageMod.createStorage();
   const gen = generatorMod.createGenerator(store);
 
   const initialSettings = store.getState().settings;
+
+  const syncManager = syncMod
+    ? syncMod.createSyncManager(
+        store,
+        () => {
+          renderHeaderSyncPill();
+          if (appState.modalOpen && appState.modalTab === 'sync') renderSettingsModal();
+        },
+        () => {
+          const s = store.getState().settings;
+          if (s.level) appState.level = s.level;
+          if (s.mode) appState.mode = s.mode;
+          renderAll();
+        }
+      )
+    : null;
+
+  function renderHeaderSyncPill() {
+    const pill = document.getElementById('btn-open-sync');
+    const label = document.getElementById('header-sync-label');
+    if (!pill || !label || !syncManager) return;
+    const st = syncManager.getStatus();
+    pill.classList.remove('is-synced', 'is-syncing', 'is-error');
+    if (st.state === 'synced') {
+      pill.classList.add('is-synced');
+      label.textContent = '동기화됨';
+    } else if (st.state === 'syncing' || st.state === 'connecting') {
+      pill.classList.add('is-syncing');
+      label.textContent = '동기화 중';
+    } else if (st.state === 'error') {
+      pill.classList.add('is-error');
+      label.textContent = '연동 오류';
+    } else {
+      label.textContent = '미연동';
+    }
+  }
 
   const appState = {
     activeTab: 'quiz',
@@ -36,6 +72,7 @@
     bookmarkFilter: '전체',
     modalOpen: false,
     modalTab: 'charset',
+    syncCodeDraft: '',
   };
 
   const recognizer = new speech.SpeechRecognizer({
@@ -452,8 +489,50 @@
         extraHiragana: charset.EXTRA_HIRAGANA,
         settings: store.getState().settings,
         prefetchStatus: gen.getPrefetchStatus(),
+        syncStatus: syncManager ? syncManager.getStatus() : { state: 'disconnected', code: '', lastSyncedAt: 0, message: '동기화 모듈을 불러오지 못했어요.' },
+        syncLink: syncManager && syncManager.getStatus().code ? syncManager.getSyncLink(syncManager.getStatus().code) : '',
+        syncCodeDraft: appState.syncCodeDraft,
       },
       {
+        onGenerateAndFillSyncCode: () => {
+          if (!syncManager) return;
+          appState.syncCodeDraft = syncManager.generateSyncCode();
+          renderSettingsModal();
+          ui.showToast('새 동기화 코드를 만들었어요! [연동 시작]을 눌러주세요.');
+        },
+        onConnectSync: async (rawCode) => {
+          if (!syncManager) return;
+          appState.syncCodeDraft = rawCode;
+          const res = await syncManager.connect(rawCode);
+          if (res.ok) {
+            ui.showToast('☁️ 기기 연동 완료! 기존 기록이 유지·동기화됩니다.');
+            renderAll();
+          } else {
+            renderSettingsModal();
+          }
+        },
+        onCopySyncLink: (link) => {
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(link).then(
+              () => ui.showToast('연동 링크를 복사했어요! 다른 기기에서 열어주세요.'),
+              () => ui.showToast('복사에 실패했어요. 동기화 코드를 직접 입력해 주세요.')
+            );
+          } else {
+            ui.showToast('동기화 코드를 복사해 다른 기기에 입력해 주세요.');
+          }
+        },
+        onPushSyncNow: async () => {
+          if (!syncManager) return;
+          const res = await syncManager.pushNow();
+          if (res.ok) ui.showToast('클라우드에 최신 기록을 저장했어요!');
+        },
+        onDisconnectSync: () => {
+          if (!syncManager) return;
+          syncManager.disconnect();
+          renderHeaderSyncPill();
+          renderSettingsModal();
+          ui.showToast('연동을 해제했어요. 로컬 기록은 그대로 남습니다.');
+        },
         onToggleChar: (ch) => {
           const isExtra = !charset.ALLOWED_33_SET.has(ch);
           const wasOn = store.getActiveCharset().has(ch);
@@ -586,6 +665,9 @@
       btn.addEventListener('click', () => switchTab(btn.dataset.tab));
     });
 
+    const openSyncBtn = document.getElementById('btn-open-sync');
+    if (openSyncBtn) openSyncBtn.addEventListener('click', () => openSettingsModal('sync'));
+
     const openSettingsBtn = document.getElementById('btn-open-settings');
     if (openSettingsBtn) openSettingsBtn.addEventListener('click', () => openSettingsModal('charset'));
 
@@ -661,7 +743,33 @@
 
   function init() {
     bindGlobalEvents();
+    renderHeaderSyncPill();
     startNewQuestionSet();
+
+    // URL 쿼리(?sync=...) 또는 저장된 syncCode로 자동 기기 연동
+    if (syncManager) {
+      let urlSyncCode = '';
+      try {
+        const params = new URLSearchParams(window.location.search);
+        urlSyncCode = params.get('sync') || '';
+        if (urlSyncCode && window.history && window.history.replaceState) {
+          const cleanUrl = new URL(window.location.href);
+          cleanUrl.searchParams.delete('sync');
+          window.history.replaceState({}, document.title, cleanUrl.toString());
+        }
+      } catch (_) {
+        urlSyncCode = '';
+      }
+      const savedSyncCode = store.getState().settings.syncCode || '';
+      const codeToConnect = urlSyncCode || savedSyncCode;
+      if (codeToConnect) {
+        syncManager.connect(codeToConnect).then((res) => {
+          if (res.ok && urlSyncCode) {
+            ui.showToast('☁️ 연동 링크로 기존 학습 기록을 불러왔어요!');
+          }
+        });
+      }
+    }
   }
 
   if (document.readyState === 'loading') {

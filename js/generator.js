@@ -414,20 +414,61 @@
       return questions;
     }
 
-    function normalizeAiResponseItems(payload, level, activeCharset, strict) {
-      let rawList = [];
-      if (Array.isArray(payload)) {
-        rawList = payload;
-      } else if (payload && Array.isArray(payload.items)) {
-        rawList = payload.items;
-      } else if (payload && payload.choices && payload.choices[0] && payload.choices[0].message) {
+    function stripCodeFences(text) {
+      if (typeof text !== 'string') return '';
+      let cleaned = text.trim();
+      const fenceMatch = cleaned.match(/```(?:json)?\s*([\s\S]*?)```/i);
+      if (fenceMatch && fenceMatch[1]) {
+        cleaned = fenceMatch[1].trim();
+      }
+      if (!cleaned.startsWith('{') && !cleaned.startsWith('[')) {
+        const startObj = cleaned.indexOf('{');
+        const endObj = cleaned.lastIndexOf('}');
+        if (startObj >= 0 && endObj > startObj) {
+          cleaned = cleaned.slice(startObj, endObj + 1);
+        }
+      }
+      return cleaned;
+    }
+
+    function extractRawItemsFromPayload(payload) {
+      if (Array.isArray(payload)) return payload;
+      if (payload && Array.isArray(payload.items)) return payload.items;
+
+      // OpenAI 호환 응답
+      if (payload && payload.choices && payload.choices[0] && payload.choices[0].message) {
         try {
-          const content = JSON.parse(payload.choices[0].message.content);
-          rawList = Array.isArray(content) ? content : Array.isArray(content.items) ? content.items : [];
+          const content = JSON.parse(stripCodeFences(payload.choices[0].message.content));
+          return Array.isArray(content) ? content : Array.isArray(content.items) ? content.items : [];
         } catch (_) {
           return [];
         }
       }
+
+      // Gemini 네이티브 응답 (AI Studio / Vertex AI Express Mode)
+      if (
+        payload &&
+        Array.isArray(payload.candidates) &&
+        payload.candidates[0] &&
+        payload.candidates[0].content &&
+        Array.isArray(payload.candidates[0].content.parts)
+      ) {
+        const textPart = payload.candidates[0].content.parts
+          .map((p) => (p && typeof p.text === 'string' ? p.text : ''))
+          .join('');
+        try {
+          const content = JSON.parse(stripCodeFences(textPart));
+          return Array.isArray(content) ? content : Array.isArray(content.items) ? content.items : [];
+        } catch (_) {
+          return [];
+        }
+      }
+
+      return [];
+    }
+
+    function normalizeAiResponseItems(payload, level, activeCharset, strict) {
+      const rawList = extractRawItemsFromPayload(payload);
 
       const accepted = [];
       for (const raw of rawList) {
@@ -458,17 +499,78 @@
       return accepted;
     }
 
+    function resolveAiRequest(settings, activeCharset, level) {
+      const provider = settings.aiProvider || 'gemini-aistudio';
+      const allowedList = Array.from(activeCharset).join(',');
+      const systemPrompt =
+        'Return strictly valid JSON {"items":[{"jp":"...","readingKo":"...","meaningKo":"...","toneTag":"존댓말|반말/친한 형·친구|중립/공통","situationTag":"...","nuanceNote":"...","tokens":[{"jp":"...","readingKo":"...","meaningKo":"...","pos":"명사|조사|형용사|표현"}]}]} with natural Japanese daily conversation using ONLY these hiragana characters (no kanji, no katakana, no small kana, no handakuten): ' +
+        allowedList;
+      const userPrompt = `Generate 3 natural ${level === 'all' ? 'beginner' : level} Japanese sentences in JSON. Mark particle は pronunciation as 와 in Korean readingKo and tokens.`;
+
+      if (provider === 'gemini-vertex-express' || provider === 'gemini-aistudio') {
+        const model = String(settings.aiModel || 'gemini-2.5-flash-lite').trim() || 'gemini-2.5-flash-lite';
+        const defaultUrl =
+          provider === 'gemini-vertex-express'
+            ? `https://aiplatform.googleapis.com/v1/publishers/google/models/${encodeURIComponent(model)}:generateContent`
+            : `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`;
+        const url = settings.aiEndpoint && settings.aiEndpoint.includes(':generateContent')
+          ? settings.aiEndpoint.trim()
+          : defaultUrl;
+
+        return {
+          url,
+          provider,
+          headers: {
+            'Content-Type': 'application/json',
+            'x-goog-api-key': settings.aiApiKey,
+          },
+          body: {
+            systemInstruction: { parts: [{ text: systemPrompt }] },
+            contents: [{ role: 'user', parts: [{ text: userPrompt }] }],
+            generationConfig: {
+              temperature: 0.7,
+              responseMimeType: 'application/json',
+            },
+          },
+        };
+      }
+
+      // OpenAI 호환 엔드포인트
+      return {
+        url: settings.aiEndpoint,
+        provider: 'openai-compat',
+        headers: {
+          'Content-Type': 'application/json',
+          Authorization: `Bearer ${settings.aiApiKey}`,
+        },
+        body: {
+          model: settings.aiModel || 'gpt-4o-mini',
+          temperature: 0.7,
+          response_format: { type: 'json_object' },
+          messages: [
+            { role: 'system', content: systemPrompt },
+            { role: 'user', content: userPrompt },
+          ],
+        },
+      };
+    }
+
     /**
      * 선택적 백그라운드 AI 프리패치.
+     * - Gemini AI Studio / Vertex Express / OpenAI 호환 지원
      * - 짧은 타임아웃(3~5초) + AbortController 취소
      * - 실패/타임아웃/검증 불합격 시 조용히 로컬 폴백 유지
      */
     async function prefetchAiInBackground(level, fetchImpl) {
       const settings = storage.getState().settings;
-      if (!settings.aiEnabled || !settings.aiEndpoint || !settings.aiApiKey) {
+      const provider = settings.aiProvider || 'gemini-aistudio';
+      const needsEndpoint = provider === 'openai-compat';
+      if (!settings.aiEnabled || !settings.aiApiKey || (needsEndpoint && !settings.aiEndpoint)) {
         prefetchStatus = {
           state: 'idle',
-          message: 'AI 확장 꺼짐 · 로컬 검증 풀 즉시 출제 중',
+          message: settings.aiApiKey
+            ? 'AI 백그라운드 프리패치가 꺼져 있어요 (로컬 140문장 풀 사용)'
+            : '미연결 · API 키 입력 후 [프리패치 테스트]로 연결하세요',
           bufferedCount: aiPrefetchBuffer.length,
           lastUpdatedAt: Date.now(),
         };
@@ -483,7 +585,7 @@
         }
       }
 
-      const timeoutMs = Math.min(5000, Math.max(3000, Number(settings.aiTimeoutMs) || 4000));
+      const timeoutMs = Math.min(5000, Math.max(3000, Number(settings.aiTimeoutMs) || 5000));
       const controller = new AbortController();
       activeController = controller;
       const timerId = setTimeout(() => controller.abort(), timeoutMs);
@@ -505,36 +607,26 @@
       };
 
       try {
-        const body = {
-          model: settings.aiModel || 'default',
-          temperature: 0.7,
-          messages: [
-            {
-              role: 'system',
-              content:
-                'Return strictly JSON {"items":[...]} with natural Japanese daily conversation using ONLY these hiragana characters: ' +
-                Array.from(activeCharset).join(','),
-            },
-            {
-              role: 'user',
-              content: `Generate 3 natural ${level} sentences with tokens, readingKo (particle は as 와), meaningKo, toneTag, situationTag, nuanceNote.`,
-            },
-          ],
-        };
-
-        const response = await doFetch(settings.aiEndpoint, {
+        const req = resolveAiRequest(settings, activeCharset, level);
+        const response = await doFetch(req.url, {
           method: 'POST',
-          headers: {
-            'Content-Type': 'application/json',
-            Authorization: `Bearer ${settings.aiApiKey}`,
-          },
-          body: JSON.stringify(body),
+          headers: req.headers,
+          body: JSON.stringify(req.body),
           signal: controller.signal,
         });
 
         clearTimeout(timerId);
         if (!response || !response.ok) {
-          throw new Error(`HTTP ${response ? response.status : 'unknown'}`);
+          const code = response ? response.status : 0;
+          const hint =
+            code === 401 || code === 403
+              ? 'API 키 권한 또는 제공자 선택(AI Studio vs Vertex Express)을 확인하세요.'
+              : code === 404
+                ? '모델명 또는 엔드포인트 URL을 확인하세요.'
+                : code === 429
+                  ? '호출 한도를 초과했어요. 잠시 후 다시 시도하세요.'
+                  : '외부 AI 응답 오류가 발생했어요.';
+          throw new Error(`HTTP ${code} — ${hint}`);
         }
 
         const payload = await response.json();
@@ -551,8 +643,8 @@
           state: validItems.length > 0 ? 'ready' : 'fallback',
           message:
             validItems.length > 0
-              ? `검증 통과 AI 문장 ${validItems.length}개 준비됨`
-              : 'AI 응답이 문자셋/형식 검증을 통과하지 못해 로컬 풀을 유지해요.',
+              ? `✅ AI 연결됨 · 검증 통과 문장 ${validItems.length}개 준비됨`
+              : '연결은 됐지만 응답이 33자/형식 검증을 통과하지 못해 로컬 풀을 유지해요.',
           bufferedCount: aiPrefetchBuffer.length,
           lastUpdatedAt: Date.now(),
         };
@@ -560,11 +652,14 @@
       } catch (err) {
         clearTimeout(timerId);
         const aborted = err && err.name === 'AbortError';
+        const safeMsg = err && err.message ? String(err.message).replace(/(AIza|AQ\.)[A-Za-z0-9._-]+/g, '<KEY>') : '';
         prefetchStatus = {
           state: 'fallback',
           message: aborted
-            ? 'AI 응답 시간 초과/취소 → 로컬 검증 풀로 즉시 계속합니다.'
-            : 'AI 연결 실패 → 로컬 검증 풀로 즉시 계속합니다.',
+            ? 'AI 응답 시간 초과(5초)/취소 → 로컬 검증 풀로 즉시 계속합니다.'
+            : safeMsg.startsWith('HTTP ')
+              ? `연결 실패 (${safeMsg}) → 로컬 풀 유지`
+              : '네트워크/CORS 연결 실패 → 로컬 검증 풀로 즉시 계속합니다.',
           bufferedCount: aiPrefetchBuffer.length,
           lastUpdatedAt: Date.now(),
         };

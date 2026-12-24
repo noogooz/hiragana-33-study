@@ -9,6 +9,7 @@
   function createDefaultState() {
     return {
       version: 1,
+      updatedAt: 0,
       stats: {
         totalAnswered: 0,
         totalCorrect: 0,
@@ -36,11 +37,13 @@
         questionCount: 10,
         disabledBaseChars: [],
         unlockedExtraChars: [],
+        syncCode: '',
         aiEnabled: false,
+        aiProvider: 'gemini-aistudio', // 'gemini-aistudio' | 'gemini-vertex-express' | 'openai-compat'
         aiEndpoint: '',
         aiApiKey: '',
         aiModel: '',
-        aiTimeoutMs: 4000,
+        aiTimeoutMs: 5000,
       },
     };
   }
@@ -55,33 +58,54 @@
     }
   }
 
+  function normalizeLevelMap(src) {
+    return {
+      beginner: src && Array.isArray(src.beginner) ? src.beginner.slice() : [],
+      intermediate: src && Array.isArray(src.intermediate) ? src.intermediate.slice() : [],
+      advanced: src && Array.isArray(src.advanced) ? src.advanced.slice() : [],
+      all: src && Array.isArray(src.all) ? src.all.slice() : [],
+    };
+  }
+
   function mergeWithDefaults(parsed) {
     const def = createDefaultState();
     if (!parsed) return def;
+    const settings = Object.assign(
+      def.settings,
+      parsed.settings && typeof parsed.settings === 'object' ? parsed.settings : {}
+    );
+    if (!settings.aiProvider) {
+      settings.aiProvider = 'gemini-aistudio';
+    }
     return {
       version: 1,
+      updatedAt: Number.isFinite(Number(parsed.updatedAt)) ? Number(parsed.updatedAt) : 0,
       stats: Object.assign(def.stats, parsed.stats && typeof parsed.stats === 'object' ? parsed.stats : {}),
       charWeakness: parsed.charWeakness && typeof parsed.charWeakness === 'object' ? parsed.charWeakness : {},
       wrongNotes: Array.isArray(parsed.wrongNotes) ? parsed.wrongNotes.filter((w) => w && w.id && w.item) : [],
       bookmarks: Array.isArray(parsed.bookmarks) ? parsed.bookmarks.filter((b) => b && b.id && b.item) : [],
-      recentIds: {
-        beginner: parsed.recentIds && Array.isArray(parsed.recentIds.beginner) ? parsed.recentIds.beginner : [],
-        intermediate: parsed.recentIds && Array.isArray(parsed.recentIds.intermediate) ? parsed.recentIds.intermediate : [],
-        advanced: parsed.recentIds && Array.isArray(parsed.recentIds.advanced) ? parsed.recentIds.advanced : [],
-        all: parsed.recentIds && Array.isArray(parsed.recentIds.all) ? parsed.recentIds.all : [],
-      },
-      lastSetIds: {
-        beginner: parsed.lastSetIds && Array.isArray(parsed.lastSetIds.beginner) ? parsed.lastSetIds.beginner : [],
-        intermediate: parsed.lastSetIds && Array.isArray(parsed.lastSetIds.intermediate) ? parsed.lastSetIds.intermediate : [],
-        advanced: parsed.lastSetIds && Array.isArray(parsed.lastSetIds.advanced) ? parsed.lastSetIds.advanced : [],
-        all: parsed.lastSetIds && Array.isArray(parsed.lastSetIds.all) ? parsed.lastSetIds.all : [],
-      },
-      settings: Object.assign(def.settings, parsed.settings && typeof parsed.settings === 'object' ? parsed.settings : {}),
+      recentIds: normalizeLevelMap(parsed.recentIds),
+      lastSetIds: normalizeLevelMap(parsed.lastSetIds),
+      settings,
     };
   }
 
-  function cloneItemSnapshot(item) {
-    return JSON.parse(JSON.stringify(item));
+  function cloneSnapshot(obj) {
+    return JSON.parse(JSON.stringify(obj));
+  }
+
+  function mergeUniqueStrings(a, b) {
+    const out = [];
+    const seen = new Set();
+    for (const list of [a, b]) {
+      if (!Array.isArray(list)) continue;
+      for (const item of list) {
+        if (typeof item !== 'string' || !item || seen.has(item)) continue;
+        seen.add(item);
+        out.push(item);
+      }
+    }
+    return out;
   }
 
   function createStorage(customBackend) {
@@ -91,6 +115,8 @@
 
     let memoryFallback = null;
     let state = load();
+    let listeners = [];
+    let suppressNotify = false;
 
     function load() {
       try {
@@ -101,7 +127,7 @@
       }
     }
 
-    function save() {
+    function persistOnly() {
       try {
         const serialized = JSON.stringify(state);
         if (backend) {
@@ -112,6 +138,31 @@
       } catch (_) {
         // QuotaExceeded 등 저장 실패 시 앱 동작은 유지
       }
+    }
+
+    function save(options) {
+      const opts = options || {};
+      if (!opts.skipTimestamp) {
+        state.updatedAt = Date.now();
+      }
+      persistOnly();
+      if (!suppressNotify && !opts.silent) {
+        for (const fn of listeners) {
+          try {
+            fn(state);
+          } catch (_) {
+            // ignore listener errors
+          }
+        }
+      }
+    }
+
+    function onChange(listener) {
+      if (typeof listener !== 'function') return () => {};
+      listeners.push(listener);
+      return () => {
+        listeners = listeners.filter((fn) => fn !== listener);
+      };
     }
 
     function getState() {
@@ -140,6 +191,154 @@
     function isStrict33Mode() {
       const active = getActiveCharset();
       return charsetMod.isSameAs33Set(active);
+    }
+
+    function exportCloudPayload() {
+      const safeSettings = cloneSnapshot(state.settings || {});
+      // API 키와 동기화 코드 자체는 클라우드 문서에 저장하지 않음 (보안)
+      delete safeSettings.aiApiKey;
+      delete safeSettings.syncCode;
+      return {
+        stats: cloneSnapshot(state.stats),
+        charWeakness: cloneSnapshot(state.charWeakness),
+        wrongNotes: cloneSnapshot(state.wrongNotes),
+        bookmarks: cloneSnapshot(state.bookmarks),
+        recentIds: cloneSnapshot(state.recentIds),
+        lastSetIds: cloneSnapshot(state.lastSetIds),
+        settings: safeSettings,
+      };
+    }
+
+    /**
+     * 최초 기기 연동 시 기존 로컬 기록과 원격 기록을 손실 없이 스마트 병합한다.
+     */
+    function mergeInitialCloudPayload(remotePayload, remoteUpdatedAt) {
+      if (!remotePayload || typeof remotePayload !== 'object') return false;
+      const local = state;
+      const remote = mergeWithDefaults(remotePayload);
+
+      // stats: 누적 최대값 보존 (동일 기기 중복 가산 방지)
+      const mergedStats = {
+        totalAnswered: Math.max(local.stats.totalAnswered || 0, remote.stats.totalAnswered || 0),
+        totalCorrect: Math.max(local.stats.totalCorrect || 0, remote.stats.totalCorrect || 0),
+        currentStreak: (remoteUpdatedAt || 0) >= (local.updatedAt || 0)
+          ? remote.stats.currentStreak || 0
+          : local.stats.currentStreak || 0,
+        bestStreak: Math.max(local.stats.bestStreak || 0, remote.stats.bestStreak || 0),
+      };
+      if (mergedStats.totalCorrect > mergedStats.totalAnswered) {
+        mergedStats.totalAnswered = mergedStats.totalCorrect;
+      }
+
+      // charWeakness: 글자별 최대 wrong / attempts 보존
+      const mergedWeak = cloneSnapshot(local.charWeakness || {});
+      for (const [ch, rData] of Object.entries(remote.charWeakness || {})) {
+        if (!rData || typeof rData !== 'object') continue;
+        const lData = mergedWeak[ch] || { wrong: 0, attempts: 0 };
+        mergedWeak[ch] = {
+          wrong: Math.max(lData.wrong || 0, rData.wrong || 0),
+          attempts: Math.max(lData.attempts || 0, rData.attempts || 0),
+        };
+      }
+
+      // wrongNotes: id 기준 합집합 (최신/오답수 큰 쪽 유지)
+      const wrongMap = new Map();
+      for (const entry of local.wrongNotes.concat(remote.wrongNotes)) {
+        if (!entry || !entry.id || !entry.item) continue;
+        const prev = wrongMap.get(entry.id);
+        if (!prev) {
+          wrongMap.set(entry.id, cloneSnapshot(entry));
+        } else {
+          const newer = (entry.lastWrongAt || 0) >= (prev.lastWrongAt || 0) ? entry : prev;
+          wrongMap.set(entry.id, {
+            id: entry.id,
+            wrongCount: Math.max(prev.wrongCount || 1, entry.wrongCount || 1),
+            lastWrongAt: Math.max(prev.lastWrongAt || 0, entry.lastWrongAt || 0),
+            lastUserAnswer: newer.lastUserAnswer || '',
+            item: cloneSnapshot(newer.item),
+          });
+        }
+      }
+      const mergedWrongs = Array.from(wrongMap.values())
+        .sort((a, b) => (b.lastWrongAt || 0) - (a.lastWrongAt || 0))
+        .slice(0, 200);
+
+      // bookmarks: id 기준 합집합
+      const bmMap = new Map();
+      for (const entry of local.bookmarks.concat(remote.bookmarks)) {
+        if (!entry || !entry.id || !entry.item) continue;
+        const prev = bmMap.get(entry.id);
+        if (!prev || (entry.savedAt || 0) > (prev.savedAt || 0)) {
+          bmMap.set(entry.id, cloneSnapshot(entry));
+        }
+      }
+      const mergedBookmarks = Array.from(bmMap.values()).sort((a, b) => (b.savedAt || 0) - (a.savedAt || 0));
+
+      // recentIds / lastSetIds
+      const mergedRecent = {
+        beginner: mergeUniqueStrings(local.recentIds.beginner, remote.recentIds.beginner),
+        intermediate: mergeUniqueStrings(local.recentIds.intermediate, remote.recentIds.intermediate),
+        advanced: mergeUniqueStrings(local.recentIds.advanced, remote.recentIds.advanced),
+        all: mergeUniqueStrings(local.recentIds.all, remote.recentIds.all),
+      };
+      const mergedLastSet = (remoteUpdatedAt || 0) >= (local.updatedAt || 0)
+        ? remote.lastSetIds
+        : local.lastSetIds;
+
+      // settings: 해금 글자는 합집합, 로컬 aiApiKey & syncCode는 절대 덮어쓰지 않음
+      const localApiKey = local.settings.aiApiKey || '';
+      const localSyncCode = local.settings.syncCode || '';
+      const preferRemote = (remoteUpdatedAt || 0) > (local.updatedAt || 0);
+      const baseSettings = preferRemote ? remote.settings : local.settings;
+      const mergedSettings = Object.assign({}, createDefaultState().settings, baseSettings, {
+        unlockedExtraChars: mergeUniqueStrings(
+          local.settings.unlockedExtraChars,
+          remote.settings.unlockedExtraChars
+        ),
+        disabledBaseChars: mergeUniqueStrings(
+          local.settings.disabledBaseChars,
+          remote.settings.disabledBaseChars
+        ).filter((ch) => charsetMod.ALLOWED_33_SET.has(ch)),
+        aiApiKey: localApiKey,
+        syncCode: localSyncCode,
+      });
+
+      state = {
+        version: 1,
+        updatedAt: Math.max(Date.now(), remoteUpdatedAt || 0),
+        stats: mergedStats,
+        charWeakness: mergedWeak,
+        wrongNotes: mergedWrongs,
+        bookmarks: mergedBookmarks,
+        recentIds: mergedRecent,
+        lastSetIds: mergedLastSet,
+        settings: mergedSettings,
+      };
+      save({ silent: true, skipTimestamp: true });
+      return true;
+    }
+
+    /**
+     * 실시간 동기화 중 다른 기기에서 더 최신 스냅샷이 도착했을 때 적용한다.
+     * (오답 삭제 / 즐겨찾기 해제 / 문자셋 복원도 그대로 반영, 로컬 aiApiKey/syncCode 보존)
+     */
+    function applyRemoteCloudPayload(remotePayload, remoteUpdatedAt) {
+      if (!remotePayload || typeof remotePayload !== 'object') return false;
+      const rTime = Number(remoteUpdatedAt) || 0;
+      if (rTime <= (state.updatedAt || 0)) return false;
+
+      const localApiKey = state.settings.aiApiKey || '';
+      const localSyncCode = state.settings.syncCode || '';
+      const next = mergeWithDefaults(remotePayload);
+      next.updatedAt = rTime;
+      next.settings.aiApiKey = localApiKey;
+      next.settings.syncCode = localSyncCode;
+
+      suppressNotify = true;
+      state = next;
+      save({ silent: true, skipTimestamp: true });
+      suppressNotify = false;
+      return true;
     }
 
     function recordAnswer(item, isCorrect, userAnswer) {
@@ -173,7 +372,7 @@
           state.wrongNotes[existingIdx].wrongCount += 1;
           state.wrongNotes[existingIdx].lastWrongAt = now;
           state.wrongNotes[existingIdx].lastUserAnswer = String(userAnswer || '');
-          state.wrongNotes[existingIdx].item = cloneItemSnapshot(item);
+          state.wrongNotes[existingIdx].item = cloneSnapshot(item);
           const [moved] = state.wrongNotes.splice(existingIdx, 1);
           state.wrongNotes.unshift(moved);
         } else {
@@ -182,7 +381,7 @@
             wrongCount: 1,
             lastWrongAt: now,
             lastUserAnswer: String(userAnswer || ''),
-            item: cloneItemSnapshot(item),
+            item: cloneSnapshot(item),
           });
         }
         if (state.wrongNotes.length > 200) {
@@ -222,7 +421,7 @@
       state.bookmarks.unshift({
         id: item.id,
         savedAt: Date.now(),
-        item: cloneItemSnapshot(item),
+        item: cloneSnapshot(item),
       });
       save();
       return true;
@@ -290,16 +489,16 @@
       save();
     }
 
-    function updateSettings(partial) {
+    function updateSettings(partial, options) {
       if (!partial || typeof partial !== 'object') return state.settings;
       if (partial.aiTimeoutMs !== undefined) {
         const num = Number(partial.aiTimeoutMs);
         partial = Object.assign({}, partial, {
-          aiTimeoutMs: Number.isFinite(num) ? Math.min(5000, Math.max(3000, num)) : 4000,
+          aiTimeoutMs: Number.isFinite(num) ? Math.min(5000, Math.max(3000, num)) : 5000,
         });
       }
       state.settings = Object.assign({}, state.settings, partial);
-      save();
+      save(options);
       return state.settings;
     }
 
@@ -311,7 +510,7 @@
           disabled.delete(ch);
         } else {
           const active = getActiveCharset();
-          if (active.size <= 3) return false; // 최소 3자 유지
+          if (active.size <= 3) return false;
           disabled.add(ch);
         }
         state.settings.disabledBaseChars = Array.from(disabled);
@@ -340,6 +539,10 @@
       getStats,
       getActiveCharset,
       isStrict33Mode,
+      onChange,
+      exportCloudPayload,
+      mergeInitialCloudPayload,
+      applyRemoteCloudPayload,
       recordAnswer,
       getWrongNotes,
       removeWrongNote,

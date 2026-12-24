@@ -45,6 +45,10 @@
         </nav>
 
         <div class="header-actions">
+          <button type="button" class="sync-pill" id="btn-open-sync" title="기기 간 실시간 동기화 설정">
+            <span class="sync-dot" aria-hidden="true"></span>
+            <span id="header-sync-label">미연동</span>
+          </button>
           <button type="button" class="charset-pill" id="btn-open-charset" title="허용 문자셋 시뮬레이터 열기">
             <span class="charset-dot" aria-hidden="true"></span>
             <span id="header-charset-label">33자 엄격</span>
@@ -109,8 +113,9 @@
         <button type="button" class="icon-btn" id="btn-close-settings" aria-label="설정 닫기">✕</button>
       </div>
       <div class="modal-tabs" role="tablist">
-        <button type="button" class="modal-tab is-active" role="tab" data-modal-tab="charset">33자 해금 시뮬레이터</button>
-        <button type="button" class="modal-tab" role="tab" data-modal-tab="ai">AI 확장 설정</button>
+        <button type="button" class="modal-tab is-active" role="tab" data-modal-tab="charset">33자 해금</button>
+        <button type="button" class="modal-tab" role="tab" data-modal-tab="sync">☁️ 기기 연동</button>
+        <button type="button" class="modal-tab" role="tab" data-modal-tab="ai">🤖 AI 확장</button>
       </div>
       <div class="modal-body" id="settings-modal-body"></div>
     </div>
@@ -119,10 +124,15 @@
   <!-- 토스트 알림 -->
   <div class="toast-container" id="toast-container" aria-live="polite"></div>
 
+  <!-- Firebase v10 Compat SDK (실시간 기기 연동용) -->
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js" defer></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js" defer></script>
+
   <!-- 스크립트 (file:// 및 로컬 서버 양쪽 호환을 위한 defer 순서 로드) -->
   <script src="js/charset.js" defer></script>
   <script src="js/corpus.js" defer></script>
   <script src="js/storage.js" defer></script>
+  <script src="js/sync.js" defer></script>
   <script src="js/speech.js" defer></script>
   <script src="js/generator.js" defer></script>
   <script src="js/ui.js" defer></script>
