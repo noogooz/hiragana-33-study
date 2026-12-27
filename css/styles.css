@@ -1757,3 +1757,666 @@ select:focus-visible {
     padding: 0 12px;
   }
 }
+
+/* ==================== 업그레이드: 오늘 목표 · 한→일 · 문법/회화 · 단어장 · 복습 ==================== */
+.daily-goal-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--surface-muted);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 4px 10px;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--text-secondary);
+}
+
+.daily-goal-chip.is-done {
+  background: var(--matcha-soft);
+  border-color: rgba(40, 117, 86, 0.25);
+  color: var(--matcha);
+}
+
+.daily-mini-track {
+  width: 56px;
+  height: 6px;
+  border-radius: 999px;
+  background: rgba(31, 36, 48, 0.1);
+  overflow: hidden;
+}
+
+.daily-mini-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: var(--indigo);
+  transition: width 0.25s ease;
+}
+
+.daily-goal-chip.is-done .daily-mini-fill {
+  background: var(--matcha);
+}
+
+.daily-goal-num {
+  color: var(--text);
+  font-variant-numeric: tabular-nums;
+}
+
+/* 모드 그룹화 */
+.mode-row-multi {
+  flex-wrap: wrap;
+  justify-content: flex-start;
+  gap: 8px 12px;
+}
+
+.mode-group-wrap {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 4px;
+  background: var(--surface-muted);
+  padding: 3px;
+  border-radius: 12px;
+}
+
+.mode-group-label {
+  font-size: 11px;
+  font-weight: 800;
+  color: var(--text-muted);
+  padding: 0 7px 0 6px;
+  letter-spacing: -0.02em;
+}
+
+/* 차분한 AI 대기 칩 */
+.ai-ready-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 10px;
+  padding: 4px 11px;
+  border-radius: 999px;
+  background: var(--matcha-soft);
+  color: var(--matcha);
+  font-size: 12px;
+  font-weight: 700;
+  border: 1px solid rgba(40, 117, 86, 0.2);
+}
+
+/* 한→일 프롬프트 및 보기 */
+.prompt-ko {
+  margin: 4px 0 0;
+  font-size: clamp(24px, 4.4vw, 34px);
+  font-weight: 800;
+  color: var(--text);
+  letter-spacing: -0.03em;
+  line-height: 1.35;
+}
+
+.choice-btn.is-jp-choice {
+  padding: 16px;
+}
+
+.choice-jp {
+  font-family: var(--font-jp);
+  font-size: clamp(18px, 2.8vw, 22px);
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+.feedback-jp-answer {
+  font-family: var(--font-jp);
+  font-size: clamp(22px, 3.6vw, 28px);
+  font-weight: 700;
+  color: var(--indigo);
+  margin-bottom: 4px;
+}
+
+/* 한→일 문장 조립 (타일 빌더) */
+.builder-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.builder-zone {
+  min-height: 68px;
+  padding: 12px;
+  border-radius: var(--radius-md);
+  background: var(--surface-tint);
+  border: 2px dashed var(--border-strong);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.builder-placeholder {
+  font-size: 13px;
+  color: var(--text-muted);
+}
+
+.tile-bank {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  padding: 6px 0;
+}
+
+.word-tile {
+  font-family: var(--font-jp);
+  font-size: 19px;
+  font-weight: 700;
+  padding: 10px 16px;
+  border-radius: 12px;
+  border: 1.5px solid var(--border-strong);
+  background: var(--surface);
+  color: var(--text);
+  box-shadow: 0 2px 0 var(--border-strong);
+  transition: transform 0.1s ease, background 0.15s ease, opacity 0.15s ease;
+}
+
+.word-tile:hover:not(:disabled) {
+  transform: translateY(-1px);
+  border-color: var(--indigo);
+}
+
+.word-tile.is-selected {
+  background: var(--indigo);
+  border-color: var(--indigo);
+  color: #fff;
+  box-shadow: 0 2px 0 #17233b;
+}
+
+.word-tile.is-used {
+  opacity: 0.28;
+  box-shadow: none;
+  cursor: default;
+}
+
+.tile-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+/* 힌트 바 & 직역 어순 대응 */
+.hint-bar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px;
+  margin-bottom: 10px;
+}
+
+.hint-box {
+  background: var(--amber-soft);
+  color: #7c4d08;
+  border: 1px solid rgba(180, 116, 18, 0.25);
+  border-radius: 10px;
+  padding: 8px 12px;
+  font-size: 13px;
+  font-weight: 600;
+  margin-bottom: 8px;
+  text-align: left;
+  width: 100%;
+}
+
+.literal-map-section {
+  margin-top: 12px;
+}
+
+.literal-map {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.literal-chip {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 6px 10px;
+  min-width: 64px;
+}
+
+.literal-jp {
+  font-family: var(--font-jp);
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--indigo);
+}
+
+.literal-ko {
+  font-size: 11px;
+  color: var(--text-secondary);
+  margin-top: 2px;
+}
+
+/* 공용 서브탭 */
+.sub-tabs {
+  display: inline-flex;
+  gap: 4px;
+  padding: 4px;
+  border-radius: 14px;
+  background: var(--surface-muted);
+  margin-bottom: 14px;
+}
+
+.sub-tab {
+  border: 0;
+  background: transparent;
+  padding: 8px 16px;
+  border-radius: 10px;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--text-secondary);
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+.sub-tab.is-active {
+  background: var(--surface);
+  color: var(--indigo);
+  box-shadow: var(--shadow-sm);
+}
+
+/* 문법 가이드 */
+.grammar-list {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.grammar-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 18px;
+  box-shadow: var(--shadow-sm);
+}
+
+.grammar-card.is-locked {
+  border-style: dashed;
+  background: #faf7f1;
+}
+
+.grammar-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.grammar-title {
+  margin: 6px 0 0;
+  font-size: 18px;
+  font-weight: 800;
+  color: var(--text);
+}
+
+.grammar-formula {
+  display: inline-block;
+  margin-top: 10px;
+  padding: 6px 12px;
+  border-radius: 10px;
+  background: var(--indigo-soft);
+  color: var(--indigo);
+  font-family: var(--font-jp), var(--font-ko);
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.grammar-summary {
+  margin: 10px 0 12px;
+  font-size: 14px;
+  color: var(--text-secondary);
+  line-height: 1.6;
+}
+
+.grammar-examples {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.grammar-example-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+}
+
+.grammar-ex-jp-line {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.grammar-ex-jp {
+  font-family: var(--font-jp);
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.grammar-ex-reading {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--indigo);
+  margin-top: 2px;
+}
+
+.grammar-ex-meaning {
+  font-size: 13px;
+  color: var(--text-secondary);
+}
+
+/* 실전 회화 채팅 */
+.dialogue-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 14px;
+}
+
+.chat-stream {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 16px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-sm);
+}
+
+.chat-row {
+  display: flex;
+  justify-content: flex-start;
+}
+
+.chat-row.is-b {
+  justify-content: flex-end;
+}
+
+.chat-bubble {
+  max-width: min(86%, 540px);
+  padding: 12px 15px;
+  border-radius: 16px 16px 16px 4px;
+  background: var(--surface-tint);
+  border: 1px solid var(--border);
+}
+
+.chat-bubble.is-b {
+  border-radius: 16px 16px 4px 16px;
+  background: var(--indigo-soft);
+  border-color: rgba(39, 58, 94, 0.2);
+}
+
+.chat-bubble.is-playing {
+  outline: 2px solid var(--vermilion);
+  box-shadow: 0 0 0 4px var(--vermilion-soft);
+}
+
+.chat-role-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 4px;
+}
+
+.chat-role {
+  font-size: 11px;
+  font-weight: 800;
+  color: var(--text-muted);
+}
+
+.chat-jp {
+  font-family: var(--font-jp);
+  font-size: 19px;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.chat-reading {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--indigo);
+  margin-top: 2px;
+}
+
+.chat-ko {
+  font-size: 13px;
+  color: var(--text-secondary);
+  margin-top: 3px;
+}
+
+.roleplay-prompt {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--indigo);
+}
+
+.roleplay-result {
+  margin-top: 6px;
+  font-size: 12px;
+  font-weight: 700;
+  padding: 4px 8px;
+  border-radius: 8px;
+}
+
+.roleplay-result.is-correct {
+  background: var(--matcha-soft);
+  color: var(--matcha);
+}
+
+.roleplay-result.is-wrong {
+  background: var(--vermilion-soft);
+  color: var(--vermilion);
+}
+
+/* 단어장 & 플래시카드 */
+.vocab-mastery-track {
+  width: 140px;
+  height: 10px;
+  border-radius: 999px;
+  background: var(--surface-muted);
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+.vocab-toolbar {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.vocab-search {
+  max-width: 360px;
+}
+
+.vocab-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 12px;
+}
+
+.vocab-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  box-shadow: var(--shadow-sm);
+}
+
+.vocab-card.is-mastered {
+  background: #f5faf7;
+  border-color: rgba(40, 117, 86, 0.3);
+}
+
+.vocab-jp {
+  font-family: var(--font-jp);
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.vocab-reading {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--indigo);
+}
+
+.vocab-meaning {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.vocab-example {
+  font-size: 12px;
+  color: var(--text-muted);
+  margin-top: 4px;
+  line-height: 1.4;
+}
+
+.vocab-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: auto;
+  padding-top: 10px;
+}
+
+.btn-matcha {
+  background: var(--matcha);
+  color: #fff;
+  border: 0;
+}
+
+.btn-matcha:hover {
+  background: #1f5f45;
+}
+
+.flashcard-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  padding: 10px 0 20px;
+}
+
+.flashcard-progress {
+  font-size: 13px;
+  font-weight: 800;
+  color: var(--text-muted);
+}
+
+.flashcard {
+  width: 100%;
+  max-width: 520px;
+  min-height: 250px;
+  padding: 28px 22px;
+  border-radius: var(--radius-lg);
+  border: 2px solid var(--border);
+  background: var(--surface);
+  box-shadow: var(--shadow-md);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  text-align: center;
+  transition: transform 0.14s ease, border-color 0.2s ease, background 0.2s ease;
+}
+
+.flashcard:hover {
+  transform: translateY(-2px);
+  border-color: var(--indigo);
+}
+
+.flashcard.is-flipped {
+  background: var(--indigo-soft);
+  border-color: rgba(39, 58, 94, 0.35);
+}
+
+.flashcard-side-label {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--text-muted);
+}
+
+.flashcard-main-jp {
+  font-family: var(--font-jp);
+  font-size: clamp(34px, 6vw, 48px);
+  font-weight: 900;
+  color: var(--text);
+}
+
+.flashcard-main-ko {
+  font-size: clamp(24px, 4.5vw, 34px);
+  font-weight: 800;
+  color: var(--text);
+}
+
+.flashcard-reading {
+  font-size: 18px;
+  font-weight: 800;
+  color: var(--indigo);
+}
+
+.flashcard-meaning {
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.flashcard-example {
+  margin-top: 6px;
+  font-size: 13px;
+  color: var(--text-secondary);
+}
+
+.flashcard-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+}
+
+@media (max-width: 760px) {
+  .bottom-tab {
+    font-size: 10px;
+  }
+
+  .chat-bubble {
+    max-width: 94%;
+  }
+
+  .vocab-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+}
+
+@media (max-width: 460px) {
+  .vocab-grid {
+    grid-template-columns: 1fr;
+  }
+}

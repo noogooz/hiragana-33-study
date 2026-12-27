@@ -11,9 +11,18 @@
   const MODE_LABELS = {
     reading: '발음 맞히기',
     meaning: '뜻 맞히기',
-    speech: '음성 인식',
-    mix: '랜덤 믹스',
+    speech: '따라 말하기',
+    ko2jp_choice: '한→일 맞히기',
+    ko2jp_build: '한→일 문장 조립',
+    ko2jp_translate: '한→일 직역·말하기',
+    mix: '전체 믹스',
   };
+
+  const MODE_GROUPS = [
+    { label: '일→한', modes: ['reading', 'meaning', 'speech'] },
+    { label: '한→일', modes: ['ko2jp_choice', 'ko2jp_build', 'ko2jp_translate'] },
+    { label: '믹스', modes: ['mix'] },
+  ];
 
   function el(tag, attrs, children) {
     const node = document.createElement(tag);
@@ -132,7 +141,11 @@
   }
 
   function renderSummaryBar(container, data, handlers) {
-    const { stats, weakChars } = data;
+    const { stats, weakChars, dailyProgress } = data;
+    const goal = dailyProgress && dailyProgress.goal ? dailyProgress.goal : 20;
+    const todayCount = dailyProgress && Number.isFinite(dailyProgress.count) ? dailyProgress.count : 0;
+    const goalPct = Math.min(100, Math.round((todayCount / goal) * 100));
+
     const statsRow = el('div', { className: 'stats-row' }, [
       el('div', { className: 'stat-item' }, [
         el('span', { text: '누적 정답률' }),
@@ -143,6 +156,13 @@
         el('span', { text: '연속 정답' }),
         el('span', { className: 'stat-value is-streak', text: `${stats.currentStreak}` }),
         el('span', { text: `최고 ${stats.bestStreak}` }),
+      ]),
+      el('div', { className: 'daily-goal-chip' + (todayCount >= goal ? ' is-done' : '') }, [
+        el('span', { text: todayCount >= goal ? '오늘 목표 달성' : '오늘 목표' }),
+        el('div', { className: 'daily-mini-track' }, [
+          el('div', { className: 'daily-mini-fill', style: `width: ${goalPct}%` }),
+        ]),
+        el('span', { className: 'daily-goal-num', text: `${todayCount}/${goal}` }),
       ]),
     ]);
 
@@ -204,21 +224,23 @@
     );
     controls.appendChild(levelRow);
 
-    const modeRow = el('div', { className: 'control-row' });
-    const modeGroup = el('div', { className: 'control-group' }, [
-      el('span', { className: 'control-label', text: '모드' }),
-    ]);
-    for (const m of ['reading', 'meaning', 'speech', 'mix']) {
-      modeGroup.appendChild(
-        el('button', {
-          type: 'button',
-          className: 'seg-btn' + (state.mode === m ? ' is-active' : ''),
-          text: MODE_LABELS[m],
-          onClick: () => handlers.onChangeMode(m),
-        })
-      );
+    const modeRow = el('div', { className: 'control-row mode-row-multi' });
+    for (const grp of MODE_GROUPS) {
+      const grpWrap = el('div', { className: 'mode-group-wrap' }, [
+        el('span', { className: 'mode-group-label', text: grp.label }),
+      ]);
+      for (const m of grp.modes) {
+        grpWrap.appendChild(
+          el('button', {
+            type: 'button',
+            className: 'seg-btn' + (state.mode === m ? ' is-active' : ''),
+            text: MODE_LABELS[m],
+            onClick: () => handlers.onChangeMode(m),
+          })
+        );
+      }
+      modeRow.appendChild(grpWrap);
     }
-    modeRow.appendChild(modeGroup);
     controls.appendChild(modeRow);
     nodes.push(controls);
 
@@ -329,13 +351,19 @@
       ])
     );
 
-    if (state.aiStatus && state.aiStatus.state !== 'idle') {
-      nodes.push(el('div', { className: 'ai-status-line', text: `⚡ ${state.aiStatus.message}` }));
+    if (state.aiStatus && state.aiStatus.bufferedCount > 0) {
+      nodes.push(
+        el('div', {
+          className: 'ai-ready-chip',
+          text: `✨ AI 새 문장 ${state.aiStatus.bufferedCount}개 대기 중`,
+        })
+      );
     }
 
     // 문제 카드
     const item = currentQ.item;
     const qMode = currentQ.questionMode;
+    const isKoToJp = qMode === 'ko2jp_choice' || qMode === 'ko2jp_build' || qMode === 'ko2jp_translate';
     const isSaved = handlers.isBookmarked(item.id);
 
     const card = el('article', { className: 'quiz-card' });
@@ -374,40 +402,50 @@
       reading: '다음 일본어의 자연스러운 한글 발음을 고르세요',
       meaning: '다음 일본어의 뜻을 고르세요',
       speech: '마이크로 소리 내어 읽거나 직접 입력해 보세요',
+      ko2jp_choice: '다음 한국어 표현에 맞는 일본어를 고르세요',
+      ko2jp_build: '단어 타일을 순서대로 눌러 일본어 문장을 완성하세요',
+      ko2jp_translate: '한국어를 보고 일본어로 직역해 말하거나 입력해 보세요',
     };
 
     const promptArea = el('div', { className: 'question-prompt-area' }, [
       el('p', { className: 'prompt-instruction', text: instructionMap[qMode] || '' }),
-      el('p', { className: 'prompt-jp', text: item.jp }),
+      el('p', {
+        className: isKoToJp ? 'prompt-ko' : 'prompt-jp',
+        text: isKoToJp ? item.meaningKo : item.jp,
+      }),
     ]);
 
     if (qMode === 'speech') {
       promptArea.appendChild(el('p', { className: 'prompt-hint', text: `뜻 힌트: ${item.meaningKo}` }));
     }
 
-    promptArea.appendChild(
-      el('div', { className: 'tts-row' }, [
-        el('button', {
-          type: 'button',
-          className: 'tts-btn',
-          text: '🔊 1.0x 듣기',
-          onClick: () => handlers.onSpeak(item.jp, 1.0),
-        }),
-        el('button', {
-          type: 'button',
-          className: 'tts-btn',
-          text: '🐢 0.7x 느리게',
-          onClick: () => handlers.onSpeak(item.jp, 0.7),
-        }),
-      ])
-    );
+    // 스포일러 방지: 한→일 맞히기·문장 조립은 정답 확인 전까지 TTS 숨김
+    if (!isKoToJp || state.answered) {
+      promptArea.appendChild(
+        el('div', { className: 'tts-row' }, [
+          el('button', {
+            type: 'button',
+            className: 'tts-btn',
+            text: '🔊 1.0x 듣기',
+            onClick: () => handlers.onSpeak(item.jp, 1.0),
+          }),
+          el('button', {
+            type: 'button',
+            className: 'tts-btn',
+            text: '🐢 0.7x 느리게',
+            onClick: () => handlers.onSpeak(item.jp, 0.7),
+          }),
+        ])
+      );
+    }
     card.appendChild(promptArea);
 
-    // 객관식 보기
-    if (qMode === 'reading' || qMode === 'meaning') {
+    // 객관식 보기 (일→한 & 한→일 맞히기)
+    if (qMode === 'reading' || qMode === 'meaning' || qMode === 'ko2jp_choice') {
       const grid = el('div', { className: 'choices-grid' });
       currentQ.choices.forEach((choice, idx) => {
         let cls = 'choice-btn';
+        if (qMode === 'ko2jp_choice') cls += ' is-jp-choice';
         if (state.answered) {
           if (choice.isCorrect) cls += ' is-correct';
           else if (state.selectedChoiceIndex === idx) cls += ' is-wrong';
@@ -424,15 +462,151 @@
             },
             [
               el('span', { className: 'choice-key', text: String(idx + 1) }),
-              el('span', { text: choice.text }),
+              el('span', { className: qMode === 'ko2jp_choice' ? 'choice-jp' : '', text: choice.text }),
             ]
           )
         );
       });
       card.appendChild(grid);
+    } else if (qMode === 'ko2jp_build') {
+      // 한→일 문장 조립 (타일 빌더)
+      const tc = currentQ.tileChallenge || { answerTokens: [], tiles: [] };
+      const selectedIds = Array.isArray(state.buildSelectedTileIds) ? state.buildSelectedTileIds : [];
+      const tileMap = new Map(tc.tiles.map((t) => [t.tileId, t]));
+
+      const builderWrap = el('div', { className: 'builder-wrap' });
+      const zone = el('div', { className: 'builder-zone' });
+      if (selectedIds.length === 0) {
+        zone.appendChild(
+          el('span', {
+            className: 'builder-placeholder',
+            text: '아래 일본어 타일을 순서대로 눌러 문장을 만들어 보세요',
+          })
+        );
+      } else {
+        for (const tid of selectedIds) {
+          const tile = tileMap.get(tid);
+          if (!tile) continue;
+          zone.appendChild(
+            el('button', {
+              type: 'button',
+              className: 'word-tile is-selected',
+              text: tile.text,
+              disabled: state.answered,
+              title: '클릭하면 빼기',
+              onClick: () => handlers.onRemoveBuildTile(tid),
+            })
+          );
+        }
+      }
+      builderWrap.appendChild(zone);
+
+      if (state.buildHintShown && !state.answered && tc.answerTokens.length > 0) {
+        builderWrap.appendChild(
+          el('div', {
+            className: 'hint-box',
+            text: `💡 첫 어절 힌트: "${tc.answerTokens[0]}" (총 ${tc.answerTokens.length}어절)`,
+          })
+        );
+      }
+
+      const bank = el('div', { className: 'tile-bank' });
+      const selectedSet = new Set(selectedIds);
+      for (const tile of tc.tiles) {
+        const used = selectedSet.has(tile.tileId);
+        bank.appendChild(
+          el('button', {
+            type: 'button',
+            className: 'word-tile' + (used ? ' is-used' : ''),
+            text: tile.text,
+            disabled: used || state.answered,
+            onClick: () => handlers.onAddBuildTile(tile.tileId),
+          })
+        );
+      }
+      builderWrap.appendChild(bank);
+
+      if (!state.answered) {
+        builderWrap.appendChild(
+          el('div', { className: 'tile-actions' }, [
+            el('button', {
+              type: 'button',
+              className: 'btn btn-ghost btn-sm',
+              text: '💡 첫 어절 힌트',
+              onClick: () => handlers.onShowBuildHint(),
+            }),
+            el('button', {
+              type: 'button',
+              className: 'btn btn-outline btn-sm',
+              text: '← 지우기',
+              disabled: selectedIds.length === 0,
+              onClick: () => handlers.onUndoBuildTile(),
+            }),
+            el('button', {
+              type: 'button',
+              className: 'btn btn-outline btn-sm',
+              text: '초기화',
+              disabled: selectedIds.length === 0,
+              onClick: () => handlers.onResetBuildTiles(),
+            }),
+            el('button', {
+              type: 'button',
+              className: 'btn btn-primary btn-sm',
+              text: '정답 확인',
+              disabled: selectedIds.length === 0,
+              onClick: () => handlers.onSubmitBuildAnswer(),
+            }),
+          ])
+        );
+      }
+      card.appendChild(builderWrap);
     } else {
-      // 음성 인식 + 직접 입력 폴백
+      // 음성 인식 + 한→일 직역·말하기 + 직접 입력 폴백
       const panel = el('div', { className: 'speech-panel' });
+
+      if (qMode === 'ko2jp_translate' && !state.answered) {
+        const tokens = Array.isArray(item.tokens) ? item.tokens : [];
+        const hintLevel = state.translateHintLevel || 0;
+        const hintBar = el('div', { className: 'hint-bar' }, [
+          el('button', {
+            type: 'button',
+            className: 'btn btn-outline btn-sm',
+            text: '💡 어절 힌트',
+            onClick: () => handlers.onCycleTranslateHint(1),
+          }),
+          el('button', {
+            type: 'button',
+            className: 'btn btn-outline btn-sm',
+            text: '💡 첫 단어 힌트',
+            onClick: () => handlers.onCycleTranslateHint(2),
+          }),
+          el('button', {
+            type: 'button',
+            className: 'btn btn-outline btn-sm',
+            text: '🔊 발음 힌트',
+            onClick: () => handlers.onSpeak(item.jp, 0.85),
+          }),
+        ]);
+        panel.appendChild(hintBar);
+
+        if (hintLevel >= 1 && tokens.length > 0) {
+          const pattern = tokens
+            .map((t) => `[${t.pos || '표현'}(${(t.jp || '').length})]`)
+            .join(' + ');
+          panel.appendChild(
+            el('div', { className: 'hint-box', text: `어절 구조: ${pattern}` })
+          );
+        }
+        if (hintLevel >= 2 && tokens.length > 0) {
+          panel.appendChild(
+            el('div', {
+              className: 'hint-box',
+              text: `첫 단어: ${tokens[0].jp} (${tokens[0].readingKo}) — ${tokens[0].meaningKo}`,
+            })
+          );
+        }
+      }
+
       const micIcon = el('span', { text: state.isListening ? '■' : '🎤', style: 'font-size: 26px;' });
       panel.appendChild(
         el(
@@ -451,7 +625,11 @@
       panel.appendChild(
         el('p', {
           className: 'speech-status' + (state.speechFallback ? ' is-fallback' : ''),
-          text: state.speechStatusText || '마이크 버튼을 눌러 일본어로 읽어보세요 (ja-JP)',
+          text:
+            state.speechStatusText ||
+            (qMode === 'ko2jp_translate'
+              ? '마이크로 일본어로 직역해 말하거나 아래에 직접 입력해 보세요 (ja-JP)'
+              : '마이크 버튼을 눌러 일본어로 읽어보세요 (ja-JP)'),
         })
       );
 
@@ -476,7 +654,10 @@
             el('input', {
               type: 'text',
               className: 'text-input',
-              placeholder: '직접 입력 (히라가나 또는 한글 발음)',
+              placeholder:
+                qMode === 'ko2jp_translate'
+                  ? '일본어 히라가나 또는 한글 발음으로 직역 입력'
+                  : '직접 입력 (히라가나 또는 한글 발음)',
               value: state.manualInputDraft || '',
               'aria-label': '음성 인식 대체 직접 입력',
               onInput: (e) => handlers.onManualInputDraft(e.target.value),
@@ -499,7 +680,11 @@
         className: 'feedback-panel ' + (state.lastCorrect ? 'is-correct' : 'is-wrong'),
       });
 
-      const verdictText = state.lastCorrect ? '✅ 정답이에요!' : '❌ 아쉬워요! 다시 확인해 봐요';
+      const verdictText = state.lastCorrect
+        ? '✅ 정답이에요!'
+        : state.lastNearMiss
+          ? '🟡 거의 맞았어요! 조사/어미를 한 번 더 확인해요'
+          : '❌ 아쉬워요! 다시 확인해 봐요';
       fb.appendChild(
         el('div', { className: 'feedback-head' }, [
           el('span', { className: 'feedback-verdict', text: verdictText }),
@@ -514,10 +699,31 @@
 
       fb.appendChild(
         el('div', { className: 'feedback-answer-box' }, [
+          isKoToJp
+            ? el('div', { className: 'feedback-jp-answer', text: item.jp })
+            : null,
           el('div', { className: 'feedback-reading' }, [renderPronunciationNode(item, true)]),
           el('div', { className: 'feedback-meaning', text: `뜻: ${item.meaningKo}` }),
         ])
       );
+
+      // 한↔일 직역 어순 대응 스트립 (한→일 모드 전용)
+      if (isKoToJp && Array.isArray(item.tokens) && item.tokens.length > 0) {
+        const mapWrap = el('div', { className: 'literal-map-section' }, [
+          el('p', { className: 'breakdown-title', text: '한↔일 직역 어순 대응' }),
+        ]);
+        const strip = el('div', { className: 'literal-map' });
+        for (const t of item.tokens) {
+          strip.appendChild(
+            el('div', { className: 'literal-chip' }, [
+              el('span', { className: 'literal-jp', text: t.jp }),
+              el('span', { className: 'literal-ko', text: t.meaningKo }),
+            ])
+          );
+        }
+        mapWrap.appendChild(strip);
+        fb.appendChild(mapWrap);
+      }
 
       if (item.nuanceNote) {
         fb.appendChild(
@@ -1071,9 +1277,9 @@
 
     const aiStatusCls =
       'ai-status-box' +
-      (prefetchStatus.state === 'ready'
+      (prefetchStatus.state === 'ready' || prefetchStatus.state === 'ok_empty'
         ? ' is-ready'
-        : prefetchStatus.state === 'fallback' || prefetchStatus.state === 'error'
+        : prefetchStatus.state === 'error'
           ? ' is-error'
           : '');
 
@@ -1083,7 +1289,7 @@
         document.createTextNode(prefetchStatus.message),
         el('div', {
           style: 'margin-top: 3px;',
-          text: `버퍼 대기 중인 검증 문장: ${prefetchStatus.bufferedCount}개 · 실패/타임아웃 시 0초 로컬 140문장 풀 자동 폴백`,
+          text: `대기 중인 검증 문장: ${prefetchStatus.bufferedCount}개 · 지연/오류 시에도 퀴즈는 0초 로컬 140문장 풀로 진행`,
         }),
       ])
     );
@@ -1190,10 +1396,10 @@
       type: 'number',
       className: 'text-input',
       id: 'ai-timeout-input',
-      min: '3000',
-      max: '5000',
-      step: '500',
-      value: String(settings.aiTimeoutMs || 5000),
+      min: '4000',
+      max: '12000',
+      step: '1000',
+      value: String(settings.aiTimeoutMs || 8000),
     });
 
     nodes.push(
@@ -1206,7 +1412,7 @@
             aiEndpoint: endpointInput.value.trim(),
             aiModel: modelInput.value.trim(),
             aiApiKey: keyInput.value.trim(),
-            aiTimeoutMs: Number(timeoutInput.value) || 5000,
+            aiTimeoutMs: Number(timeoutInput.value) || 8000,
           });
         },
       }, [
@@ -1229,7 +1435,7 @@
           endpointHint,
         ]),
         el('div', { className: 'form-group' }, [
-          el('label', { className: 'form-label', for: 'ai-timeout-input', text: '타임아웃 (ms, 3000~5000)' }),
+          el('label', { className: 'form-label', for: 'ai-timeout-input', text: '백그라운드 타임아웃 (ms, 4000~12000 · UI 대기 0초)' }),
           timeoutInput,
         ]),
         el('div', { className: 'note-actions', style: 'justify-content: flex-end; margin-top: 12px;' }, [
@@ -1257,6 +1463,584 @@
     clearAndAppend(container, nodes);
   }
 
+  function renderStudioView(container, data, handlers) {
+    const {
+      subTab,
+      lessons,
+      dialogues,
+      activeDialogueId,
+      playingTurn,
+      hideKo,
+      roleplayMode,
+      roleplayInputs,
+      roleplayResults,
+    } = data;
+
+    const nodes = [];
+    nodes.push(
+      el('div', { className: 'sub-tabs' }, [
+        el('button', {
+          type: 'button',
+          className: 'sub-tab' + (subTab === 'grammar' ? ' is-active' : ''),
+          text: `핵심 문법 (${lessons.length})`,
+          onClick: () => handlers.onChangeSubTab('grammar'),
+        }),
+        el('button', {
+          type: 'button',
+          className: 'sub-tab' + (subTab === 'dialogue' ? ' is-active' : ''),
+          text: `실전 회화 (${dialogues.length})`,
+          onClick: () => handlers.onChangeSubTab('dialogue'),
+        }),
+      ])
+    );
+
+    if (subTab === 'grammar') {
+      nodes.push(
+        el('div', { className: 'view-header-card' }, [
+          el('div', null, [
+            el('h2', { className: 'view-title', text: '핵심 문법 가이드' }),
+            el('p', {
+              className: 'view-desc',
+              text: '배운 히라가나 33자로 바로 쓸 수 있는 필수 문법 7강과, 해금하면 열리는 보너스 3강이에요.',
+            }),
+          ]),
+        ])
+      );
+
+      const list = el('div', { className: 'grammar-list' });
+      for (const lesson of lessons) {
+        const card = el('article', {
+          className: 'grammar-card' + (lesson.isUnlocked ? '' : ' is-locked'),
+        });
+
+        card.appendChild(
+          el('div', { className: 'grammar-head' }, [
+            el('div', null, [
+              el('div', { className: 'tag-group' }, [
+                el('span', {
+                  className: lesson.isUnlocked ? 'tag tag-mode' : 'tag tag-unlocked',
+                  text: lesson.isUnlocked ? lesson.badge : `🔒 해금 필요 (${lesson.missingChars.join(', ')})`,
+                }),
+              ]),
+              el('h3', { className: 'grammar-title', text: lesson.title }),
+            ]),
+            lesson.isUnlocked
+              ? el('button', {
+                  type: 'button',
+                  className: 'btn btn-primary btn-sm',
+                  text: '이 문법으로 퀴즈 풀기',
+                  onClick: () => handlers.onPracticeGrammar(lesson),
+                })
+              : el('button', {
+                  type: 'button',
+                  className: 'btn btn-accent btn-sm',
+                  text: `🔓 필요 글자 해금 (${lesson.missingChars.length}자)`,
+                  onClick: () => handlers.onUnlockChars(lesson.missingChars),
+                }),
+          ])
+        );
+
+        card.appendChild(el('div', { className: 'grammar-formula', text: lesson.formula }));
+        card.appendChild(el('p', { className: 'grammar-summary', text: lesson.summary }));
+        card.appendChild(
+          el('div', { className: 'nuance-box' }, [
+            el('span', { className: 'nuance-title', text: '💡 실수 방지 팁' }),
+            document.createTextNode(lesson.tip),
+          ])
+        );
+
+        const exList = el('div', { className: 'grammar-examples' });
+        for (const ex of lesson.examples) {
+          exList.appendChild(
+            el('div', { className: 'grammar-example-row' }, [
+              el('div', { className: 'grammar-ex-text' }, [
+                el('div', { className: 'grammar-ex-jp-line' }, [
+                  el('span', { className: 'grammar-ex-jp', text: ex.jp }),
+                  ex.highlight
+                    ? el('span', { className: 'particle-note-inline', text: ex.highlight })
+                    : null,
+                ]),
+                el('div', { className: 'grammar-ex-reading', text: ex.readingKo }),
+                el('div', { className: 'grammar-ex-meaning', text: ex.meaningKo }),
+              ]),
+              el('div', { className: 'note-actions' }, [
+                el('button', {
+                  type: 'button',
+                  className: 'btn btn-outline btn-sm',
+                  text: '🔊',
+                  title: '1.0x 듣기',
+                  onClick: () => handlers.onSpeak(ex.jp, 1.0),
+                }),
+                el('button', {
+                  type: 'button',
+                  className: 'btn btn-outline btn-sm',
+                  text: '🐢',
+                  title: '0.7x 느리게',
+                  onClick: () => handlers.onSpeak(ex.jp, 0.7),
+                }),
+              ]),
+            ])
+          );
+        }
+        card.appendChild(exList);
+        list.appendChild(card);
+      }
+      nodes.push(list);
+      clearAndAppend(container, nodes);
+      return;
+    }
+
+    // 실전 회화 서브탭
+    const activeDlg = dialogues.find((d) => d.id === activeDialogueId) || dialogues[0];
+    nodes.push(
+      el('div', { className: 'view-header-card' }, [
+        el('div', null, [
+          el('h2', { className: 'view-title', text: '실전 미니 회화' }),
+          el('p', {
+            className: 'view-desc',
+            text: '100% 배운 33자만으로 구성된 6가지 일상 대화예요. 순차 듣기와 B 역할 롤플레이를 연습해 보세요.',
+          }),
+        ]),
+        el('div', { className: 'note-actions' }, [
+          playingTurn >= 0
+            ? el('button', {
+                type: 'button',
+                className: 'btn btn-accent btn-sm',
+                text: '⏹ 정지',
+                onClick: () => handlers.onStopDialogue(),
+              })
+            : el('button', {
+                type: 'button',
+                className: 'btn btn-primary btn-sm',
+                text: '▶ 대화 전체 듣기',
+                onClick: () => handlers.onPlayDialogue(activeDlg),
+              }),
+          el('button', {
+            type: 'button',
+            className: 'btn btn-outline btn-sm',
+            text: hideKo ? '한국어 뜻 보기' : '한국어 뜻 가리기',
+            onClick: () => handlers.onToggleHideKo(),
+          }),
+          el('button', {
+            type: 'button',
+            className: roleplayMode ? 'btn btn-accent btn-sm' : 'btn btn-outline btn-sm',
+            text: roleplayMode ? '✓ 롤플레이 진행 중' : '🎙️ B 역할 롤플레이',
+            onClick: () => handlers.onToggleRoleplay(),
+          }),
+        ]),
+      ])
+    );
+
+    const dlgTabs = el('div', { className: 'dialogue-tabs' });
+    for (const d of dialogues) {
+      dlgTabs.appendChild(
+        el('button', {
+          type: 'button',
+          className: 'seg-btn' + (d.id === activeDlg.id ? ' is-active' : ''),
+          text: d.title,
+          onClick: () => handlers.onSelectDialogue(d.id),
+        })
+      );
+    }
+    nodes.push(dlgTabs);
+
+    const stream = el('div', { className: 'chat-stream' });
+    activeDlg.lines.forEach((line, idx) => {
+      const isB = line.speaker === 'B';
+      const isPlaying = playingTurn === idx;
+      const lineKey = `${activeDlg.id}:${idx}`;
+      const rpResult = roleplayResults[lineKey];
+      const hideTargetJp = roleplayMode && isB && !rpResult;
+
+      const bubble = el('div', {
+        className: 'chat-bubble' + (isB ? ' is-b' : '') + (isPlaying ? ' is-playing' : ''),
+      });
+      bubble.appendChild(
+        el('div', { className: 'chat-role-row' }, [
+          el('span', { className: 'chat-role', text: `${line.speaker} · ${line.role}` }),
+          !hideTargetJp
+            ? el('div', { className: 'note-actions' }, [
+                el('button', {
+                  type: 'button',
+                  className: 'btn btn-ghost btn-sm',
+                  text: '🔊 1.0x',
+                  onClick: () => handlers.onSpeak(line.jp, 1.0),
+                }),
+                el('button', {
+                  type: 'button',
+                  className: 'btn btn-ghost btn-sm',
+                  text: '🐢 0.7x',
+                  onClick: () => handlers.onSpeak(line.jp, 0.7),
+                }),
+              ])
+            : null,
+        ])
+      );
+
+      if (hideTargetJp) {
+        bubble.appendChild(
+          el('div', { className: 'roleplay-prompt', text: `미션: "${line.meaningKo}"` })
+        );
+        const rpForm = el(
+          'form',
+          {
+            className: 'fallback-form',
+            style: 'margin-top: 8px;',
+            onSubmit: (e) => {
+              e.preventDefault();
+              const inp = e.currentTarget.querySelector('input');
+              handlers.onSubmitRoleplayLine(activeDlg.id, idx, line, inp ? inp.value : '');
+            },
+          },
+          [
+            el('input', {
+              type: 'text',
+              className: 'text-input',
+              placeholder: '일본어 히라가나 또는 한글 발음 입력',
+              value: roleplayInputs[lineKey] || '',
+              onInput: (e) => handlers.onRoleplayInput(lineKey, e.target.value),
+            }),
+            el('button', {
+              type: 'submit',
+              className: 'btn btn-primary btn-sm',
+              text: '확인',
+            }),
+          ]
+        );
+        bubble.appendChild(rpForm);
+      } else {
+        bubble.appendChild(el('div', { className: 'chat-jp', text: line.jp }));
+        bubble.appendChild(el('div', { className: 'chat-reading', text: line.readingKo }));
+        if (!hideKo || (roleplayMode && isB)) {
+          bubble.appendChild(el('div', { className: 'chat-ko', text: line.meaningKo }));
+        }
+        if (rpResult) {
+          bubble.appendChild(
+            el('div', {
+              className: 'roleplay-result ' + (rpResult.isCorrect ? 'is-correct' : 'is-wrong'),
+              text: rpResult.isCorrect
+                ? `✅ 통과! (${rpResult.input})`
+                : `다시 확인해요 (내 답: ${rpResult.input})`,
+            })
+          );
+        }
+      }
+
+      stream.appendChild(
+        el('div', { className: 'chat-row' + (isB ? ' is-b' : '') }, [bubble])
+      );
+    });
+    nodes.push(stream);
+    clearAndAppend(container, nodes);
+  }
+
+  function renderVocabView(container, data, handlers) {
+    const {
+      subTab,
+      allWords,
+      masteredSet,
+      search,
+      posFilter,
+      onlyUnmastered,
+      flashcardDirection,
+      flashcardOnlyUnmastered,
+      flashcardIndex,
+      flashcardFlipped,
+    } = data;
+
+    const nodes = [];
+    const masteredCount = allWords.filter((w) => masteredSet.has(w.jp)).length;
+    const masteryPct = allWords.length > 0 ? Math.round((masteredCount / allWords.length) * 100) : 0;
+
+    nodes.push(
+      el('div', { className: 'sub-tabs' }, [
+        el('button', {
+          type: 'button',
+          className: 'sub-tab' + (subTab === 'list' ? ' is-active' : ''),
+          text: `단어 사전 (${allWords.length})`,
+          onClick: () => handlers.onChangeSubTab('list'),
+        }),
+        el('button', {
+          type: 'button',
+          className: 'sub-tab' + (subTab === 'flashcard' ? ' is-active' : ''),
+          text: '플래시카드',
+          onClick: () => handlers.onChangeSubTab('flashcard'),
+        }),
+      ])
+    );
+
+    if (subTab === 'list') {
+      const q = String(search || '').trim().toLowerCase();
+      const filtered = allWords.filter((w) => {
+        if (posFilter !== '전체' && w.pos !== posFilter) return false;
+        if (onlyUnmastered && masteredSet.has(w.jp)) return false;
+        if (!q) return true;
+        return (
+          w.jp.toLowerCase().includes(q) ||
+          w.readingKo.toLowerCase().includes(q) ||
+          w.meaningKo.toLowerCase().includes(q)
+        );
+      });
+
+      nodes.push(
+        el('div', { className: 'view-header-card' }, [
+          el('div', null, [
+            el('h2', { className: 'view-title', text: '단어 사전' }),
+            el('p', {
+              className: 'view-desc',
+              text: `현재 문자셋 단어 ${allWords.length}개 · 외운 단어 ${masteredCount}개 (${masteryPct}%)`,
+            }),
+          ]),
+          el('div', { className: 'vocab-mastery-track' }, [
+            el('div', { className: 'progress-fill', style: `width: ${masteryPct}%` }),
+          ]),
+        ])
+      );
+
+      const toolbar = el('div', { className: 'vocab-toolbar' });
+      const searchInput = el('input', {
+        type: 'search',
+        className: 'text-input vocab-search',
+        placeholder: '히라가나, 발음, 뜻 검색...',
+        value: search || '',
+        onInput: (e) => handlers.onSearch(e.target.value),
+      });
+      toolbar.appendChild(searchInput);
+
+      const posWrap = el('div', { className: 'filter-chips', style: 'margin-bottom: 0;' });
+      for (const pos of ['전체', '명사', '조사', '형용사', '표현']) {
+        posWrap.appendChild(
+          el('button', {
+            type: 'button',
+            className: 'seg-btn' + (posFilter === pos ? ' is-active' : ''),
+            text: pos,
+            onClick: () => handlers.onPosFilter(pos),
+          })
+        );
+      }
+      posWrap.appendChild(
+        el('button', {
+          type: 'button',
+          className: 'seg-btn' + (onlyUnmastered ? ' is-active' : ''),
+          text: onlyUnmastered ? '✓ 미암기만' : '미암기만 보기',
+          onClick: () => handlers.onToggleOnlyUnmastered(),
+        })
+      );
+      toolbar.appendChild(posWrap);
+      nodes.push(toolbar);
+
+      if (filtered.length === 0) {
+        nodes.push(
+          el('div', { className: 'empty-state' }, [
+            el('div', { className: 'empty-state-icon', text: '🔍' }),
+            el('h3', { className: 'empty-state-title', text: '조건에 맞는 단어가 없어요' }),
+            el('p', { text: '검색어 또는 필터를 바꿔 보세요.' }),
+          ])
+        );
+      } else {
+        const grid = el('div', { className: 'vocab-grid' });
+        for (const w of filtered) {
+          const isMastered = masteredSet.has(w.jp);
+          const posClass = 'pos-tag pos-' + (['명사', '조사', '형용사', '표현'].includes(w.pos) ? w.pos : '표현');
+          const ex = w.examples && w.examples[0];
+          grid.appendChild(
+            el('article', { className: 'vocab-card' + (isMastered ? ' is-mastered' : '') }, [
+              el('div', { className: 'token-top' }, [
+                el('span', { className: 'vocab-jp', text: w.jp }),
+                el('span', { className: posClass, text: w.pos }),
+              ]),
+              el('div', { className: 'vocab-reading', text: w.readingKo }),
+              el('div', { className: 'vocab-meaning', text: w.meaningKo }),
+              ex
+                ? el('div', { className: 'vocab-example', text: `예: ${ex.jp} (${ex.meaningKo})` })
+                : null,
+              el('div', { className: 'vocab-actions' }, [
+                el('div', { className: 'note-actions' }, [
+                  el('button', {
+                    type: 'button',
+                    className: 'btn btn-outline btn-sm',
+                    text: '🔊',
+                    title: '1.0x 듣기',
+                    onClick: () => handlers.onSpeak(w.jp, 1.0),
+                  }),
+                  el('button', {
+                    type: 'button',
+                    className: 'btn btn-outline btn-sm',
+                    text: '🐢',
+                    title: '0.7x 느리게',
+                    onClick: () => handlers.onSpeak(w.jp, 0.7),
+                  }),
+                ]),
+                el('button', {
+                  type: 'button',
+                  className: isMastered ? 'btn btn-matcha btn-sm' : 'btn btn-outline btn-sm',
+                  text: isMastered ? '✓ 외움' : '외웠어요',
+                  onClick: () => handlers.onToggleMastered(w.jp),
+                }),
+              ]),
+            ])
+          );
+        }
+        nodes.push(grid);
+      }
+
+      clearAndAppend(container, nodes);
+      return;
+    }
+
+    // 플래시카드 서브탭
+    const deck = flashcardOnlyUnmastered
+      ? allWords.filter((w) => !masteredSet.has(w.jp))
+      : allWords;
+
+    nodes.push(
+      el('div', { className: 'view-header-card' }, [
+        el('div', null, [
+          el('h2', { className: 'view-title', text: '플래시카드 암기' }),
+          el('p', {
+            className: 'view-desc',
+            text: `카드를 클릭하거나 Space 키를 눌러 뒤집어요. · 남은 미암기 단어 ${allWords.length - masteredCount}개`,
+          }),
+        ]),
+        el('div', { className: 'note-actions' }, [
+          el('button', {
+            type: 'button',
+            className: 'seg-btn' + (flashcardDirection === 'jp2ko' ? ' is-active' : ''),
+            text: '일→한',
+            onClick: () => handlers.onChangeFlashcardDirection('jp2ko'),
+          }),
+          el('button', {
+            type: 'button',
+            className: 'seg-btn' + (flashcardDirection === 'ko2jp' ? ' is-active' : ''),
+            text: '한→일',
+            onClick: () => handlers.onChangeFlashcardDirection('ko2jp'),
+          }),
+          el('button', {
+            type: 'button',
+            className: 'seg-btn' + (flashcardOnlyUnmastered ? ' is-active' : ''),
+            text: flashcardOnlyUnmastered ? '미암기만' : '전체 카드',
+            onClick: () => handlers.onToggleFlashcardFilter(),
+          }),
+        ]),
+      ])
+    );
+
+    if (deck.length === 0) {
+      nodes.push(
+        el('div', { className: 'empty-state' }, [
+          el('div', { className: 'empty-state-icon', text: '🎉' }),
+          el('h3', { className: 'empty-state-title', text: '모든 단어를 외웠어요!' }),
+          el('p', { text: '전체 카드로 전환해 가볍게 복습해 보세요.' }),
+          el('button', {
+            type: 'button',
+            className: 'btn btn-primary btn-sm',
+            text: '전체 카드 보기',
+            onClick: () => handlers.onToggleFlashcardFilter(),
+          }),
+        ])
+      );
+      clearAndAppend(container, nodes);
+      return;
+    }
+
+    const safeIdx = ((flashcardIndex % deck.length) + deck.length) % deck.length;
+    const cardWord = deck[safeIdx];
+    const ex = cardWord.examples && cardWord.examples[0];
+    const isMastered = masteredSet.has(cardWord.jp);
+
+    nodes.push(
+      el('div', { className: 'flashcard-wrap' }, [
+        el('div', { className: 'flashcard-progress', text: `${safeIdx + 1} / ${deck.length}` }),
+        el(
+          'button',
+          {
+            type: 'button',
+            className: 'flashcard' + (flashcardFlipped ? ' is-flipped' : ''),
+            onClick: () => handlers.onFlipFlashcard(),
+          },
+          flashcardFlipped
+            ? [
+                el('span', { className: 'tag tag-mode', text: cardWord.pos }),
+                el('div', { className: 'flashcard-main-jp', text: cardWord.jp }),
+                el('div', { className: 'flashcard-reading', text: cardWord.readingKo }),
+                el('div', { className: 'flashcard-meaning', text: cardWord.meaningKo }),
+                ex
+                  ? el('div', { className: 'flashcard-example', text: `${ex.jp} — ${ex.meaningKo}` })
+                  : null,
+              ]
+            : [
+                el('span', {
+                  className: 'flashcard-side-label',
+                  text: flashcardDirection === 'jp2ko' ? '일본어 → 뜻 확인 (클릭해서 뒤집기)' : '한국어 → 일본어 떠올리기 (클릭해서 뒤집기)',
+                }),
+                el('div', {
+                  className: flashcardDirection === 'jp2ko' ? 'flashcard-main-jp' : 'flashcard-main-ko',
+                  text: flashcardDirection === 'jp2ko' ? cardWord.jp : cardWord.meaningKo,
+                }),
+                el('span', { className: 'tag tag-situation', text: cardWord.pos }),
+              ]
+        ),
+        el('div', { className: 'flashcard-actions' }, [
+          el('button', {
+            type: 'button',
+            className: 'btn btn-outline btn-sm',
+            text: '← 이전',
+            onClick: () => handlers.onMoveFlashcard(-1),
+          }),
+          el('button', {
+            type: 'button',
+            className: 'btn btn-outline btn-sm',
+            text: '🔊 듣기',
+            onClick: () => handlers.onSpeak(cardWord.jp, 1.0),
+          }),
+          el('button', {
+            type: 'button',
+            className: 'btn btn-outline btn-sm',
+            text: '😅 다시 볼래요',
+            onClick: () => handlers.onMarkFlashcard(cardWord.jp, false),
+          }),
+          el('button', {
+            type: 'button',
+            className: isMastered ? 'btn btn-matcha btn-sm' : 'btn btn-primary btn-sm',
+            text: isMastered ? '✓ 외움 (다음)' : '✅ 외웠어요',
+            onClick: () => handlers.onMarkFlashcard(cardWord.jp, true),
+          }),
+        ]),
+      ])
+    );
+
+    clearAndAppend(container, nodes);
+  }
+
+  function renderReviewView(container, data, handlers) {
+    const { subTab, wrongNotes, confirmClearAll, bookmarks, bookmarkFilter } = data;
+    const nodes = [];
+    nodes.push(
+      el('div', { className: 'sub-tabs' }, [
+        el('button', {
+          type: 'button',
+          className: 'sub-tab' + (subTab === 'wrong' ? ' is-active' : ''),
+          text: `오답 노트 (${wrongNotes.length})`,
+          onClick: () => handlers.onChangeSubTab('wrong'),
+        }),
+        el('button', {
+          type: 'button',
+          className: 'sub-tab' + (subTab === 'bookmarks' ? ' is-active' : ''),
+          text: `즐겨찾기 (${bookmarks.length})`,
+          onClick: () => handlers.onChangeSubTab('bookmarks'),
+        }),
+      ])
+    );
+    const body = el('div');
+    if (subTab === 'wrong') {
+      renderWrongNotesView(body, wrongNotes, confirmClearAll, handlers);
+    } else {
+      renderBookmarksView(body, bookmarks, bookmarkFilter, handlers);
+    }
+    nodes.push(body);
+    clearAndAppend(container, nodes);
+  }
+
   function showToast(message) {
     const container = document.getElementById('toast-container');
     if (!container) return;
@@ -1272,6 +2056,9 @@
     el,
     renderSummaryBar,
     renderQuizView,
+    renderStudioView,
+    renderVocabView,
+    renderReviewView,
     renderWrongNotesView,
     renderBookmarksView,
     renderChartView,

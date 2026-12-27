@@ -31,13 +31,15 @@
           <button type="button" class="nav-tab is-active" data-tab="quiz">
             <span>퀴즈 학습</span>
           </button>
-          <button type="button" class="nav-tab" data-tab="wrong">
-            <span>오답 노트</span>
-            <span class="nav-badge" id="nav-wrong-count" hidden>0</span>
+          <button type="button" class="nav-tab" data-tab="studio">
+            <span>문법·회화</span>
           </button>
-          <button type="button" class="nav-tab" data-tab="bookmarks">
-            <span>즐겨찾기</span>
-            <span class="nav-badge is-subtle" id="nav-bookmark-count" hidden>0</span>
+          <button type="button" class="nav-tab" data-tab="vocab">
+            <span>단어장</span>
+          </button>
+          <button type="button" class="nav-tab" data-tab="review">
+            <span>복습</span>
+            <span class="nav-badge" id="nav-wrong-count" hidden>0</span>
           </button>
           <button type="button" class="nav-tab" data-tab="chart">
             <span id="nav-chart-label">배운 글자표 (33)</span>
@@ -73,13 +75,16 @@
       <!-- 1. 퀴즈 학습 뷰 -->
       <section id="view-quiz" class="view is-active" aria-label="퀴즈 학습"></section>
 
-      <!-- 2. 오답 노트 뷰 -->
-      <section id="view-wrong" class="view" aria-label="오답 노트" hidden></section>
+      <!-- 2. 문법·회화 뷰 -->
+      <section id="view-studio" class="view" aria-label="문법 및 회화" hidden></section>
 
-      <!-- 3. 즐겨찾기 뷰 -->
-      <section id="view-bookmarks" class="view" aria-label="즐겨찾기" hidden></section>
+      <!-- 3. 단어장 뷰 -->
+      <section id="view-vocab" class="view" aria-label="단어장 및 플래시카드" hidden></section>
 
-      <!-- 4. 배운 글자표 뷰 -->
+      <!-- 4. 복습(오답 노트 / 즐겨찾기) 통합 뷰 -->
+      <section id="view-review" class="view" aria-label="복습 (오답 노트 및 즐겨찾기)" hidden></section>
+
+      <!-- 5. 배운 글자표 뷰 -->
       <section id="view-chart" class="view" aria-label="배운 글자표" hidden></section>
     </main>
 
@@ -89,14 +94,18 @@
         <span class="tab-icon" aria-hidden="true">✎</span>
         <span class="tab-label">퀴즈</span>
       </button>
-      <button type="button" class="bottom-tab" data-tab="wrong">
-        <span class="tab-icon" aria-hidden="true">↺</span>
-        <span class="tab-label">오답</span>
-        <span class="bottom-badge" id="mobile-wrong-count" hidden>0</span>
+      <button type="button" class="bottom-tab" data-tab="studio">
+        <span class="tab-icon" aria-hidden="true">📖</span>
+        <span class="tab-label">문법·회화</span>
       </button>
-      <button type="button" class="bottom-tab" data-tab="bookmarks">
-        <span class="tab-icon" aria-hidden="true">★</span>
-        <span class="tab-label">즐겨찾기</span>
+      <button type="button" class="bottom-tab" data-tab="vocab">
+        <span class="tab-icon" aria-hidden="true">🗂</span>
+        <span class="tab-label">단어장</span>
+      </button>
+      <button type="button" class="bottom-tab" data-tab="review">
+        <span class="tab-icon" aria-hidden="true">↺</span>
+        <span class="tab-label">복습</span>
+        <span class="bottom-badge" id="mobile-wrong-count" hidden>0</span>
       </button>
       <button type="button" class="bottom-tab" data-tab="chart">
         <span class="tab-icon" aria-hidden="true">あ</span>
@@ -131,6 +140,7 @@
   <!-- 스크립트 (file:// 및 로컬 서버 양쪽 호환을 위한 defer 순서 로드) -->
   <script src="js/charset.js" defer></script>
   <script src="js/corpus.js" defer></script>
+  <script src="js/grammar.js" defer></script>
   <script src="js/storage.js" defer></script>
   <script src="js/sync.js" defer></script>
   <script src="js/speech.js" defer></script>

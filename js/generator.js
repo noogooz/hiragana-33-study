@@ -230,6 +230,36 @@
   }
 
   function buildChoices(item, mode, pool) {
+    if (mode === 'ko2jp_choice') {
+      const answerText = item.jp;
+      const distractors = [];
+      const usedJp = new Set([item.jpCompact || charsetMod.stripToCompact(item.jp)]);
+      const targetLen = (item.jpCompact || item.jp || '').length;
+
+      const allCandidates = fisherYatesShuffle(pool.concat(corpusMod.CORPUS_33))
+        .filter((cand) => cand.id !== item.id && cand.meaningKo !== item.meaningKo)
+        .sort((a, b) => {
+          const da = Math.abs((a.jpCompact || a.jp || '').length - targetLen);
+          const db = Math.abs((b.jpCompact || b.jp || '').length - targetLen);
+          return da - db;
+        });
+
+      for (const cand of allCandidates) {
+        const compact = cand.jpCompact || charsetMod.stripToCompact(cand.jp);
+        if (compact && !usedJp.has(compact)) {
+          usedJp.add(compact);
+          distractors.push(cand.jp);
+        }
+        if (distractors.length >= 3) break;
+      }
+
+      const options = fisherYatesShuffle([answerText].concat(distractors.slice(0, 3))).map((text) => ({
+        text,
+        isCorrect: text === answerText,
+      }));
+      return { options, answerText };
+    }
+
     const isReading = mode === 'reading';
     const answerText = isReading ? item.readingKo : item.meaningKo;
     const curated = isReading ? item.distractorsReading : item.distractorsMeaning;
@@ -269,11 +299,114 @@
     return { options, answerText };
   }
 
+  function buildTileChallenge(item, pool) {
+    const rawTokens = Array.isArray(item.tokens) && item.tokens.length > 0
+      ? item.tokens.map((t) => String(t.jp || '').trim()).filter(Boolean)
+      : String(item.jp || '').trim().split(/\s+/).filter(Boolean);
+
+    const answerTokens = rawTokens.length > 0 ? rawTokens : [String(item.jp || '').trim()];
+    const usedTexts = new Set(answerTokens);
+
+    const decoyTarget = answerTokens.length <= 2 ? 2 : answerTokens.length === 3 ? 1 : 0;
+    const decoys = [];
+
+    if (decoyTarget > 0) {
+      const candidateTokens = [];
+      const sourcePool = Array.isArray(pool) ? pool.concat(corpusMod.CORPUS_33) : corpusMod.CORPUS_33;
+      for (const cand of fisherYatesShuffle(sourcePool)) {
+        if (cand.id === item.id || !Array.isArray(cand.tokens)) continue;
+        for (const t of cand.tokens) {
+          const val = String(t.jp || '').trim();
+          if (val && !usedTexts.has(val)) {
+            candidateTokens.push(val);
+            usedTexts.add(val);
+          }
+          if (candidateTokens.length >= decoyTarget * 3) break;
+        }
+        if (candidateTokens.length >= decoyTarget * 3) break;
+      }
+      for (const d of fisherYatesShuffle(candidateTokens).slice(0, decoyTarget)) {
+        decoys.push(d);
+      }
+    }
+
+    const rawTiles = answerTokens
+      .map((text, idx) => ({ tileId: `t-${idx}`, text, isDecoy: false }))
+      .concat(decoys.map((text, idx) => ({ tileId: `d-${idx}`, text, isDecoy: true })));
+
+    return {
+      answerTokens,
+      tiles: fisherYatesShuffle(rawTiles),
+    };
+  }
+
+  function buildReadingPartsFromTokens(tokens, readingKo) {
+    if (Array.isArray(tokens) && tokens.length > 0) {
+      const parts = [];
+      for (let i = 0; i < tokens.length; i++) {
+        const t = tokens[i];
+        const r = String(t.readingKo || '').trim();
+        if (!r) continue;
+        if (i > 0) parts.push({ text: ' ', isParticleHa: false });
+        if (t.pos === '조사' && t.jp === 'は') {
+          parts.push({ text: r, isParticleHa: true, label: '조사 は→와' });
+        } else if (t.pos === '조사' && t.jp === 'へ') {
+          parts.push({ text: r, isParticleHa: true, label: '조사 へ→에' });
+        } else if (t.pos === '조사' && t.jp === 'を') {
+          parts.push({ text: r, isParticleHa: true, label: '조사 を→오' });
+        } else {
+          parts.push({ text: r, isParticleHa: false });
+        }
+      }
+      if (parts.length > 0) return parts;
+    }
+    return [{ text: String(readingKo || '').trim(), isParticleHa: false }];
+  }
+
+  function extractVocabulary(activeCharset, isStrict33) {
+    const pool = getEligiblePool('all', activeCharset, isStrict33);
+    const map = new Map();
+    for (const item of pool) {
+      if (!Array.isArray(item.tokens)) continue;
+      for (const t of item.tokens) {
+        const jp = String(t.jp || '').trim();
+        if (!jp) continue;
+        const pos = String(t.pos || '표현').trim();
+        const key = `${jp}|${pos}`;
+        if (!map.has(key)) {
+          map.set(key, {
+            key,
+            jp,
+            readingKo: String(t.readingKo || '').trim(),
+            meaningKo: String(t.meaningKo || '').trim(),
+            pos,
+            particleNote: String(t.particleNote || '').trim(),
+            level: item.level,
+            examples: [],
+          });
+        }
+        const entry = map.get(key);
+        if (entry.examples.length < 3 && !entry.examples.some((ex) => ex.id === item.id)) {
+          entry.examples.push({
+            id: item.id,
+            jp: item.jp,
+            readingKo: item.readingKo,
+            meaningKo: item.meaningKo,
+          });
+        }
+      }
+    }
+    return Array.from(map.values()).sort((a, b) => {
+      if (a.pos !== b.pos) return a.pos.localeCompare(b.pos, 'ko');
+      return a.jp.localeCompare(b.jp, 'ja');
+    });
+  }
+
   function assignQuestionModes(items, requestedMode) {
     if (requestedMode !== 'mix') {
       return items.map(() => requestedMode);
     }
-    const modes = ['reading', 'meaning', 'speech'];
+    const modes = ['reading', 'meaning', 'speech', 'ko2jp_choice', 'ko2jp_build', 'ko2jp_translate'];
     const result = [];
     for (let i = 0; i < items.length; i++) {
       result.push(modes[i % modes.length]);
@@ -282,14 +415,28 @@
   }
 
   function createGenerator(storage) {
-    let aiPrefetchBuffer = []; // { level, item }
+    let aiPrefetchBuffer =
+      typeof storage.getAiCache === 'function' ? storage.getAiCache().slice(-30) : []; // { level, item }
     let activeController = null;
+    let activeAbortReason = '';
+    let inFlightPromise = null;
+    let inFlightKey = '';
+    let rateLimitUntil = 0;
     let prefetchStatus = {
-      state: 'idle', // 'idle' | 'loading' | 'ready' | 'fallback' | 'error'
-      message: '로컬 검증 풀 즉시 출제 중 (0초 대기)',
-      bufferedCount: 0,
+      state: aiPrefetchBuffer.length > 0 ? 'ready' : 'idle', // 'idle' | 'loading' | 'ready' | 'ok_empty' | 'error'
+      message:
+        aiPrefetchBuffer.length > 0
+          ? `✅ 저장된 검증 문장 ${aiPrefetchBuffer.length}개 대기 중`
+          : '로컬 검증 풀 즉시 출제 중 (0초 대기)',
+      bufferedCount: aiPrefetchBuffer.length,
       lastUpdatedAt: 0,
     };
+
+    function syncAiCacheToStorage() {
+      if (typeof storage.setAiCache === 'function') {
+        storage.setAiCache(aiPrefetchBuffer.slice(-30));
+      }
+    }
 
     function getPrefetchStatus() {
       return Object.assign({}, prefetchStatus, { bufferedCount: aiPrefetchBuffer.length });
@@ -297,6 +444,7 @@
 
     function clearAiBuffer() {
       aiPrefetchBuffer = [];
+      syncAiCacheToStorage();
       prefetchStatus = {
         state: 'idle',
         message: 'AI 버퍼를 비웠어요. 로컬 검증 풀을 사용합니다.',
@@ -378,6 +526,7 @@
           }
         }
         aiPrefetchBuffer = remainingAi;
+        syncAiCacheToStorage();
 
         // 전역 미출제 풀: 난이도 간 전환해도 이미 푼 문장은 절대 재출제하지 않음
         const unseenPool = fallbackPool.filter(
@@ -386,6 +535,13 @@
             !lastSetSet.has(item.id) &&
             !globalSeenJp.has(item.jpCompact)
         );
+        const preferredUnseenPool =
+          mode === 'ko2jp_build'
+            ? (() => {
+                const multi = unseenPool.filter((it) => Array.isArray(it.tokens) && it.tokens.length >= 2);
+                return multi.length >= count ? multi : unseenPool;
+              })()
+            : unseenPool;
 
         const picked = matchingAi.slice();
         const pickedIds = new Set(picked.map((x) => x.id));
@@ -432,9 +588,18 @@
         // 2) 남은 슬롯은 전역 미출제 풀에서 유사 문장·첫 어절·상황이 겹치지 않게 분산 선발
         let needMore = Math.max(0, count - picked.length);
         if (needMore > 0) {
-          const remainingUnseen = unseenPool.filter((item) => !pickedIds.has(item.id));
+          const remainingUnseen = preferredUnseenPool.filter((item) => !pickedIds.has(item.id));
           const unseenPicked = pickDiverseItems(remainingUnseen, needMore, picked, lastSetItems);
           for (const item of unseenPicked) {
+            picked.push(item);
+            pickedIds.add(item.id);
+          }
+          needMore = Math.max(0, count - picked.length);
+        }
+        if (needMore > 0 && preferredUnseenPool !== unseenPool) {
+          const extraUnseen = unseenPool.filter((item) => !pickedIds.has(item.id));
+          const extraPicked = pickDiverseItems(extraUnseen, needMore, picked, lastSetItems);
+          for (const item of extraPicked) {
             picked.push(item);
             pickedIds.add(item.id);
           }
@@ -493,10 +658,14 @@
           item,
           unlockedChars: getItemUnlockedChars(item, unlockedExtraSet),
         };
-        if (qMode === 'reading' || qMode === 'meaning') {
+        if (qMode === 'reading' || qMode === 'meaning' || qMode === 'ko2jp_choice') {
           const { options: choices, answerText } = buildChoices(item, qMode, fallbackPool);
           base.choices = choices;
           base.answerText = answerText;
+        } else if (qMode === 'ko2jp_build') {
+          base.choices = [];
+          base.answerText = item.jp;
+          base.tileChallenge = buildTileChallenge(item, fallbackPool);
         } else {
           base.choices = [];
           base.answerText = item.jp;
@@ -578,21 +747,24 @@
         if (ALL_BUILTIN_JP_SET.has(jpCompact) || seenJpSet.has(jpCompact) || bufferedCompactSet.has(jpCompact)) {
           continue;
         }
+        const tokens = Array.isArray(raw.tokens) ? raw.tokens : [];
+        const readingKo = String(raw.readingKo || '').trim();
         const candidate = {
           id: raw.id || `ai-${level}-${Date.now()}-${accepted.length}`,
           level,
           jp: jpStr,
           jpCompact,
-          readingKo: String(raw.readingKo || '').trim(),
-          readingParts: Array.isArray(raw.readingParts) && raw.readingParts.length > 0
-            ? raw.readingParts
-            : [{ text: String(raw.readingKo || '').trim(), isParticleHa: false }],
+          readingKo,
+          readingParts:
+            Array.isArray(raw.readingParts) && raw.readingParts.length > 0
+              ? raw.readingParts
+              : buildReadingPartsFromTokens(tokens, readingKo),
           meaningKo: String(raw.meaningKo || '').trim(),
           toneTag: String(raw.toneTag || '중립/공통').trim(),
           situationTag: String(raw.situationTag || '일상 대화').trim(),
           nuanceNote: String(raw.nuanceNote || 'AI가 제안하고 문자셋·중복 검증을 통과한 새 표현이에요.').trim(),
           acceptedTranscripts: Array.isArray(raw.acceptedTranscripts) ? raw.acceptedTranscripts : [jpCompact],
-          tokens: Array.isArray(raw.tokens) ? raw.tokens : [],
+          tokens,
           distractorsReading: Array.isArray(raw.distractorsReading) ? raw.distractorsReading : [],
           distractorsMeaning: Array.isArray(raw.distractorsMeaning) ? raw.distractorsMeaning : [],
           isAiGenerated: true,
@@ -624,16 +796,16 @@
         ? `ALREADY USED (NEVER repeat or closely paraphrase): ${recentUsed.join(', ')}`
         : '';
       const systemPrompt = [
-        'You are a Japanese conversation teacher. Output STRICT JSON: {"items":[...]} with 8 brand-new natural daily phrases.',
+        'You are a Japanese conversation teacher. Output STRICT JSON: {"items":[...]} with 10 brand-new natural daily phrases.',
         `CRITICAL RULE: EVERY character in jp and tokens[].jp (except spaces) MUST be inside this exact allowed hiragana set: ${allowedList}`,
         forbiddenLine,
         'NO kanji, NO katakana, NO small kana, NO English in jp.',
         `Focus theme for this batch: ${theme}.`,
         usedLine,
-        'Format examples (DO NOT copy these verbatim): "おやすみ", "これ は なん です か", "いま は ひま です".',
-        'Schema: {"jp":"space separated","readingKo":"Korean pronunciation (particle は->와, へ->에)","meaningKo":"Korean meaning","toneTag":"존댓말|반말/친한 형·친구|중립/공통","situationTag":"일상 대화|식당/주문|쇼핑|안부|밥 약속|시간 묻기|장소/이동|감정/반응|건강/배려","nuanceNote":"short Korean nuance note","tokens":[{"jp":"...","readingKo":"...","meaningKo":"...","pos":"명사|조사|형용사|표현"}]}',
+        'Keep JSON compact. Examples (DO NOT copy): "おやすみ", "これ は なん です か", "いま は ひま です".',
+        'Schema: {"jp":"space separated","readingKo":"Korean reading (particle は->와, へ->에)","meaningKo":"Korean meaning","toneTag":"존댓말|반말/친한 형·친구|중립/공통","situationTag":"일상 대화|식당/주문|쇼핑|안부|밥 약속|시간 묻기|장소/이동|감정/반응|건강/배려","nuanceNote":"short Korean note","tokens":[{"jp":"...","readingKo":"...","meaningKo":"...","pos":"명사|조사|형용사|표현"}]}',
       ].filter(Boolean).join('\n');
-      const userPrompt = `Generate 8 BRAND-NEW natural ${level === 'all' ? 'beginner' : level} Japanese everyday phrases on theme "${theme}" strictly using only the allowed hiragana set.`;
+      const userPrompt = `Generate 10 BRAND-NEW natural ${level === 'all' ? 'beginner' : level} Japanese everyday phrases on theme "${theme}" strictly using only the allowed hiragana set.`;
 
       if (provider === 'gemini-vertex-express' || provider === 'gemini-aistudio') {
         const model = String(settings.aiModel || 'gemini-3.5-flash-lite').trim() || 'gemini-3.5-flash-lite';
@@ -684,18 +856,20 @@
     }
 
     /**
-     * 선택적 백그라운드 AI 프리패치.
-     * - Gemini AI Studio / Vertex Express / OpenAI 호환 지원
-     * - 짧은 타임아웃(3~5초) + AbortController 취소
-     * - 실패/타임아웃/검증 불합격 시 조용히 로컬 폴백 유지
+     * 선택적 백그라운드 AI 프리패치 (초안정 버전).
+     * - UI는 항상 0ms 로컬 풀 사용 (비차단)
+     * - 동일 키 진행 중 요청 중복 제거 + 429 쿨다운 + 취소 사유 분리 + 1회 자동 재시도
+     * - 영구 aiCache 저장 및 차분한 상태 표시
      */
-    async function prefetchAiInBackground(level, fetchImpl) {
+    async function prefetchAiInBackground(level, fetchImpl, options) {
+      const opts = options || {};
+      const force = Boolean(opts.force);
       const settings = storage.getState().settings;
       const provider = settings.aiProvider || 'gemini-aistudio';
       const needsEndpoint = provider === 'openai-compat';
       if (!settings.aiEnabled || !settings.aiApiKey || (needsEndpoint && !settings.aiEndpoint)) {
         prefetchStatus = {
-          state: 'idle',
+          state: aiPrefetchBuffer.length > 0 ? 'ready' : 'idle',
           message: settings.aiApiKey
             ? 'AI 백그라운드 프리패치가 꺼져 있어요 (로컬 140문장 풀 사용)'
             : '미연결 · API 키 입력 후 [프리패치 테스트]로 연결하세요',
@@ -705,7 +879,21 @@
         return { ok: false, reason: 'disabled', added: 0 };
       }
 
+      if (!force && rateLimitUntil > Date.now()) {
+        return { ok: false, reason: 'cooldown', added: 0 };
+      }
+
+      const activeCharset = storage.getActiveCharset();
+      const strict = storage.isStrict33Mode();
+      const charsetSig = Array.from(activeCharset).sort().join('');
+      const reqKey = `${level}|${charsetSig}`;
+
+      if (!force && inFlightPromise && inFlightKey === reqKey) {
+        return inFlightPromise;
+      }
+
       if (activeController) {
+        activeAbortReason = 'superseded';
         try {
           activeController.abort();
         } catch (_) {
@@ -713,94 +901,148 @@
         }
       }
 
-      const timeoutMs = Math.min(5000, Math.max(3000, Number(settings.aiTimeoutMs) || 5000));
-      const controller = new AbortController();
-      activeController = controller;
-      const timerId = setTimeout(() => controller.abort(), timeoutMs);
-
-      const activeCharset = storage.getActiveCharset();
-      const strict = storage.isStrict33Mode();
+      const timeoutMs = Math.min(12000, Math.max(4000, Number(settings.aiTimeoutMs) || 8000));
       const doFetch = fetchImpl || (typeof fetch === 'function' ? fetch : null);
-
       if (!doFetch) {
-        clearTimeout(timerId);
         return { ok: false, reason: 'no-fetch', added: 0 };
       }
 
-      prefetchStatus = {
-        state: 'loading',
-        message: `백그라운드 AI 프리패치 중... (최대 ${(timeoutMs / 1000).toFixed(0)}초)`,
-        bufferedCount: aiPrefetchBuffer.length,
-        lastUpdatedAt: Date.now(),
+      const runOnce = async (attempt) => {
+        const controller = new AbortController();
+        activeController = controller;
+        activeAbortReason = '';
+        const timerId = setTimeout(() => {
+          activeAbortReason = 'timeout';
+          controller.abort();
+        }, timeoutMs);
+
+        if (attempt === 0) {
+          prefetchStatus = {
+            state: aiPrefetchBuffer.length > 0 ? 'ready' : 'loading',
+            message: `백그라운드 AI 프리패치 중... (최대 ${(timeoutMs / 1000).toFixed(0)}초 · 퀴즈는 0초 진행)`,
+            bufferedCount: aiPrefetchBuffer.length,
+            lastUpdatedAt: Date.now(),
+          };
+        }
+
+        try {
+          const req = resolveAiRequest(settings, activeCharset, level);
+          const response = await doFetch(req.url, {
+            method: 'POST',
+            headers: req.headers,
+            body: JSON.stringify(req.body),
+            signal: controller.signal,
+          });
+          clearTimeout(timerId);
+
+          if (!response || !response.ok) {
+            const code = response ? response.status : 0;
+            if (code === 429) {
+              rateLimitUntil = Date.now() + 30000;
+            }
+            if (!fetchImpl && attempt === 0 && code >= 500) {
+              await new Promise((r) => setTimeout(r, 600));
+              return runOnce(1);
+            }
+            const hint =
+              code === 401 || code === 403
+                ? 'API 키 권한 또는 제공자 설정을 확인하세요.'
+                : code === 404
+                  ? '모델명 또는 엔드포인트 URL을 확인하세요.'
+                  : code === 429
+                    ? '호출 한도를 초과했어요. 30초 후 자동 재시도합니다.'
+                    : '일시적인 외부 AI 응답 오류가 발생했어요.';
+            const err = new Error(`HTTP ${code} — ${hint}`);
+            err.httpCode = code;
+            throw err;
+          }
+
+          const payload = await response.json();
+          const validItems = normalizeAiResponseItems(payload, level, activeCharset, strict);
+
+          for (const item of validItems) {
+            aiPrefetchBuffer.push({ level, item });
+          }
+          if (aiPrefetchBuffer.length > 30) {
+            aiPrefetchBuffer = aiPrefetchBuffer.slice(-30);
+          }
+          syncAiCacheToStorage();
+
+          if (validItems.length > 0) {
+            prefetchStatus = {
+              state: 'ready',
+              message: `✅ AI 연결됨 · 검증 통과 문장 ${aiPrefetchBuffer.length}개 준비됨`,
+              bufferedCount: aiPrefetchBuffer.length,
+              lastUpdatedAt: Date.now(),
+            };
+          } else {
+            prefetchStatus = {
+              state: aiPrefetchBuffer.length > 0 ? 'ready' : 'ok_empty',
+              message:
+                aiPrefetchBuffer.length > 0
+                  ? `✅ AI API 연결 정상 · 기존 대기 문장 ${aiPrefetchBuffer.length}개 유지`
+                  : '✅ AI API 연결 정상 · 이번 배치는 33자 기준에 안 맞아 로컬 풀 유지',
+              bufferedCount: aiPrefetchBuffer.length,
+              lastUpdatedAt: Date.now(),
+            };
+          }
+          return { ok: validItems.length > 0, reason: validItems.length > 0 ? 'ok' : 'filtered-out', added: validItems.length };
+        } catch (err) {
+          clearTimeout(timerId);
+          const isAbort = err && err.name === 'AbortError';
+          if (isAbort && activeAbortReason === 'superseded') {
+            return { ok: false, reason: 'superseded', added: 0 };
+          }
+          const isTimeout = isAbort;
+          if (!fetchImpl && attempt === 0 && (isTimeout || !(err && err.httpCode))) {
+            await new Promise((r) => setTimeout(r, 600));
+            return runOnce(1);
+          }
+          const httpCode = err && err.httpCode ? err.httpCode : 0;
+          const safeMsg = err && err.message ? String(err.message).replace(/(AIza|AQ\.)[A-Za-z0-9._-]+/g, '<KEY>') : '';
+          const isAuthOrConfigError = httpCode === 401 || httpCode === 403 || httpCode === 404;
+
+          if (aiPrefetchBuffer.length > 0 && !isAuthOrConfigError) {
+            prefetchStatus = {
+              state: 'ready',
+              message: `✅ 대기 문장 ${aiPrefetchBuffer.length}개 유지 중 (최근 요청 지연으로 잠시 보류)`,
+              bufferedCount: aiPrefetchBuffer.length,
+              lastUpdatedAt: Date.now(),
+            };
+          } else {
+            prefetchStatus = {
+              state: isAuthOrConfigError || force ? 'error' : 'idle',
+              message: isTimeout
+                ? `응답이 지연되어(${Math.round(timeoutMs / 1000)}초) 로컬 검증 풀로 계속합니다.`
+                : safeMsg.startsWith('HTTP ')
+                  ? `연결 확인 필요 (${safeMsg}) → 로컬 풀 유지`
+                  : '일시적 네트워크 지연 → 로컬 검증 풀로 즉시 계속합니다.',
+              bufferedCount: aiPrefetchBuffer.length,
+              lastUpdatedAt: Date.now(),
+            };
+          }
+          return { ok: false, reason: isTimeout ? 'timeout' : 'error', added: 0 };
+        } finally {
+          if (activeController === controller) {
+            activeController = null;
+          }
+        }
       };
 
-      try {
-        const req = resolveAiRequest(settings, activeCharset, level);
-        const response = await doFetch(req.url, {
-          method: 'POST',
-          headers: req.headers,
-          body: JSON.stringify(req.body),
-          signal: controller.signal,
-        });
-
-        clearTimeout(timerId);
-        if (!response || !response.ok) {
-          const code = response ? response.status : 0;
-          const hint =
-            code === 401 || code === 403
-              ? 'API 키 권한 또는 제공자 선택(AI Studio vs Vertex Express)을 확인하세요.'
-              : code === 404
-                ? '모델명 또는 엔드포인트 URL을 확인하세요.'
-                : code === 429
-                  ? '호출 한도를 초과했어요. 잠시 후 다시 시도하세요.'
-                  : '외부 AI 응답 오류가 발생했어요.';
-          throw new Error(`HTTP ${code} — ${hint}`);
+      inFlightKey = reqKey;
+      const promise = runOnce(0).finally(() => {
+        if (inFlightPromise === promise) {
+          inFlightPromise = null;
+          inFlightKey = '';
         }
-
-        const payload = await response.json();
-        const validItems = normalizeAiResponseItems(payload, level, activeCharset, strict);
-
-        for (const item of validItems) {
-          aiPrefetchBuffer.push({ level, item });
-        }
-        if (aiPrefetchBuffer.length > 12) {
-          aiPrefetchBuffer = aiPrefetchBuffer.slice(-12);
-        }
-
-        prefetchStatus = {
-          state: validItems.length > 0 ? 'ready' : 'fallback',
-          message:
-            validItems.length > 0
-              ? `✅ AI 연결됨 · 검증 통과 문장 ${validItems.length}개 준비됨`
-              : '연결은 됐지만 응답이 33자/형식 검증을 통과하지 못해 로컬 풀을 유지해요.',
-          bufferedCount: aiPrefetchBuffer.length,
-          lastUpdatedAt: Date.now(),
-        };
-        return { ok: validItems.length > 0, reason: validItems.length > 0 ? 'ok' : 'filtered-out', added: validItems.length };
-      } catch (err) {
-        clearTimeout(timerId);
-        const aborted = err && err.name === 'AbortError';
-        const safeMsg = err && err.message ? String(err.message).replace(/(AIza|AQ\.)[A-Za-z0-9._-]+/g, '<KEY>') : '';
-        prefetchStatus = {
-          state: 'fallback',
-          message: aborted
-            ? 'AI 응답 시간 초과(5초)/취소 → 로컬 검증 풀로 즉시 계속합니다.'
-            : safeMsg.startsWith('HTTP ')
-              ? `연결 실패 (${safeMsg}) → 로컬 풀 유지`
-              : '네트워크/CORS 연결 실패 → 로컬 검증 풀로 즉시 계속합니다.',
-          bufferedCount: aiPrefetchBuffer.length,
-          lastUpdatedAt: Date.now(),
-        };
-        return { ok: false, reason: aborted ? 'timeout' : 'error', added: 0 };
-      } finally {
-        if (activeController === controller) {
-          activeController = null;
-        }
-      }
+      });
+      inFlightPromise = promise;
+      return promise;
     }
 
     function cancelPrefetch() {
       if (activeController) {
+        activeAbortReason = 'superseded';
         try {
           activeController.abort();
         } catch (_) {
@@ -818,6 +1060,7 @@
       clearAiBuffer,
       getEligiblePool: (level) => getEligiblePool(level, storage.getActiveCharset(), storage.isStrict33Mode()),
       getAllEligibleCount: () => getAllEligibleCount(storage.getActiveCharset(), storage.isStrict33Mode()),
+      extractVocabulary: () => extractVocabulary(storage.getActiveCharset(), storage.isStrict33Mode()),
       getUnlockedMatchingItems,
       getDeckProgress,
       normalizeAiResponseItems,
@@ -831,6 +1074,9 @@
     getAllEligibleCount,
     getItemUnlockedChars,
     areTooSimilar,
+    buildTileChallenge,
+    buildReadingPartsFromTokens,
+    extractVocabulary,
     createGenerator,
   };
 

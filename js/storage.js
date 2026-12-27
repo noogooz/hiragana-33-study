@@ -6,6 +6,14 @@
     (root.KanaApp && root.KanaApp.charset) ||
     (typeof require === 'function' ? require('./charset.js') : null);
 
+  function getTodayKey() {
+    const d = new Date();
+    const y = d.getFullYear();
+    const m = String(d.getMonth() + 1).padStart(2, '0');
+    const day = String(d.getDate()).padStart(2, '0');
+    return `${y}-${m}-${day}`;
+  }
+
   function createDefaultState() {
     return {
       version: 1,
@@ -16,6 +24,13 @@
         currentStreak: 0,
         bestStreak: 0,
       },
+      dailyProgress: {
+        date: getTodayKey(),
+        count: 0,
+        goal: 20,
+      },
+      masteredWords: [], // 외운 단어 jp 문자열 배열
+      aiCache: [], // 로컬 전용 검증 AI 문장 캐시 (최대 30개, 클라우드 미전송)
       charWeakness: {}, // { 'は': { wrong: 2, attempts: 5 } }
       wrongNotes: [], // [{ id, wrongCount, lastWrongAt, lastUserAnswer, item }]
       bookmarks: [], // [{ id, savedAt, item }]
@@ -44,7 +59,7 @@
         aiEndpoint: '',
         aiApiKey: '',
         aiModel: 'gemini-3.5-flash-lite',
-        aiTimeoutMs: 5000,
+        aiTimeoutMs: 8000,
       },
     };
   }
@@ -68,6 +83,17 @@
     };
   }
 
+  function normalizeDailyProgress(src) {
+    const today = getTodayKey();
+    const rawGoal = src && Number.isFinite(Number(src.goal)) ? Number(src.goal) : 20;
+    const goal = Math.min(100, Math.max(5, Math.round(rawGoal)));
+    if (src && src.date === today) {
+      const count = Number.isFinite(Number(src.count)) ? Math.max(0, Math.floor(Number(src.count))) : 0;
+      return { date: today, count, goal };
+    }
+    return { date: today, count: 0, goal };
+  }
+
   function mergeWithDefaults(parsed) {
     const def = createDefaultState();
     if (!parsed) return def;
@@ -84,10 +110,23 @@
     if (settings.aiEndpoint && settings.aiEndpoint.includes('aiplatform.googleapis.com')) {
       settings.aiEndpoint = '';
     }
+    const rawTimeout = Number(settings.aiTimeoutMs);
+    if (!Number.isFinite(rawTimeout) || rawTimeout <= 5000) {
+      settings.aiTimeoutMs = 8000;
+    } else {
+      settings.aiTimeoutMs = Math.min(12000, Math.max(4000, rawTimeout));
+    }
     return {
       version: 1,
       updatedAt: Number.isFinite(Number(parsed.updatedAt)) ? Number(parsed.updatedAt) : 0,
       stats: Object.assign(def.stats, parsed.stats && typeof parsed.stats === 'object' ? parsed.stats : {}),
+      dailyProgress: normalizeDailyProgress(parsed.dailyProgress),
+      masteredWords: Array.isArray(parsed.masteredWords)
+        ? parsed.masteredWords.filter((s) => typeof s === 'string' && s.length > 0)
+        : [],
+      aiCache: Array.isArray(parsed.aiCache)
+        ? parsed.aiCache.filter((e) => e && typeof e === 'object' && e.item && e.item.jp).slice(-30)
+        : [],
       charWeakness: parsed.charWeakness && typeof parsed.charWeakness === 'object' ? parsed.charWeakness : {},
       wrongNotes: Array.isArray(parsed.wrongNotes) ? parsed.wrongNotes.filter((w) => w && w.id && w.item) : [],
       bookmarks: Array.isArray(parsed.bookmarks) ? parsed.bookmarks.filter((b) => b && b.id && b.item) : [],
@@ -210,6 +249,8 @@
       delete safeSettings.syncCode;
       return {
         stats: cloneSnapshot(state.stats),
+        dailyProgress: cloneSnapshot(normalizeDailyProgress(state.dailyProgress)),
+        masteredWords: cloneSnapshot(state.masteredWords || []),
         charWeakness: cloneSnapshot(state.charWeakness),
         wrongNotes: cloneSnapshot(state.wrongNotes),
         bookmarks: cloneSnapshot(state.bookmarks),
@@ -315,10 +356,26 @@
         syncCode: localSyncCode,
       });
 
+      const mergedDaily = {
+        date: getTodayKey(),
+        count: Math.max(
+          normalizeDailyProgress(local.dailyProgress).count,
+          normalizeDailyProgress(remote.dailyProgress).count
+        ),
+        goal: (remoteUpdatedAt || 0) >= (local.updatedAt || 0)
+          ? normalizeDailyProgress(remote.dailyProgress).goal
+          : normalizeDailyProgress(local.dailyProgress).goal,
+      };
+      const mergedMastered = mergeUniqueStrings(local.masteredWords, remote.masteredWords);
+      const localAiCache = Array.isArray(local.aiCache) ? local.aiCache.slice(-30) : [];
+
       state = {
         version: 1,
         updatedAt: Math.max(Date.now(), remoteUpdatedAt || 0),
         stats: mergedStats,
+        dailyProgress: mergedDaily,
+        masteredWords: mergedMastered,
+        aiCache: localAiCache,
         charWeakness: mergedWeak,
         wrongNotes: mergedWrongs,
         bookmarks: mergedBookmarks,
@@ -333,7 +390,7 @@
 
     /**
      * 실시간 동기화 중 다른 기기에서 더 최신 스냅샷이 도착했을 때 적용한다.
-     * (오답 삭제 / 즐겨찾기 해제 / 문자셋 복원도 그대로 반영, 로컬 aiApiKey/syncCode 보존)
+     * (오답 삭제 / 즐겨찾기 해제 / 문자셋 복원도 그대로 반영, 로컬 aiApiKey/syncCode/aiCache 보존)
      */
     function applyRemoteCloudPayload(remotePayload, remoteUpdatedAt) {
       if (!remotePayload || typeof remotePayload !== 'object') return false;
@@ -342,8 +399,10 @@
 
       const localApiKey = state.settings.aiApiKey || '';
       const localSyncCode = state.settings.syncCode || '';
+      const localAiCache = Array.isArray(state.aiCache) ? state.aiCache.slice(-30) : [];
       const next = mergeWithDefaults(remotePayload);
       next.updatedAt = rTime;
+      next.aiCache = localAiCache;
       next.settings.aiApiKey = localApiKey;
       next.settings.syncCode = localSyncCode;
 
@@ -356,6 +415,8 @@
 
     function recordAnswer(item, isCorrect, userAnswer) {
       state.stats.totalAnswered += 1;
+      state.dailyProgress = normalizeDailyProgress(state.dailyProgress);
+      state.dailyProgress.count += 1;
       if (isCorrect) {
         state.stats.totalCorrect += 1;
         state.stats.currentStreak += 1;
@@ -540,12 +601,60 @@
       }
     }
 
+    function getDailyProgress() {
+      state.dailyProgress = normalizeDailyProgress(state.dailyProgress);
+      return Object.assign({}, state.dailyProgress);
+    }
+
+    function setDailyGoal(goal) {
+      const num = Number(goal);
+      const clamped = Number.isFinite(num) ? Math.min(100, Math.max(5, Math.round(num))) : 20;
+      state.dailyProgress = normalizeDailyProgress(state.dailyProgress);
+      state.dailyProgress.goal = clamped;
+      save();
+      return Object.assign({}, state.dailyProgress);
+    }
+
+    function getMasteredWords() {
+      return Array.isArray(state.masteredWords) ? state.masteredWords.slice() : [];
+    }
+
+    function isWordMastered(jp) {
+      if (typeof jp !== 'string' || !jp) return false;
+      return Array.isArray(state.masteredWords) && state.masteredWords.includes(jp);
+    }
+
+    function toggleMasteredWord(jp) {
+      if (typeof jp !== 'string' || !jp) return false;
+      if (!Array.isArray(state.masteredWords)) state.masteredWords = [];
+      const idx = state.masteredWords.indexOf(jp);
+      if (idx >= 0) {
+        state.masteredWords.splice(idx, 1);
+        save();
+        return false;
+      }
+      state.masteredWords.push(jp);
+      save();
+      return true;
+    }
+
+    function getAiCache() {
+      return Array.isArray(state.aiCache) ? cloneSnapshot(state.aiCache) : [];
+    }
+
+    function setAiCache(list) {
+      state.aiCache = Array.isArray(list)
+        ? list.filter((e) => e && typeof e === 'object' && e.item && e.item.jp).slice(-30)
+        : [];
+      persistOnly();
+    }
+
     function updateSettings(partial, options) {
       if (!partial || typeof partial !== 'object') return state.settings;
       if (partial.aiTimeoutMs !== undefined) {
         const num = Number(partial.aiTimeoutMs);
         partial = Object.assign({}, partial, {
-          aiTimeoutMs: Number.isFinite(num) ? Math.min(5000, Math.max(3000, num)) : 5000,
+          aiTimeoutMs: Number.isFinite(num) ? Math.min(12000, Math.max(4000, num)) : 8000,
         });
       }
       state.settings = Object.assign({}, state.settings, partial);
@@ -610,6 +719,13 @@
       getSeenJp,
       addSeenJp,
       removeSeenJp,
+      getDailyProgress,
+      setDailyGoal,
+      getMasteredWords,
+      isWordMastered,
+      toggleMasteredWord,
+      getAiCache,
+      setAiCache,
       updateSettings,
       toggleCharsetChar,
       resetCharsetTo33,

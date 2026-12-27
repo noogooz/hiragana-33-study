@@ -10,6 +10,7 @@ const storageMod = require('../js/storage.js');
 const generatorMod = require('../js/generator.js');
 const speechMod = require('../js/speech.js');
 const syncMod = require('../js/sync.js');
+const grammarMod = require('../js/grammar.js');
 
 const EXPECTED_BASIC = ['あ', 'い', 'お', 'か', 'く', 'こ', 'し', 'す', 'せ', 'と', 'な', 'に', 'は', 'ひ', 'へ', 'ほ', 'ま', 'み', 'も', 'や', 'れ', 'ん'];
 const EXPECTED_DAKUTEN = ['げ', 'ご', 'ざ', 'じ', 'ず', 'ぜ', 'だ', 'で', 'ば', 'び', 'べ'];
@@ -411,9 +412,118 @@ for (const [lv, rounds] of [['beginner', 5], ['intermediate', 5], ['advanced', 4
 console.log('✅ 5-1/5-2. 전 난이도 완주(초50/중50/고40/전체140) 무중복 & 난이도 전환 무중복 & 유사문장 0쌍 검증 통과');
 
 // 6. JS 파일 내 안전하지 않은 innerHTML 사용 여부 확인
-for (const file of ['js/ui.js', 'js/app.js', 'js/generator.js']) {
+for (const file of ['js/charset.js', 'js/corpus.js', 'js/grammar.js', 'js/storage.js', 'js/sync.js', 'js/speech.js', 'js/generator.js', 'js/ui.js', 'js/app.js']) {
   const src = fs.readFileSync(path.resolve(process.cwd(), file), 'utf8');
   assert.equal(/\binnerHTML\b|\bouterHTML\b|document\.write/.test(src), false, `${file}에 안전하지 않은 HTML 삽입이 있음`);
 }
-console.log('✅ 6. DOM 렌더링 안전성(innerHTML 미사용) 검증 통과');
+console.log('✅ 6. 전체 9개 JS 파일 DOM 렌더링 안전성(innerHTML 미사용) 검증 통과');
+
+// 7. 문법 10강 & 실전 회화 6편 33자 엄격 검증
+assert.equal(grammarMod.GRAMMAR_LESSONS.length, 10, '문법 강좌는 10개여야 함');
+assert.equal(grammarMod.DIALOGUES.length, 6, '실전 회화는 6편이어야 함');
+for (const lesson of grammarMod.GRAMMAR_LESSONS) {
+  const allowed = new Set(charset.ALLOWED_33_CHARS.concat(lesson.requiredExtraChars || []));
+  for (const ex of lesson.examples) {
+    const ok =
+      lesson.requiredExtraChars.length === 0
+        ? charset.isStrictlyAllowed33(ex.jp)
+        : charset.isAllowedByCharset(ex.jp, allowed);
+    assert.equal(ok, true, `[GRAMMAR] ${lesson.id} 위반: ${ex.jp} -> ${charset.findDisallowedChars(ex.jp, allowed).join(',')}`);
+  }
+}
+for (const dlg of grammarMod.DIALOGUES) {
+  for (const ln of dlg.lines) {
+    assert.equal(charset.isStrictlyAllowed33(ln.jp), true, `[DIALOGUE] ${dlg.id} 위반: ${ln.jp} -> ${charset.findDisallowedChars(ln.jp).join(',')}`);
+  }
+}
+console.log('✅ 7. 문법 10강(기본 7 + 해금 3) & 실전 회화 6편 문자셋 검증 통과');
+
+// 8. 한→일 3종 모드, 단어장 추출, 일일 목표/마스터/AI 캐시 안정화 검증
+{
+  const s = storageMod.createStorage();
+  const g = generatorMod.createGenerator(s);
+
+  // ko2jp_choice
+  const cSet = g.buildQuestionSet({ level: 'beginner', mode: 'ko2jp_choice', count: 10 });
+  assert.equal(cSet.length, 10);
+  for (const q of cSet) {
+    assert.equal(q.choices.length, 4);
+    assert.equal(q.choices.filter((c) => c.isCorrect).length, 1);
+    assert.equal(new Set(q.choices.map((c) => c.text)).size, 4, 'ko2jp_choice 보기에 중복 발생');
+  }
+
+  // ko2jp_build
+  const bSet = g.buildQuestionSet({ level: 'intermediate', mode: 'ko2jp_build', count: 10 });
+  assert.equal(bSet.length, 10);
+  for (const q of bSet) {
+    assert.ok(q.tileChallenge && q.tileChallenge.answerTokens.length >= 1);
+    const tileIds = new Set(q.tileChallenge.tiles.map((t) => t.tileId));
+    assert.equal(tileIds.size, q.tileChallenge.tiles.length, 'tileId 중복');
+    for (const ansTok of q.tileChallenge.answerTokens) {
+      assert.ok(q.tileChallenge.tiles.some((t) => t.text === ansTok), `정답 토큰 누락: ${ansTok}`);
+    }
+  }
+
+  // ko2jp_translate 채점
+  const beg02 = corpus.CORPUS_33.find((x) => x.id === 'beg-02');
+  assert.equal(speechMod.evaluateTranslationAnswer('こんばんは！', beg02).isCorrect, true);
+  assert.equal(speechMod.evaluateTranslationAnswer('今晩は', beg02).isCorrect, true);
+  assert.equal(speechMod.evaluateTranslationAnswer('콘반와', beg02).isCorrect, true);
+  const nearRes = speechMod.evaluateTranslationAnswer('こんばん', beg02);
+  assert.equal(nearRes.isCorrect, false);
+  assert.equal(nearRes.isNearMiss, true, '근접 오답 감지가 동작해야 함');
+
+  // 단어장 추출
+  const vocab = g.extractVocabulary();
+  assert.ok(vocab.length >= 30, `단어장 추출 부족: ${vocab.length}`);
+  for (const v of vocab) {
+    assert.equal(charset.isStrictlyAllowed33(v.jp), true, `단어장 비허용 문자: ${v.jp}`);
+  }
+
+  // dailyProgress / masteredWords / aiCache / 클라우드 제외
+  const dp0 = s.getDailyProgress();
+  assert.equal(dp0.count, 0);
+  s.recordAnswer(beg02, true, 'こんばんは');
+  assert.equal(s.getDailyProgress().count, 1);
+  assert.equal(s.toggleMasteredWord('おやすみ'), true);
+  assert.equal(s.isWordMastered('おやすみ'), true);
+  const cloud = s.exportCloudPayload();
+  assert.equal('dailyProgress' in cloud, true);
+  assert.equal('masteredWords' in cloud, true);
+  assert.equal('aiCache' in cloud, false, 'aiCache는 클라우드에 업로드되지 않아야 함');
+
+  // 레거시 aiTimeoutMs 5000 -> 8000 자동 마이그레이션
+  const legacyBackend = (() => {
+    const data = {
+      kana33_app_state_v1: JSON.stringify({ settings: { aiTimeoutMs: 5000 } }),
+    };
+    return {
+      getItem: (k) => data[k] || null,
+      setItem: (k, v) => { data[k] = v; },
+    };
+  })();
+  const legacyStore = storageMod.createStorage(legacyBackend);
+  assert.equal(legacyStore.getState().settings.aiTimeoutMs, 8000, '레거시 5000ms 타임아웃은 8000ms로 상향되어야 함');
+
+  // AI readingParts 자동 생성 + HTTP 200 빈 통과 시 ok_empty(오류 아님)
+  const parts = generatorMod.buildReadingPartsFromTokens(
+    [
+      { jp: 'これ', readingKo: '코레', meaningKo: '이것', pos: '명사' },
+      { jp: 'は', readingKo: '와', meaningKo: '~은/는', pos: '조사' },
+    ],
+    '코레 와'
+  );
+  assert.ok(parts.some((p) => p.isParticleHa && p.text === '와'), '조사 は→와 자동 하이라이트 누락');
+
+  s.updateSettings({ aiEnabled: true, aiApiKey: 'test-key' });
+  const emptyOkRes = await g.prefetchAiInBackground(
+    'beginner',
+    () => Promise.resolve({ ok: true, json: async () => ({ items: [{ jp: 'ありがとう', readingKo: '아리가토우', meaningKo: '고마워', tokens: [{ jp: 'ありがとう', readingKo: '아리가토우', meaningKo: '고마워', pos: '표현' }] }] }) }),
+    { force: true }
+  );
+  assert.equal(emptyOkRes.ok, false);
+  assert.equal(emptyOkRes.reason, 'filtered-out');
+  assert.equal(g.getPrefetchStatus().state, 'ok_empty', 'HTTP 200 필터 0건은 오류가 아니라 ok_empty여야 함');
+}
+console.log('✅ 8. 한→일 3종 모드 · 단어장 · 일일목표 · AI 안정화 검증 통과');
 console.log('\n🎉 모든 자동 검증 항목을 통과했습니다!');

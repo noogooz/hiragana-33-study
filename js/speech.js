@@ -3,6 +3,7 @@
 
   let cachedJaVoice = null;
   let activeSpeaking = false;
+  let sequenceToken = 0;
 
   function pickJapaneseVoice() {
     if (typeof window === 'undefined' || !('speechSynthesis' in window)) return null;
@@ -28,6 +29,7 @@
   }
 
   function stopSpeaking() {
+    sequenceToken += 1;
     if (!isTtsSupported()) return;
     try {
       window.speechSynthesis.cancel();
@@ -35,6 +37,61 @@
       // ignore
     }
     activeSpeaking = false;
+  }
+
+  function speakSequence(texts, rate, callbacks) {
+    const cb = callbacks || {};
+    if (!isTtsSupported()) {
+      if (typeof cb.onError === 'function') cb.onError('unsupported');
+      return false;
+    }
+    const list = Array.isArray(texts)
+      ? texts.map((t) => String(t || '').replace(/\s+/g, '')).filter(Boolean)
+      : [];
+    if (list.length === 0) return false;
+
+    stopSpeaking();
+    const myToken = sequenceToken;
+    const playRate = typeof rate === 'number' ? rate : 1.0;
+
+    function playAt(index) {
+      if (myToken !== sequenceToken) return;
+      if (index >= list.length) {
+        activeSpeaking = false;
+        if (typeof cb.onComplete === 'function') cb.onComplete();
+        return;
+      }
+      try {
+        const utterance = new SpeechSynthesisUtterance(list[index]);
+        utterance.lang = 'ja-JP';
+        utterance.rate = playRate;
+        utterance.pitch = 1.0;
+        if (!cachedJaVoice) cachedJaVoice = pickJapaneseVoice();
+        if (cachedJaVoice) utterance.voice = cachedJaVoice;
+
+        utterance.onstart = () => {
+          if (myToken !== sequenceToken) return;
+          activeSpeaking = true;
+          if (typeof cb.onTurnStart === 'function') cb.onTurnStart(index);
+        };
+        utterance.onend = () => {
+          if (myToken !== sequenceToken) return;
+          setTimeout(() => playAt(index + 1), 280);
+        };
+        utterance.onerror = () => {
+          if (myToken !== sequenceToken) return;
+          activeSpeaking = false;
+          if (typeof cb.onError === 'function') cb.onError('error');
+        };
+        window.speechSynthesis.speak(utterance);
+      } catch (_) {
+        activeSpeaking = false;
+        if (typeof cb.onError === 'function') cb.onError('error');
+      }
+    }
+
+    playAt(0);
+    return true;
   }
 
   function speak(text, rate, onStateChange) {
@@ -85,7 +142,62 @@
   function normalizeForMatch(text) {
     return String(text || '')
       .toLowerCase()
-      .replace(/[\s、。？！?!・〜～「」'".,\-]/g, '');
+      .replace(/[\s\u3000、。？！?!・〜～「」'".,\-]/g, '');
+  }
+
+  function calcCharOverlapRatio(a, b) {
+    if (!a || !b) return 0;
+    const freq = new Map();
+    for (const ch of a) freq.set(ch, (freq.get(ch) || 0) + 1);
+    let matched = 0;
+    for (const ch of b) {
+      const cnt = freq.get(ch) || 0;
+      if (cnt > 0) {
+        matched += 1;
+        freq.set(ch, cnt - 1);
+      }
+    }
+    return matched / Math.max(a.length, b.length);
+  }
+
+  /**
+   * 한국어→일본어 직역/말하기 채점.
+   * - 완전 일치: 히라가나, 한자 STT 변환, 한글 발음
+   * - 근접 오답(isNearMiss): 문자 교집합 비율 65%↑ 또는 길이 3↑ 포함 관계
+   */
+  function evaluateTranslationAnswer(inputText, item) {
+    const base = evaluateSpeechAnswer(inputText, item);
+    if (base.isCorrect) {
+      return Object.assign({}, base, { isNearMiss: false, reason: '정확하게 일본어로 옮겼어요!' });
+    }
+    const normalized = normalizeForMatch(inputText);
+    if (!normalized || !item) {
+      return Object.assign({}, base, { isNearMiss: false });
+    }
+    const targets = [normalizeForMatch(item.jpCompact || item.jp), normalizeForMatch(item.readingKo)];
+    if (Array.isArray(item.acceptedTranscripts)) {
+      for (const alt of item.acceptedTranscripts) targets.push(normalizeForMatch(alt));
+    }
+    let near = false;
+    for (const tgt of targets) {
+      if (!tgt) continue;
+      if (calcCharOverlapRatio(normalized, tgt) >= 0.65) {
+        near = true;
+        break;
+      }
+      if (Math.min(normalized.length, tgt.length) >= 3 && (tgt.includes(normalized) || normalized.includes(tgt))) {
+        near = true;
+        break;
+      }
+    }
+    return {
+      isCorrect: false,
+      isNearMiss: near,
+      matchedTarget: item.jp,
+      reason: near
+        ? '거의 맞았어요! 조사(は/へ/に)나 어미(です/か)를 확인해 봐요.'
+        : '조금 다르게 입력되었어요. 아래 직역 어순 풀이를 확인해 봐요.',
+    };
   }
 
   /**
@@ -239,10 +351,12 @@
   const exported = {
     isTtsSupported,
     speak,
+    speakSequence,
     stopSpeaking,
     isSpeaking: () => activeSpeaking,
     isSpeechRecognitionSupported,
     evaluateSpeechAnswer,
+    evaluateTranslationAnswer,
     normalizeForMatch,
     SpeechRecognizer,
   };
