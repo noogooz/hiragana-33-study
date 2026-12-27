@@ -224,7 +224,11 @@
     // 선택적 백그라운드 AI 프리패치 (버퍼 3개 미만일 때 UI 비차단 보충)
     if (!appState.reviewCustomItems && store.getState().settings.aiEnabled && gen.getPrefetchStatus().bufferedCount < 3) {
       gen.prefetchAiInBackground(appState.level).then(() => {
-        if (appState.activeTab === 'quiz') renderQuiz();
+        const isTyping =
+          appState.manualInputDraft.length > 0 ||
+          appState.buildSelectedTileIds.length > 0 ||
+          appState.isListening;
+        if (appState.activeTab === 'quiz' && !isTyping) renderQuiz();
         if (appState.modalOpen && appState.modalTab === 'ai') renderSettingsModal();
       });
     }
@@ -1002,6 +1006,9 @@
     }
 
     renderCurrentTab();
+    if (typeof window !== 'undefined' && typeof window.scrollTo === 'function') {
+      window.scrollTo({ top: 0, behavior: 'auto' });
+    }
   }
 
   function renderCurrentTab() {
