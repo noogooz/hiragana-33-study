@@ -70,6 +70,8 @@
     sessionCorrect: 0,
     sessionWrongItems: [],
     sessionComplete: false,
+    answeredCompactsInSet: new Set(),
+    answeredIdsInSet: new Set(),
     reviewContextLabel: '',
     reviewCustomItems: null,
 
@@ -219,6 +221,8 @@
     appState.sessionCorrect = 0;
     appState.sessionWrongItems = [];
     appState.sessionComplete = false;
+    appState.answeredCompactsInSet = new Set();
+    appState.answeredIdsInSet = new Set();
     appState.isListening = false;
     appState.speechTranscript = '';
     appState.speechStatusText = speech.isSpeechRecognitionSupported()
@@ -236,8 +240,8 @@
       }
     }
 
-    // 선택적 백그라운드 AI 프리패치 (버퍼 3개 미만일 때 UI 비차단 보충)
-    if (!appState.reviewCustomItems && store.getState().settings.aiEnabled && gen.getPrefetchStatus().bufferedCount < 3) {
+    // 선택적 백그라운드 AI 프리패치 (버퍼 6개 미만일 때 UI 비차단 보충)
+    if (!appState.reviewCustomItems && store.getState().settings.aiEnabled && gen.getPrefetchStatus().bufferedCount < 6) {
       gen.prefetchAiInBackground(appState.level).then(() => {
         const isTyping =
           appState.manualInputDraft.length > 0 ||
@@ -266,6 +270,10 @@
       appState.sessionCorrect += 1;
     } else {
       appState.sessionWrongItems.push(currentQ.item);
+    }
+    if (currentQ.item) {
+      appState.answeredIdsInSet.add(currentQ.item.id);
+      appState.answeredCompactsInSet.add(currentQ.item.jpCompact || charset.stripToCompact(currentQ.item.jp));
     }
 
     store.recordAnswer(currentQ.item, isCorrect, userAnswerText);
@@ -371,11 +379,13 @@
       },
       {
         onChangeLevel: (lv) => {
+          rollbackUnansweredFromCurrentSet();
           appState.level = lv;
           store.updateSettings({ level: lv });
           startNewQuestionSet();
         },
         onChangeMode: (m) => {
+          rollbackUnansweredFromCurrentSet();
           appState.mode = m;
           store.updateSettings({ mode: m });
           startNewQuestionSet();
@@ -550,6 +560,30 @@
         },
       }
     );
+  }
+
+  function rollbackUnansweredFromCurrentSet() {
+    if (appState.reviewCustomItems || !Array.isArray(appState.questions) || appState.questions.length === 0) {
+      return;
+    }
+    const unansweredIds = [];
+    const unansweredCompacts = [];
+    for (const q of appState.questions) {
+      if (!q || !q.item) continue;
+      const compact = q.item.jpCompact || charset.stripToCompact(q.item.jp);
+      if (!appState.answeredIdsInSet.has(q.item.id) && !q.item.isAiGenerated) {
+        unansweredIds.push(q.item.id);
+      }
+      if (!appState.answeredCompactsInSet.has(compact) && !q.item.isAiGenerated) {
+        unansweredCompacts.push(compact);
+      }
+    }
+    if (unansweredIds.length > 0 && typeof store.removeRecentIds === 'function') {
+      store.removeRecentIds(appState.level, unansweredIds);
+    }
+    if (unansweredCompacts.length > 0 && typeof store.removeSeenJp === 'function') {
+      store.removeSeenJp(unansweredCompacts);
+    }
   }
 
   function advanceToNextQuestion() {

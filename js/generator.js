@@ -85,19 +85,40 @@
   );
 
   const AI_THEMES = [
+    '아침·일과·생활 루틴',
+    '전철·길 찾기·이동',
+    '식사·요리·장보기',
     '카페·간식·디저트',
-    '아침·밤·일상 안부',
+    '병원·몸 상태·컨디션',
+    '날씨·계절·자연',
+    '영화·음악·취미·여가',
+    '집안일·방·물건 정리',
+    '쇼핑·옷·가격 이야기',
     '친구와의 약속·시간 조율',
-    '가게·쇼핑·가격 이야기',
-    '집·방·주변 분위기',
+    '직장·학교·일본어 공부',
+    '동물·공원·주변 풍경',
     '감정·칭찬·리액션',
-    '날씨·계절·바람',
-    '취미·일본어 공부·여행',
+    '아침·밤·일상 안부',
+    '여행·숙소·관광',
+    '감사·사과·배려 표현',
   ];
+
+  const CORE_OVERUSED_STEMS = new Set([
+    'おいしい', 'すずしい', 'おみず', 'おみせ', 'おすし', 'ひろい', 'にぎやか',
+    'かんこくじん', 'おゆ', 'いぬ', 'でんわ', 'もんだいない', 'じかん', 'やすみ',
+    'しごと', 'にほんご', 'はなします', 'いきます', 'みます', 'かいます',
+    'たべます', 'のみます', 'あるきます', 'よみます',
+  ]);
 
   function getFirstTokenKey(item) {
     if (!item || typeof item.jp !== 'string') return '';
     return item.jp.trim().split(/\s+/)[0] || '';
+  }
+
+  function getLastTokenKey(item) {
+    if (!item || typeof item.jp !== 'string') return '';
+    const words = item.jp.trim().split(/\s+/).filter(Boolean);
+    return words.length > 0 ? words[words.length - 1] : '';
   }
 
   function getContentTokens(item) {
@@ -105,6 +126,31 @@
     const words = item.jp.trim().split(/\s+/).filter(Boolean);
     const content = words.filter((w) => !STOP_TOKENS.has(w));
     return content.length > 0 ? content : words;
+  }
+
+  function toKoBigrams(text) {
+    const clean = String(text || '').replace(/[\s.,!?'"()/~·\-]/g, '');
+    if (clean.length < 2) return new Set();
+    const out = new Set();
+    for (let i = 0; i < clean.length - 1; i++) {
+      out.add(clean.slice(i, i + 2));
+    }
+    return out;
+  }
+
+  function areMeaningsTooSimilar(a, b) {
+    const ma = String(a && a.meaningKo ? a.meaningKo : '');
+    const mb = String(b && b.meaningKo ? b.meaningKo : '');
+    if (!ma || !mb) return false;
+    if (ma.trim() === mb.trim()) return true;
+    const ba = toKoBigrams(ma);
+    const bb = toKoBigrams(mb);
+    if (ba.size < 3 || bb.size < 3) return false;
+    let overlap = 0;
+    for (const bg of ba) {
+      if (bb.has(bg)) overlap += 1;
+    }
+    return overlap / Math.min(ba.size, bb.size) >= 0.55;
   }
 
   function areTooSimilar(a, b) {
@@ -121,16 +167,28 @@
 
     const ta = new Set(getContentTokens(a));
     const tb = new Set(getContentTokens(b));
-    if (ta.size === 0 || tb.size === 0) return false;
-    let overlap = 0;
-    for (const tok of ta) {
-      if (tb.has(tok)) overlap += 1;
+    if (ta.size > 0 && tb.size > 0) {
+      let overlap = 0;
+      for (const tok of ta) {
+        if (tb.has(tok)) {
+          // 과다 반복 핵심어를 공유하면 유사 문장으로 판정
+          if (CORE_OVERUSED_STEMS.has(tok)) return true;
+          overlap += 1;
+        }
+      }
+      if (overlap / Math.min(ta.size, tb.size) >= 0.5) {
+        return true;
+      }
     }
-    return overlap / Math.min(ta.size, tb.size) >= 0.5;
+
+    if (areMeaningsTooSimilar(a, b)) {
+      return true;
+    }
+    return false;
   }
 
   /**
-   * 한 세트 안에서 첫 어절·상황 태그·핵심 내용어가 최대한 겹치지 않도록 분산 선발한다.
+   * 한 세트 안에서 첫 어절·상황 태그·어미·핵심 내용어·한국어 뜻이 최대한 겹치지 않도록 분산 선발한다.
    */
   function pickDiverseItems(candidates, needed, existingItems, avoidSimilarItems) {
     if (!Array.isArray(candidates) || needed <= 0) return [];
@@ -139,6 +197,7 @@
     const chosenIds = new Set();
     const usedFirstWords = new Set();
     const usedSituations = new Set();
+    const usedEndings = new Map();
     const activeItems = [];
     const avoidPool = Array.isArray(avoidSimilarItems) ? avoidSimilarItems : [];
 
@@ -146,22 +205,27 @@
       for (const ex of existingItems) {
         if (!ex) continue;
         const fw = getFirstTokenKey(ex);
+        const lw = getLastTokenKey(ex);
         if (fw) usedFirstWords.add(fw);
         if (ex.situationTag) usedSituations.add(ex.situationTag);
+        if (lw) usedEndings.set(lw, (usedEndings.get(lw) || 0) + 1);
         activeItems.push(ex);
       }
     }
 
     const isSimilarToList = (cand, list) => list.some((other) => areTooSimilar(cand, other));
 
-    // Pass 1: 첫 어절 + 상황 태그 비중복 + 현재/직전 세트와 유사하지 않음
+    // Pass 1: 첫 어절 + 상황 태그 비중복 + 동일 어미 최대 3개 + 현재/최근 20문장과 유사하지 않음
     for (const item of shuffled) {
       if (chosen.length >= needed) break;
       const fw = getFirstTokenKey(item);
+      const lw = getLastTokenKey(item);
       const sit = item.situationTag || '';
+      const endCount = lw ? (usedEndings.get(lw) || 0) : 0;
       if (
         !usedFirstWords.has(fw) &&
         (!sit || !usedSituations.has(sit)) &&
+        endCount < 3 &&
         !isSimilarToList(item, activeItems) &&
         !isSimilarToList(item, avoidPool)
       ) {
@@ -170,6 +234,7 @@
         activeItems.push(item);
         if (fw) usedFirstWords.add(fw);
         if (sit) usedSituations.add(sit);
+        if (lw) usedEndings.set(lw, endCount + 1);
       }
     }
 
@@ -614,13 +679,17 @@
       if (customItems && customItems.length > 0) {
         selected = fisherYatesShuffle(customItems).slice(0, Math.min(count, customItems.length));
       } else {
-        const recentSet = new Set(storage.getRecentIds(level));
+        const recentIdsList = storage.getRecentIds(level);
+        const recentSet = new Set(recentIdsList);
+        const recentAvoidIds = new Set(recentIdsList.slice(-20));
         const lastSetIds = typeof storage.getLastSetIds === 'function' ? storage.getLastSetIds(level) : [];
         const lastSetSet = new Set(lastSetIds);
-        const lastSetItems = fallbackPool.filter((item) => lastSetSet.has(item.id));
+        const avoidSimilarItems = fallbackPool.filter(
+          (item) => lastSetSet.has(item.id) || recentAvoidIds.has(item.id)
+        );
         const globalSeenJp = new Set(typeof storage.getSeenJp === 'function' ? storage.getSeenJp() : []);
 
-        // AI 프리패치 버퍼에서 전역 미출제·유사하지 않은 항목 최대 4개 우선 섞기 (0ms 동기 소비)
+        // AI 프리패치 버퍼에서 전역 미출제·유사하지 않은 항목 최대 5개 우선 섞기 (0ms 동기 소비)
         const matchingAi = [];
         const remainingAi = [];
         for (const entry of aiPrefetchBuffer) {
@@ -630,7 +699,7 @@
           if (
             !alreadyUsed &&
             !tooSimilar &&
-            matchingAi.length < 4 &&
+            matchingAi.length < 5 &&
             (level === 'all' || entry.level === level) &&
             passesCharsetGate(entry.item, activeCharset, strict)
           ) {
@@ -670,7 +739,7 @@
           );
           const prioPool = prioUnseen.length > 0 ? prioUnseen : prioCandidatesLevel;
           const prioQuota = Math.max(0, Math.min(3, count - picked.length));
-          const prioPicked = pickDiverseItems(prioPool, prioQuota, picked, lastSetItems);
+          const prioPicked = pickDiverseItems(prioPool, prioQuota, picked, avoidSimilarItems);
           for (const item of prioPicked) {
             picked.push(item);
             pickedIds.add(item.id);
@@ -679,7 +748,7 @@
             const allPrio = getEligiblePool('all', activeCharset, strict).filter(
               (item) => !pickedIds.has(item.id) && getItemUnlockedChars(item, prioritizeCharsSet).length > 0
             );
-            const fallbackPrioPicked = pickDiverseItems(allPrio, Math.min(2, count - picked.length), picked, lastSetItems);
+            const fallbackPrioPicked = pickDiverseItems(allPrio, Math.min(2, count - picked.length), picked, avoidSimilarItems);
             for (const item of fallbackPrioPicked) {
               picked.push(item);
               pickedIds.add(item.id);
@@ -690,8 +759,15 @@
             (item) => !pickedIds.has(item.id) && getItemUnlockedChars(item, unlockedExtraSet).length > 0
           );
           if (unseenUnlocked.length > 0) {
-            const maxUnlockedQuota = Math.max(0, Math.min(Math.ceil(count / 2), count - picked.length));
-            const unlockedPicked = pickDiverseItems(unseenUnlocked, maxUnlockedQuota, picked, lastSetItems);
+            // 10자 이상 다문자 해금 시 해금 글자 2개 이상 포함된 풍부한 문장을 우선 선발 (최대 70%)
+            const isRichUnlock = unlockedExtraSet.size >= 10;
+            const richCandidates = isRichUnlock
+              ? unseenUnlocked.filter((item) => getItemUnlockedChars(item, unlockedExtraSet).length >= 2)
+              : [];
+            const sourceUnlocked = richCandidates.length >= 3 ? richCandidates : unseenUnlocked;
+            const quotaRatio = isRichUnlock ? 0.7 : 0.5;
+            const maxUnlockedQuota = Math.max(0, Math.min(Math.ceil(count * quotaRatio), count - picked.length));
+            const unlockedPicked = pickDiverseItems(sourceUnlocked, maxUnlockedQuota, picked, avoidSimilarItems);
             for (const item of unlockedPicked) {
               picked.push(item);
               pickedIds.add(item.id);
@@ -699,11 +775,11 @@
           }
         }
 
-        // 2) 남은 슬롯은 전역 미출제 풀에서 유사 문장·첫 어절·상황이 겹치지 않게 분산 선발
+        // 2) 남은 슬롯은 전역 미출제 풀에서 유사 문장·첫 어절·상황·어미가 겹치지 않게 분산 선발
         let needMore = Math.max(0, count - picked.length);
         if (needMore > 0) {
           const remainingUnseen = preferredUnseenPool.filter((item) => !pickedIds.has(item.id));
-          const unseenPicked = pickDiverseItems(remainingUnseen, needMore, picked, lastSetItems);
+          const unseenPicked = pickDiverseItems(remainingUnseen, needMore, picked, avoidSimilarItems);
           for (const item of unseenPicked) {
             picked.push(item);
             pickedIds.add(item.id);
@@ -712,7 +788,7 @@
         }
         if (needMore > 0 && preferredUnseenPool !== unseenPool) {
           const extraUnseen = unseenPool.filter((item) => !pickedIds.has(item.id));
-          const extraPicked = pickDiverseItems(extraUnseen, needMore, picked, lastSetItems);
+          const extraPicked = pickDiverseItems(extraUnseen, needMore, picked, avoidSimilarItems);
           for (const item of extraPicked) {
             picked.push(item);
             pickedIds.add(item.id);
@@ -729,7 +805,8 @@
           const notLastSet = fallbackPool.filter(
             (item) => !pickedIds.has(item.id) && !lastSetSet.has(item.id)
           );
-          const cyclePicked = pickDiverseItems(notLastSet, needMore, picked, lastSetItems);
+          const lastSetOnly = fallbackPool.filter((item) => lastSetSet.has(item.id));
+          const cyclePicked = pickDiverseItems(notLastSet, needMore, picked, lastSetOnly);
           for (const item of cyclePicked) {
             picked.push(item);
             pickedIds.add(item.id);
@@ -909,17 +986,21 @@
       const usedLine = recentUsed.length > 0
         ? `ALREADY USED (NEVER repeat or closely paraphrase): ${recentUsed.join(', ')}`
         : '';
+      const isExpanded = activeCharset.size > 40;
+      const examplesLine = isExpanded
+        ? 'Style examples (DO NOT copy): "あさごはん を たべました か", "えき まで あるいて いきます", "まど を あけます". Vary verbs, past tense, negatives, and invitations. AVOID repeating "これ は ~ です" or "ここ は ~ です".'
+        : 'Format examples (DO NOT copy): "おやすみ", "これ は なん です か", "いま は ひま です".';
       const systemPrompt = [
-        'You are a Japanese conversation teacher. Output STRICT JSON: {"items":[...]} with 10 brand-new natural daily phrases.',
+        'You are a Japanese conversation teacher. Output STRICT JSON: {"items":[...]} with 12 brand-new natural daily phrases.',
         `CRITICAL RULE: EVERY character in jp and tokens[].jp (except spaces) MUST be inside this exact allowed hiragana set: ${allowedList}`,
         forbiddenLine,
-        'NO kanji, NO katakana, NO small kana, NO English in jp.',
+        'NO kanji, NO katakana, NO small kana (NO っ, ゃ, ゅ, ょ — e.g. NEVER write ちょっと/いっしょ/きょう/でんしゃ/おちゃ/りょこう), NO p-row (ぱぴぷぺぽ), NO English in jp.',
         `Focus theme for this batch: ${theme}.`,
         usedLine,
-        'Keep JSON compact. Examples (DO NOT copy): "おやすみ", "これ は なん です か", "いま は ひま です".',
-        'Schema: {"jp":"space separated","readingKo":"Korean reading (particle は->와, へ->에)","meaningKo":"Korean meaning","toneTag":"존댓말|반말/친한 형·친구|중립/공통","situationTag":"일상 대화|식당/주문|쇼핑|안부|밥 약속|시간 묻기|장소/이동|감정/반응|건강/배려","nuanceNote":"short Korean note","tokens":[{"jp":"...","readingKo":"...","meaningKo":"...","pos":"명사|조사|형용사|표현"}]}',
+        examplesLine,
+        'Schema: {"jp":"space separated","readingKo":"Korean reading (particle は->와, へ->에, を->오)","meaningKo":"Korean meaning","toneTag":"존댓말|반말/친한 형·친구|중립/공통","situationTag":"일상 대화|식당/주문|쇼핑|안부|밥 약속|시간 묻기|장소/이동|감정/반응|건강/배려|날씨/계절|취미/여가","nuanceNote":"short Korean note","tokens":[{"jp":"...","readingKo":"...","meaningKo":"...","pos":"명사|조사|형용사|표현"}]}',
       ].filter(Boolean).join('\n');
-      const userPrompt = `Generate 10 BRAND-NEW natural ${level === 'all' ? 'beginner' : level} Japanese everyday phrases on theme "${theme}" strictly using only the allowed hiragana set.`;
+      const userPrompt = `Generate 12 BRAND-NEW natural ${level === 'all' ? 'mixed-level' : level} Japanese everyday phrases on theme "${theme}" with diverse verbs and sentence patterns, strictly using only the allowed hiragana set (zero small kana っゃゅょ, zero ぱぴぷぺぽ).`;
 
       if (provider === 'gemini-vertex-express' || provider === 'gemini-aistudio') {
         const model = String(settings.aiModel || 'gemini-3.5-flash-lite').trim() || 'gemini-3.5-flash-lite';
@@ -1306,6 +1387,7 @@
     getAllEligibleCount,
     getItemUnlockedChars,
     areTooSimilar,
+    areMeaningsTooSimilar,
     buildTileChallenge,
     buildReadingPartsFromTokens,
     extractPlainTextFromPayload,

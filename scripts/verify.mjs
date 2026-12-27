@@ -134,7 +134,7 @@ for (const item of corpus.CORPUS_UNLOCKABLE) {
       assert.equal(t.readingKo, '오', `ext 조사 を 발음 누락 (${item.id})`);
     }
   }
-  if (item.jp.split(/\s+/).includes('は')) {
+  if (item.tokens.some((t) => t.pos === '조사' && t.jp === 'は')) {
     assert.ok(item.readingKo.includes('와'), `ext 조사 は→와 표기 누락 (${item.id}): ${item.readingKo}`);
   }
   assert.ok(item.distractorsReading.length >= 3, `ext 발음 오답 3개 미만 (${item.id})`);
@@ -586,4 +586,59 @@ console.log('✅ 8. 한→일 3종 모드 · 단어장 · 일일목표 · AI 안
   assert.equal(timeoutRes.reason, 'timeout');
 }
 console.log('✅ 9. AI 선생님 바로 질문하기(파싱·history·키없음·타임아웃) 검증 통과');
+
+// 10. 확장 120문장(총 222개) & 유사도 강화 & 62자 다문자 해금 다양성 & removeRecentIds 검증
+assert.equal(corpus.CORPUS_UNLOCKABLE.length, 222, `CORPUS_UNLOCKABLE 개수는 222개여야 함 (현재 ${corpus.CORPUS_UNLOCKABLE.length})`);
+{
+  // 한국어 뜻 유사도 및 과다 반복 핵심어 차단
+  assert.equal(
+    generatorMod.areTooSimilar(
+      { jp: 'これ は おいしい です', jpCompact: 'これはおいしいです', meaningKo: '이거 맛있어요' },
+      { jp: 'あかい りんご', jpCompact: 'あかいりんご', meaningKo: '이거 정말 맛있어요' }
+    ),
+    true,
+    '한국어 뜻이 유사한 문장은 차단되어야 함'
+  );
+  assert.equal(
+    generatorMod.areTooSimilar(
+      { jp: 'おみず を ください', jpCompact: 'おみずをください', meaningKo: '물 주세요' },
+      { jp: 'おみず のみます か', jpCompact: 'おみずのみますか', meaningKo: '물 드실래요?' }
+    ),
+    true,
+    '핵심 반복어(おみず)를 공유하는 문장은 유사 문장으로 차단되어야 함'
+  );
+
+  // removeRecentIds 동작 검증
+  const rs = storageMod.createStorage();
+  rs.pushRecentIds('beginner', ['a', 'b', 'c'], 30);
+  rs.removeRecentIds('beginner', ['b']);
+  assert.deepEqual(rs.getRecentIds('beginner'), ['a', 'c']);
+
+  // 62자 커스텀 해금 시뮬레이션: 연속 5세트(50문제) 중복 0건 + 풍부한 ext-r-* 포함 + 세트 내 유사 0쌍
+  const cs = storageMod.createStorage();
+  for (const extra of charset.EXTRA_HIRAGANA.slice(0, 29)) {
+    cs.toggleCharsetChar(extra.char);
+  }
+  const cg = generatorMod.createGenerator(cs);
+  const seenIds = new Set();
+  let richCount = 0;
+  for (let r = 0; r < 5; r++) {
+    const qSet = cg.buildQuestionSet({ level: 'all', mode: 'reading', count: 10 });
+    assert.equal(qSet.length, 10);
+    for (let i = 0; i < qSet.length; i++) {
+      assert.equal(seenIds.has(qSet[i].item.id), false, `62자 연속 5세트 중복 발생: ${qSet[i].item.id}`);
+      seenIds.add(qSet[i].item.id);
+      if (qSet[i].item.id.startsWith('ext-r-')) richCount += 1;
+      for (let j = i + 1; j < qSet.length; j++) {
+        assert.equal(
+          generatorMod.areTooSimilar(qSet[i].item, qSet[j].item),
+          false,
+          `62자 세트 ${r + 1} 내 유사 문장 동시 출제: "${qSet[i].item.jp}" vs "${qSet[j].item.jp}"`
+        );
+      }
+    }
+  }
+  assert.ok(richCount >= 10, `62자 50문제 중 풍부한 ext-r-* 문장이 충분히 포함되어야 함 (현재 ${richCount}개)`);
+  console.log(`✅ 10. 다양성 대개편 검증 통과 (확장 222개, 62자 50문제 중복 0건, 유사 0쌍, ext-r-* ${richCount}개 포함)`);
+}
 console.log('\n🎉 모든 자동 검증 항목을 통과했습니다!');

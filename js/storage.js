@@ -549,6 +549,19 @@
       save();
     }
 
+    function removeRecentIds(level, ids) {
+      if (!Array.isArray(ids) || ids.length === 0) return;
+      const current = Array.isArray(state.recentIds[level]) ? state.recentIds[level] : [];
+      if (current.length === 0) return;
+      const toRemove = new Set(ids.filter((id) => typeof id === 'string' && id));
+      if (toRemove.size === 0) return;
+      const filtered = current.filter((id) => !toRemove.has(id));
+      if (filtered.length !== current.length) {
+        state.recentIds[level] = filtered;
+        save();
+      }
+    }
+
     function getLastSetIds(level) {
       return state.lastSetIds && Array.isArray(state.lastSetIds[level])
         ? state.lastSetIds[level].slice()
@@ -714,6 +727,7 @@
       getRecentIds,
       pushRecentIds,
       resetRecentIds,
+      removeRecentIds,
       getLastSetIds,
       setLastSetIds,
       getSeenJp,
