@@ -414,11 +414,125 @@
     return fisherYatesShuffle(result);
   }
 
+  function extractPlainTextFromPayload(payload) {
+    let raw = '';
+    if (
+      payload &&
+      Array.isArray(payload.candidates) &&
+      payload.candidates[0] &&
+      payload.candidates[0].content &&
+      Array.isArray(payload.candidates[0].content.parts)
+    ) {
+      raw = payload.candidates[0].content.parts
+        .map((p) => (p && typeof p.text === 'string' ? p.text : ''))
+        .join('');
+    } else if (payload && payload.choices && payload.choices[0] && payload.choices[0].message) {
+      raw = String(payload.choices[0].message.content || '');
+    } else if (typeof payload === 'string') {
+      raw = payload;
+    }
+
+    return String(raw || '')
+      .replace(/```[a-z]*\s*/gi, '')
+      .replace(/```/g, '')
+      .replace(/^#{1,6}\s+/gm, '')
+      .replace(/\*\*(.*?)\*\*/g, '$1')
+      .replace(/__(.*?)__/g, '$1')
+      .replace(/\n{3,}/g, '\n\n')
+      .trim();
+  }
+
+  function resolveAiTutorRequest(settings, context, question, history) {
+    const provider = settings.aiProvider || 'gemini-aistudio';
+    const ctx = context || {};
+    const item = ctx.item || {};
+    const tokensText = Array.isArray(item.tokens)
+      ? item.tokens.map((t) => `${t.jp}(${t.readingKo}=${t.meaningKo}/${t.pos || '표현'})`).join(', ')
+      : '';
+
+    const systemPrompt = [
+      '당신은 친절하고 명쾌한 일본어 회화 선생님입니다.',
+      '학습자가 방금 푼 문제에 대해 질문하고 있습니다. 아래 문맥을 바탕으로 한국어 해요체로 3~5문장 내외로 핵심만 쉽고 정확하게 답변하세요.',
+      '실제 원어민 회화에서 조사를 생략해도 자연스러운지, 빼거나 바꾸면 뉘앙스가 어떻게 달라지는지 구체적인 예문(일본어 + 괄호 한글 발음/뜻)으로 알려주세요.',
+      '마크다운 기호(**, __, #, 코드블록)는 절대 사용하지 말고, 줄바꿈과 필요시 "• " 불릿만 사용해 깔끔한 일반 텍스트로 작성하세요.',
+      '',
+      `[현재 문장] ${item.jp || ''}`,
+      `[발음] ${item.readingKo || ''}`,
+      `[뜻] ${item.meaningKo || ''}`,
+      `[말투/상황] ${item.toneTag || '중립/공통'} / ${item.situationTag || '일상 대화'}`,
+      tokensText ? `[단어 분석] ${tokensText}` : '',
+      item.nuanceNote ? `[기존 메모] ${item.nuanceNote}` : '',
+      `[풀이 결과] ${ctx.lastCorrect ? '정답' : `오답 (학습자 답: ${ctx.lastUserAnswer || '없음'})`}`,
+      ctx.activeCharCount ? `[학습자 현재 배운 히라가나 수] ${ctx.activeCharCount}자` : '',
+    ].filter(Boolean).join('\n');
+
+    const safeHistory = Array.isArray(history)
+      ? history
+          .filter((m) => m && (m.role === 'user' || m.role === 'assistant') && typeof m.text === 'string' && m.text.trim())
+          .slice(-6)
+      : [];
+
+    if (provider === 'gemini-vertex-express' || provider === 'gemini-aistudio') {
+      const model = String(settings.aiModel || 'gemini-3.5-flash-lite').trim() || 'gemini-3.5-flash-lite';
+      const defaultUrl =
+        provider === 'gemini-vertex-express'
+          ? `https://aiplatform.googleapis.com/v1/publishers/google/models/${encodeURIComponent(model)}:generateContent`
+          : `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`;
+      const url = settings.aiEndpoint && settings.aiEndpoint.includes(':generateContent')
+        ? settings.aiEndpoint.trim()
+        : defaultUrl;
+
+      const contents = safeHistory.map((m) => ({
+        role: m.role === 'assistant' ? 'model' : 'user',
+        parts: [{ text: m.text.trim() }],
+      }));
+      contents.push({ role: 'user', parts: [{ text: String(question || '').trim() }] });
+
+      return {
+        url,
+        provider,
+        headers: {
+          'Content-Type': 'application/json',
+          'x-goog-api-key': settings.aiApiKey,
+        },
+        body: {
+          systemInstruction: { parts: [{ text: systemPrompt }] },
+          contents,
+          generationConfig: {
+            temperature: 0.5,
+            maxOutputTokens: 450,
+          },
+        },
+      };
+    }
+
+    const messages = [{ role: 'system', content: systemPrompt }]
+      .concat(safeHistory.map((m) => ({ role: m.role, content: m.text.trim() })))
+      .concat([{ role: 'user', content: String(question || '').trim() }]);
+
+    return {
+      url: settings.aiEndpoint,
+      provider: 'openai-compat',
+      headers: {
+        'Content-Type': 'application/json',
+        Authorization: `Bearer ${settings.aiApiKey}`,
+      },
+      body: {
+        model: settings.aiModel || 'gpt-4o-mini',
+        temperature: 0.5,
+        max_tokens: 450,
+        messages,
+      },
+    };
+  }
+
   function createGenerator(storage) {
     let aiPrefetchBuffer =
       typeof storage.getAiCache === 'function' ? storage.getAiCache().slice(-30) : []; // { level, item }
     let activeController = null;
     let activeAbortReason = '';
+    let tutorController = null;
+    let tutorAbortReason = '';
     let inFlightPromise = null;
     let inFlightKey = '';
     let rateLimitUntil = 0;
@@ -1052,10 +1166,128 @@
       }
     }
 
+    function cancelTutorRequest() {
+      if (tutorController) {
+        tutorAbortReason = 'cancelled';
+        try {
+          tutorController.abort();
+        } catch (_) {
+          // ignore
+        }
+        tutorController = null;
+      }
+    }
+
+    async function askAiTutor(context, question, history, fetchImpl) {
+      const q = String(question || '').trim();
+      if (!q) {
+        return { ok: false, reason: 'empty', message: '질문을 입력해 주세요.' };
+      }
+
+      const settings = storage.getState().settings;
+      const provider = settings.aiProvider || 'gemini-aistudio';
+      const needsEndpoint = provider === 'openai-compat';
+      if (!settings.aiApiKey || (needsEndpoint && !settings.aiEndpoint)) {
+        return {
+          ok: false,
+          reason: 'no-key',
+          message: 'AI 설정에서 API 키를 먼저 연결해 주세요.',
+        };
+      }
+
+      const doFetch = fetchImpl || (typeof fetch === 'function' ? fetch : null);
+      if (!doFetch) {
+        return { ok: false, reason: 'no-fetch', message: '이 환경에서는 AI 질문을 보낼 수 없어요.' };
+      }
+
+      cancelTutorRequest();
+      const timeoutMs = 12000;
+
+      const runOnce = async (attempt) => {
+        const controller = new AbortController();
+        tutorController = controller;
+        tutorAbortReason = '';
+        const timerId = setTimeout(() => {
+          tutorAbortReason = 'timeout';
+          controller.abort();
+        }, timeoutMs);
+
+        try {
+          const req = resolveAiTutorRequest(settings, context, q, history);
+          const response = await doFetch(req.url, {
+            method: 'POST',
+            headers: req.headers,
+            body: JSON.stringify(req.body),
+            signal: controller.signal,
+          });
+          clearTimeout(timerId);
+
+          if (!response || !response.ok) {
+            const code = response ? response.status : 0;
+            if (!fetchImpl && attempt === 0 && code >= 500) {
+              await new Promise((r) => setTimeout(r, 600));
+              return runOnce(1);
+            }
+            const hint =
+              code === 401 || code === 403
+                ? 'API 키 권한을 확인해 주세요.'
+                : code === 404
+                  ? '모델명 또는 엔드포인트를 확인해 주세요.'
+                  : code === 429
+                    ? '호출 한도를 잠시 초과했어요. 30초 후 다시 물어봐 주세요.'
+                    : '일시적인 AI 응답 오류가 발생했어요.';
+            const err = new Error(`HTTP ${code} — ${hint}`);
+            err.httpCode = code;
+            throw err;
+          }
+
+          const payload = await response.json();
+          const answer = extractPlainTextFromPayload(payload);
+          if (!answer) {
+            return {
+              ok: false,
+              reason: 'empty-response',
+              message: '답변을 불러오지 못했어요. 질문을 조금 바꿔 다시 물어봐 주세요.',
+            };
+          }
+          return { ok: true, answer };
+        } catch (err) {
+          clearTimeout(timerId);
+          const isAbort = err && err.name === 'AbortError';
+          if (isAbort && tutorAbortReason === 'cancelled') {
+            return { ok: false, reason: 'aborted', message: '' };
+          }
+          const isTimeout = isAbort;
+          if (!fetchImpl && attempt === 0 && (isTimeout || !(err && err.httpCode))) {
+            await new Promise((r) => setTimeout(r, 600));
+            return runOnce(1);
+          }
+          const safeMsg = err && err.message ? String(err.message).replace(/(AIza|AQ\.)[A-Za-z0-9._-]+/g, '<KEY>') : '';
+          return {
+            ok: false,
+            reason: isTimeout ? 'timeout' : 'error',
+            message: isTimeout
+              ? 'AI 응답이 조금 지연되고 있어요. 잠시 후 다시 물어봐 주세요.'
+              : safeMsg.startsWith('HTTP ')
+                ? safeMsg
+                : '네트워크 오류로 답변을 받지 못했어요. 다시 시도해 주세요.',
+          };
+        } finally {
+          if (tutorController === controller) {
+            tutorController = null;
+          }
+        }
+      };
+
+      return runOnce(0);
+    }
+
     return {
       buildQuestionSet,
       prefetchAiInBackground,
       cancelPrefetch,
+      askAiTutor,
+      cancelTutorRequest,
       getPrefetchStatus,
       clearAiBuffer,
       getEligiblePool: (level) => getEligiblePool(level, storage.getActiveCharset(), storage.isStrict33Mode()),
@@ -1076,6 +1308,7 @@
     areTooSimilar,
     buildTileChallenge,
     buildReadingPartsFromTokens,
+    extractPlainTextFromPayload,
     extractVocabulary,
     createGenerator,
   };

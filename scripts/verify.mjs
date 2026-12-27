@@ -526,4 +526,64 @@ console.log('✅ 7. 문법 10강(기본 7 + 해금 3) & 실전 회화 6편 문�
   assert.equal(g.getPrefetchStatus().state, 'ok_empty', 'HTTP 200 필터 0건은 오류가 아니라 ok_empty여야 함');
 }
 console.log('✅ 8. 한→일 3종 모드 · 단어장 · 일일목표 · AI 안정화 검증 통과');
+
+// 9. 피드백 내 AI 선생님 바로 질문하기(askAiTutor) 검증
+{
+  const parsedGemini = generatorMod.extractPlainTextFromPayload({
+    candidates: [
+      {
+        content: {
+          parts: [{ text: '### 핵심 정리\n**조사 を**는 실제 회화에서 생략 가능해요!\n• おみず ください (오미즈 쿠다사이)' }],
+        },
+      },
+    ],
+  });
+  assert.equal(parsedGemini.includes('**'), false, '마크다운 굵게 기호가 제거되어야 함');
+  assert.equal(parsedGemini.includes('###'), false, '마크다운 헤딩 기호가 제거되어야 함');
+  assert.ok(parsedGemini.includes('조사 を는 실제 회화에서 생략 가능해요!'));
+
+  const parsedOpenAi = generatorMod.extractPlainTextFromPayload({
+    choices: [{ message: { content: '```text\n자연스럽게 써요.\n```' } }],
+  });
+  assert.equal(parsedOpenAi, '자연스럽게 써요.');
+
+  const tStore = storageMod.createStorage();
+  const tGen = generatorMod.createGenerator(tStore);
+  const sampleItem = corpus.CORPUS_33.find((x) => x.id === 'beg-02');
+
+  const noKeyRes = await tGen.askAiTutor({ item: sampleItem, lastCorrect: true }, '오 생략해도 돼?', []);
+  assert.equal(noKeyRes.ok, false);
+  assert.equal(noKeyRes.reason, 'no-key');
+
+  tStore.updateSettings({ aiApiKey: 'test-tutor-key', aiProvider: 'gemini-aistudio', aiModel: 'gemini-3.5-flash-lite' });
+  let capturedBody = null;
+  const okRes = await tGen.askAiTutor(
+    { item: sampleItem, lastCorrect: true, lastUserAnswer: '콘반와', activeCharCount: 33 },
+    '끝에 は는 꼭 넣어야 해?',
+    [{ role: 'user', text: '발음이 왜 와야?' }, { role: 'assistant', text: '조사라서 와로 읽어요.' }],
+    async (_url, init) => {
+      capturedBody = JSON.parse(init.body);
+      return {
+        ok: true,
+        json: async () => ({
+          candidates: [{ content: { parts: [{ text: '네, こんばんは는 하나의 인사말이라 꼭 붙여요.' }] } }],
+        }),
+      };
+    }
+  );
+  assert.equal(okRes.ok, true);
+  assert.ok(okRes.answer.includes('하나의 인사말'));
+  assert.equal(capturedBody.contents.length, 3, 'history 2턴 + 현재 질문 1턴이 전송되어야 함');
+  assert.equal(capturedBody.generationConfig.responseMimeType, undefined, '튜터 응답은 JSON 모드가 아니어야 함');
+
+  const timeoutRes = await tGen.askAiTutor(
+    { item: sampleItem, lastCorrect: false, lastUserAnswer: '콘반하' },
+    '다시 설명해줘',
+    [],
+    () => Promise.reject(Object.assign(new Error('aborted'), { name: 'AbortError' }))
+  );
+  assert.equal(timeoutRes.ok, false);
+  assert.equal(timeoutRes.reason, 'timeout');
+}
+console.log('✅ 9. AI 선생님 바로 질문하기(파싱·history·키없음·타임아웃) 검증 통과');
 console.log('\n🎉 모든 자동 검증 항목을 통과했습니다!');

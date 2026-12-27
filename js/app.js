@@ -78,6 +78,11 @@
     buildHintShown: false,
     translateHintLevel: 0,
 
+    // AI 선생님 바로 질문 상태
+    tutorMessages: [],
+    tutorDraft: '',
+    tutorLoading: false,
+
     // 음성 인식 상태
     isListening: false,
     speechFallback: false,
@@ -167,10 +172,20 @@
     },
   });
 
+  function resetTutorState() {
+    if (gen && typeof gen.cancelTutorRequest === 'function') {
+      gen.cancelTutorRequest();
+    }
+    appState.tutorMessages = [];
+    appState.tutorDraft = '';
+    appState.tutorLoading = false;
+  }
+
   function startNewQuestionSet(options) {
     const opts = options || {};
     speech.stopSpeaking();
     recognizer.stop();
+    resetTutorState();
 
     if (opts.customItems) {
       appState.reviewCustomItems = opts.customItems;
@@ -227,6 +242,9 @@
         const isTyping =
           appState.manualInputDraft.length > 0 ||
           appState.buildSelectedTileIds.length > 0 ||
+          appState.tutorDraft.length > 0 ||
+          appState.tutorLoading ||
+          appState.tutorMessages.length > 0 ||
           appState.isListening;
         if (appState.activeTab === 'quiz' && !isTyping) renderQuiz();
         if (appState.modalOpen && appState.modalTab === 'ai') renderSettingsModal();
@@ -346,6 +364,10 @@
         stats: store.getStats(),
         deckProgress: gen.getDeckProgress(appState.level),
         aiStatus: gen.getPrefetchStatus(),
+        hasAiApiKey: Boolean(store.getState().settings && store.getState().settings.aiApiKey),
+        tutorMessages: appState.tutorMessages,
+        tutorDraft: appState.tutorDraft,
+        tutorLoading: appState.tutorLoading,
       },
       {
         onChangeLevel: (lv) => {
@@ -464,11 +486,74 @@
           renderQuiz();
         },
         onOpenCharsetModal: () => openSettingsModal('charset'),
+        onOpenAiSettings: () => openSettingsModal('ai'),
+        onTutorDraft: (val) => {
+          appState.tutorDraft = val;
+        },
+        onClearTutor: () => {
+          resetTutorState();
+          renderQuiz();
+        },
+        onAskTutor: async (rawQuestion) => {
+          const q = String(rawQuestion || '').trim();
+          if (!q || appState.tutorLoading) return;
+          const currentQ = appState.questions[appState.currentIndex];
+          if (!currentQ || !appState.answered) return;
+
+          const capturedIndex = appState.currentIndex;
+          const capturedItemId = currentQ.item.id;
+          const history = appState.tutorMessages.filter(
+            (m) => m && (m.role === 'user' || m.role === 'assistant')
+          );
+
+          appState.tutorMessages.push({ role: 'user', text: q });
+          appState.tutorDraft = '';
+          appState.tutorLoading = true;
+          renderQuiz();
+
+          const res = await gen.askAiTutor(
+            {
+              item: currentQ.item,
+              questionMode: currentQ.questionMode,
+              lastCorrect: appState.lastCorrect,
+              lastUserAnswer: appState.lastUserAnswer,
+              activeCharCount: store.getActiveCharset().size,
+            },
+            q,
+            history
+          );
+
+          const stillSame =
+            appState.activeTab === 'quiz' &&
+            appState.answered &&
+            appState.currentIndex === capturedIndex &&
+            appState.questions[capturedIndex] &&
+            appState.questions[capturedIndex].item.id === capturedItemId;
+
+          if (!stillSame) return;
+
+          appState.tutorLoading = false;
+          if (res.ok) {
+            appState.tutorMessages.push({ role: 'assistant', text: res.answer });
+          } else if (res.reason !== 'aborted') {
+            appState.tutorMessages.push({
+              role: 'error',
+              text: res.message || '답변을 가져오지 못했어요. 다시 시도해 주세요.',
+            });
+          }
+          renderQuiz();
+
+          const thread = document.querySelector('#view-quiz .tutor-thread');
+          if (thread && thread.lastElementChild && typeof thread.lastElementChild.scrollIntoView === 'function') {
+            thread.lastElementChild.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+          }
+        },
       }
     );
   }
 
   function advanceToNextQuestion() {
+    resetTutorState();
     if (appState.currentIndex >= appState.questions.length - 1) {
       appState.sessionComplete = true;
     } else {
@@ -985,6 +1070,7 @@
     speech.stopSpeaking();
     appState.dialoguePlayingTurn = -1;
     recognizer.stop();
+    resetTutorState();
 
     const views = {
       quiz: document.getElementById('view-quiz'),

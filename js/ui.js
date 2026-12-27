@@ -735,6 +735,7 @@
       }
 
       fb.appendChild(renderWordBreakdown(item));
+      fb.appendChild(renderTutorSection(item, state, handlers));
 
       const isLast = state.currentIndex >= state.questions.length - 1;
       fb.appendChild(
@@ -2039,6 +2040,128 @@
     }
     nodes.push(body);
     clearAndAppend(container, nodes);
+  }
+
+  function buildTutorQuickQuestions(item, state) {
+    const chips = [];
+    const tokens = Array.isArray(item && item.tokens) ? item.tokens : [];
+    const particle = tokens.find((t) => t && t.pos === '조사' && t.jp);
+    if (particle) {
+      chips.push(`여기서 '${particle.jp}'(${particle.readingKo})는 꼭 넣어야 해? 빼면 어때?`);
+    }
+    if (!state.lastCorrect && state.lastUserAnswer) {
+      chips.push('내 답이랑 정답은 뭐가 다른 거야?');
+    }
+    chips.push('비슷한 뜻으로 다르게 말할 수 있어?');
+    if (chips.length < 3) {
+      chips.push('반말이나 존댓말로 바꾸면 어떻게 돼?');
+    }
+    return chips.slice(0, 3);
+  }
+
+  function renderTutorSection(item, state, handlers) {
+    const messages = Array.isArray(state.tutorMessages) ? state.tutorMessages : [];
+    const box = el('div', { className: 'tutor-box' });
+
+    const headActions = [];
+    if (messages.length > 0 && !state.tutorLoading) {
+      headActions.push(
+        el('button', {
+          type: 'button',
+          className: 'btn btn-ghost btn-sm',
+          text: '대화 비우기',
+          onClick: () => handlers.onClearTutor(),
+        })
+      );
+    }
+
+    box.appendChild(
+      el('div', { className: 'tutor-head' }, [
+        el('span', { className: 'tutor-title', text: '🤖 AI 선생님께 바로 질문하기' }),
+        headActions.length > 0 ? el('div', { className: 'note-actions' }, headActions) : null,
+      ])
+    );
+
+    if (!state.hasAiApiKey) {
+      box.appendChild(
+        el('div', { className: 'tutor-nokey' }, [
+          el('span', { text: '이 문장의 조사·생략·뉘앙스를 바로 물어보려면 AI 키를 연결해 주세요.' }),
+          el('button', {
+            type: 'button',
+            className: 'btn btn-outline btn-sm',
+            text: '⚙️ AI 키 연결하기',
+            onClick: () => handlers.onOpenAiSettings(),
+          }),
+        ])
+      );
+      return box;
+    }
+
+    const chips = buildTutorQuickQuestions(item, state);
+    const chipRow = el('div', { className: 'tutor-chips' });
+    for (const qText of chips) {
+      chipRow.appendChild(
+        el('button', {
+          type: 'button',
+          className: 'tutor-chip',
+          text: qText,
+          disabled: Boolean(state.tutorLoading),
+          onClick: () => handlers.onAskTutor(qText),
+        })
+      );
+    }
+    box.appendChild(chipRow);
+
+    if (messages.length > 0 || state.tutorLoading) {
+      const thread = el('div', { className: 'tutor-thread' });
+      for (const msg of messages) {
+        const cls =
+          msg.role === 'user'
+            ? 'tutor-msg is-user'
+            : msg.role === 'error'
+              ? 'tutor-msg is-error'
+              : 'tutor-msg is-assistant';
+        thread.appendChild(el('div', { className: cls, text: msg.text }));
+      }
+      if (state.tutorLoading) {
+        thread.appendChild(el('div', { className: 'tutor-msg is-assistant is-loading', text: '생각하는 중...' }));
+      }
+      box.appendChild(thread);
+    }
+
+    const inputEl = el('input', {
+      type: 'text',
+      className: 'text-input tutor-input',
+      placeholder: "예: 오미즈랑 쿠다사이 사이에 '오'를 꼭 넣어야 돼?",
+      value: state.tutorDraft || '',
+      disabled: Boolean(state.tutorLoading),
+      'aria-label': 'AI 선생님께 질문 입력',
+      onInput: (e) => handlers.onTutorDraft(e.target.value),
+    });
+
+    box.appendChild(
+      el(
+        'form',
+        {
+          className: 'tutor-form',
+          onSubmit: (e) => {
+            e.preventDefault();
+            handlers.onAskTutor(inputEl.value);
+          },
+        },
+        [
+          inputEl,
+          el('button', {
+            type: 'submit',
+            className: 'btn btn-primary btn-sm',
+            text: state.tutorLoading ? '답변 중...' : '질문',
+            disabled: Boolean(state.tutorLoading),
+          }),
+        ]
+      )
+    );
+
+    return box;
   }
 
   function showToast(message) {
