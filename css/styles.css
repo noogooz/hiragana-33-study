@@ -2556,3 +2556,421 @@ select:focus-visible {
     max-width: 100%;
   }
 }
+
+/* ==================== 동사 그룹별·활용형 마스터 ==================== */
+.verb-kanji-toggle {
+  border: 1.5px solid var(--border-strong);
+  background: var(--surface);
+  color: var(--text-secondary);
+  border-radius: 999px;
+  padding: 6px 12px;
+  font-size: 12px;
+  font-weight: 800;
+  transition: all 0.14s ease;
+}
+
+.verb-kanji-toggle.is-active {
+  background: var(--indigo);
+  border-color: var(--indigo);
+  color: #fff;
+}
+
+.verb-filter-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 14px;
+}
+
+.seg-btn.is-exc-tab.is-active {
+  background: var(--amber);
+  color: #fff;
+}
+
+.verb-group-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+}
+
+.verb-group-badge.is-g1 {
+  background: var(--indigo-soft);
+  color: var(--indigo);
+}
+
+.verb-group-badge.is-g2 {
+  background: var(--matcha-soft);
+  color: var(--matcha);
+}
+
+.verb-group-badge.is-g3 {
+  background: var(--vermilion-soft);
+  color: var(--vermilion);
+}
+
+.verb-group-badge.is-exception {
+  background: var(--amber-soft);
+  color: #9a5d06;
+  border: 1px solid rgba(180, 116, 18, 0.35);
+}
+
+.verb-card-stage {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  padding: 6px 0 20px;
+}
+
+.verb-card-front {
+  width: 100%;
+  max-width: 600px;
+  min-height: 250px;
+  padding: 32px 24px;
+  border-radius: var(--radius-lg);
+  border: 2px solid var(--border);
+  background: var(--surface);
+  box-shadow: var(--shadow-md);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  text-align: center;
+  transition: transform 0.14s ease, border-color 0.2s ease;
+}
+
+.verb-card-front:hover {
+  transform: translateY(-2px);
+  border-color: var(--indigo);
+}
+
+.verb-front-meaning {
+  font-size: clamp(28px, 5vw, 40px);
+  font-weight: 900;
+  color: var(--text);
+  letter-spacing: -0.03em;
+}
+
+.verb-front-hint {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--text-muted);
+}
+
+.verb-card-back {
+  width: 100%;
+  max-width: 680px;
+  padding: 20px;
+  border-radius: var(--radius-lg);
+  border: 2px solid rgba(39, 58, 94, 0.25);
+  background: var(--surface);
+  box-shadow: var(--shadow-md);
+  cursor: pointer;
+}
+
+.verb-back-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 14px;
+  flex-wrap: wrap;
+}
+
+.verb-back-meaning {
+  font-size: 18px;
+  font-weight: 800;
+  color: var(--text);
+}
+
+.verb-forms-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.verb-forms-grid.is-compact {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.verb-form-cell {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 10px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.verb-form-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.verb-form-label {
+  font-size: 11px;
+  font-weight: 800;
+  color: var(--text-muted);
+}
+
+.verb-mini-tts {
+  border: 0;
+  background: transparent;
+  padding: 0 2px;
+  font-size: 13px;
+  line-height: 1;
+}
+
+.verb-form-jp {
+  font-family: var(--font-jp);
+  font-size: 20px;
+  font-weight: 800;
+  color: var(--text);
+}
+
+.verb-forms-grid.is-compact .verb-form-jp {
+  font-size: 16px;
+}
+
+.verb-form-kanji {
+  font-family: var(--font-jp);
+  font-size: 12px;
+  color: var(--text-muted);
+  font-weight: 600;
+}
+
+.verb-form-reading {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--indigo);
+}
+
+.verb-form-hint {
+  font-size: 11px;
+  color: var(--text-secondary);
+}
+
+.verb-bonus-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.verb-bonus-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: var(--surface-tint);
+  border: 1px solid var(--border);
+  font-size: 12px;
+}
+
+.verb-bonus-label {
+  font-weight: 800;
+  color: var(--text-muted);
+}
+
+.verb-bonus-jp {
+  font-family: var(--font-jp);
+  font-weight: 700;
+  color: var(--text);
+}
+
+.verb-bonus-reading {
+  font-weight: 700;
+  color: var(--indigo);
+}
+
+.verb-example-box {
+  background: var(--indigo-soft);
+  border: 1px solid rgba(39, 58, 94, 0.18);
+  border-radius: 12px;
+  padding: 12px 14px;
+  cursor: default;
+}
+
+.verb-ex-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+
+.verb-ex-tag {
+  font-size: 11px;
+  font-weight: 800;
+  color: var(--indigo);
+}
+
+.verb-ex-jp {
+  font-family: var(--font-jp);
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.verb-ex-kanji {
+  font-family: var(--font-jp);
+  font-size: 13px;
+  color: var(--text-muted);
+  margin-top: 2px;
+}
+
+.verb-ex-reading {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--indigo);
+  margin-top: 3px;
+}
+
+.verb-ex-kr {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--text);
+  margin-top: 4px;
+}
+
+/* 동사 퀴즈 보기 & 전체 정리 */
+.verb-choice-btn {
+  padding: 14px 14px 14px 48px;
+  align-items: center;
+}
+
+.verb-choice-body {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+}
+
+.verb-choice-kanji {
+  font-family: var(--font-jp);
+  font-size: 12px;
+  color: var(--text-muted);
+  font-weight: 600;
+}
+
+.verb-choice-reading {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--indigo);
+}
+
+.verb-options-review {
+  margin-top: 12px;
+}
+
+.verb-options-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.verb-opt-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 8px 10px;
+}
+
+.verb-opt-card.is-correct {
+  background: var(--matcha-soft);
+  border-color: rgba(40, 117, 86, 0.35);
+}
+
+.verb-opt-jp {
+  font-family: var(--font-jp);
+  font-size: 15px;
+  font-weight: 800;
+  color: var(--text);
+}
+
+.verb-opt-reading {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--indigo);
+}
+
+.verb-opt-note {
+  font-size: 11px;
+  color: var(--text-secondary);
+  margin-top: 2px;
+}
+
+/* 동사 활용표 한눈에 */
+.verb-table-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.verb-row-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 14px;
+  box-shadow: var(--shadow-sm);
+}
+
+.verb-row-card.is-mastered {
+  background: #f5faf7;
+  border-color: rgba(40, 117, 86, 0.3);
+}
+
+.verb-row-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 10px;
+  flex-wrap: wrap;
+}
+
+.verb-row-meaning {
+  font-size: 16px;
+  color: var(--text);
+}
+
+.verb-row-ex {
+  margin-top: 8px;
+  font-size: 13px;
+  color: var(--text-secondary);
+}
+
+.verb-row-ex-jp {
+  font-family: var(--font-jp);
+  font-weight: 700;
+  color: var(--text);
+}
+
+.verb-row-ex-kr {
+  color: var(--text-secondary);
+}
+
+@media (max-width: 760px) {
+  .bottom-tab {
+    padding: 0 2px;
+    font-size: 10px;
+  }
+
+  .verb-forms-grid.is-compact {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .verb-options-grid {
+    grid-template-columns: 1fr;
+  }
+}

@@ -2174,11 +2174,661 @@
     }, 2400);
   }
 
+  function renderVerbBadge(verb) {
+    const cls = verb.isException
+      ? 'verb-group-badge is-exception'
+      : `verb-group-badge is-g${verb.group}`;
+    const label = verb.isException ? '1그룹 · ⚠️예외' : `${verb.group}그룹`;
+    return el('span', { className: cls, text: label });
+  }
+
+  function renderVerbFormCell(verb, formKey, shortLabel, hintLabel, showKanji, onSpeak) {
+    const f = verb.forms[formKey];
+    const kj = showKanji && verb.kanji && verb.kanji[formKey] && verb.kanji[formKey] !== f.hiragana
+      ? verb.kanji[formKey]
+      : '';
+    return el('div', { className: 'verb-form-cell' }, [
+      el('div', { className: 'verb-form-top' }, [
+        el('span', { className: 'verb-form-label', text: shortLabel }),
+        el('button', {
+          type: 'button',
+          className: 'verb-mini-tts',
+          title: `${f.hiragana} 발음 듣기`,
+          'aria-label': `${f.hiragana} 발음 듣기`,
+          text: '🔊',
+          onClick: (e) => {
+            e.stopPropagation();
+            onSpeak(f.hiragana, 1.0);
+          },
+        }),
+      ]),
+      el('div', { className: 'verb-form-jp', text: f.hiragana }),
+      kj ? el('div', { className: 'verb-form-kanji', text: kj }) : null,
+      el('div', { className: 'verb-form-reading', text: f.reading }),
+      hintLabel ? el('div', { className: 'verb-form-hint', text: hintLabel }) : null,
+    ]);
+  }
+
+  function renderVerbsView(container, data, handlers) {
+    const {
+      subTab,
+      groupFilter,
+      groupCounts,
+      filteredVerbs,
+      allVerbsCount,
+      masteredSet,
+      showKanji,
+      cardIndex,
+      cardFlipped,
+      quizType,
+      questions,
+      quizIndex,
+      answered,
+      selectedChoice,
+      lastCorrect,
+      lastUserAnswer,
+      inputDraft,
+      sessionCorrect,
+      sessionComplete,
+      verbStats,
+    } = data;
+
+    const nodes = [];
+    const masteredCount = masteredSet.size;
+    const masteryPct = allVerbsCount > 0 ? Math.round((masteredCount / allVerbsCount) * 100) : 0;
+    const accuracy = verbStats && verbStats.answered > 0
+      ? Math.round((verbStats.correct / verbStats.answered) * 100)
+      : 0;
+
+    // 상단 헤더 카드 + 한자 보기 토글
+    nodes.push(
+      el('div', { className: 'view-header-card' }, [
+        el('div', null, [
+          el('h2', { className: 'view-title', text: '동사 그룹별·활용형 마스터' }),
+          el('p', {
+            className: 'view-desc',
+            text: `필수 일상 동사 ${allVerbsCount}개 · 마스터 ${masteredCount}개 (${masteryPct}%) · 퀴즈 정답률 ${accuracy}% (${verbStats.correct}/${verbStats.answered})`,
+          }),
+        ]),
+        el('div', { className: 'note-actions' }, [
+          el('div', { className: 'vocab-mastery-track', style: 'width: 100px;' }, [
+            el('div', { className: 'progress-fill', style: `width: ${masteryPct}%` }),
+          ]),
+          el('button', {
+            type: 'button',
+            className: 'verb-kanji-toggle' + (showKanji ? ' is-active' : ''),
+            'aria-pressed': showKanji ? 'true' : 'false',
+            text: showKanji ? '한자 보기: ON' : '한자 보기: OFF',
+            onClick: () => handlers.onToggleKanji(),
+          }),
+        ]),
+      ])
+    );
+
+    // 서브 탭 + 그룹 필터
+    nodes.push(
+      el('div', { className: 'sub-tabs' }, [
+        el('button', {
+          type: 'button',
+          className: 'sub-tab' + (subTab === 'cards' ? ' is-active' : ''),
+          text: '🃏 동사 카드',
+          onClick: () => handlers.onChangeSubTab('cards'),
+        }),
+        el('button', {
+          type: 'button',
+          className: 'sub-tab' + (subTab === 'quiz' ? ' is-active' : ''),
+          text: '📝 동사 퀴즈',
+          onClick: () => handlers.onChangeSubTab('quiz'),
+        }),
+        el('button', {
+          type: 'button',
+          className: 'sub-tab' + (subTab === 'table' ? ' is-active' : ''),
+          text: '📋 활용표 한눈에',
+          onClick: () => handlers.onChangeSubTab('table'),
+        }),
+      ])
+    );
+
+    const filterDefs = [
+      { key: 'all', label: `전체 (${groupCounts.all})` },
+      { key: '1', label: `1그룹 (${groupCounts[1]})` },
+      { key: '2', label: `2그룹 (${groupCounts[2]})` },
+      { key: '3', label: `3그룹 (${groupCounts[3]})` },
+      { key: 'exception', label: `헷갈리는 예외 (${groupCounts.exception})` },
+    ];
+    const filterRow = el('div', { className: 'verb-filter-row' });
+    for (const f of filterDefs) {
+      filterRow.appendChild(
+        el('button', {
+          type: 'button',
+          className: 'seg-btn' + (groupFilter === f.key ? ' is-active' : '') + (f.key === 'exception' ? ' is-exc-tab' : ''),
+          text: f.label,
+          onClick: () => handlers.onChangeFilter(f.key),
+        })
+      );
+    }
+    nodes.push(filterRow);
+
+    if (filteredVerbs.length === 0) {
+      nodes.push(
+        el('div', { className: 'empty-state' }, [
+          el('div', { className: 'empty-state-icon', text: '📘' }),
+          el('h3', { className: 'empty-state-title', text: '표시할 동사가 없어요' }),
+        ])
+      );
+      clearAndAppend(container, nodes);
+      return;
+    }
+
+    // 1. 동사 카드 (플래시카드) 뷰
+    if (subTab === 'cards') {
+      const safeIdx = ((cardIndex % filteredVerbs.length) + filteredVerbs.length) % filteredVerbs.length;
+      const verb = filteredVerbs[safeIdx];
+      const isMastered = masteredSet.has(verb.id);
+
+      const stage = el('div', { className: 'verb-card-stage' }, [
+        el('div', { className: 'flashcard-progress', text: `${safeIdx + 1} / ${filteredVerbs.length}` }),
+      ]);
+
+      if (!cardFlipped) {
+        stage.appendChild(
+          el(
+            'button',
+            {
+              type: 'button',
+              className: 'verb-card-front',
+              onClick: () => handlers.onFlipCard(),
+            },
+            [
+              renderVerbBadge(verb),
+              el('div', { className: 'verb-front-meaning', text: verb.meaning }),
+              el('span', { className: 'verb-front-hint', text: '카드를 눌러 활용형 · 발음 · 예문 보기' }),
+              isMastered ? el('span', { className: 'tag tag-ai', text: '✓ 마스터한 동사' }) : null,
+            ]
+          )
+        );
+      } else {
+        const back = el('div', {
+          className: 'verb-card-back',
+          onClick: () => handlers.onFlipCard(),
+          title: '클릭하면 앞면으로 접기',
+        });
+
+        back.appendChild(
+          el('div', { className: 'verb-back-head' }, [
+            el('div', { className: 'tag-group' }, [
+              renderVerbBadge(verb),
+              el('span', { className: 'verb-back-meaning', text: verb.meaning }),
+            ]),
+            el('span', { className: 'verb-front-hint', text: '탭해서 앞면으로' }),
+          ])
+        );
+
+        back.appendChild(
+          el('div', { className: 'verb-forms-grid' }, [
+            renderVerbFormCell(verb, 'dict', '기본형', '~하다', showKanji, handlers.onSpeak),
+            renderVerbFormCell(verb, 'masu', '〜ます', '해요', showKanji, handlers.onSpeak),
+            renderVerbFormCell(verb, 'nai', '〜ない', '안 해요', showKanji, handlers.onSpeak),
+            renderVerbFormCell(verb, 'ta', '〜た', '했어요', showKanji, handlers.onSpeak),
+          ])
+        );
+
+        // 보너스 형태 (~ました, ~て)
+        back.appendChild(
+          el('div', { className: 'verb-bonus-row' }, [
+            el('button', {
+              type: 'button',
+              className: 'verb-bonus-chip',
+              onClick: (e) => {
+                e.stopPropagation();
+                handlers.onSpeak(verb.forms.masu_past.hiragana, 1.0);
+              },
+            }, [
+              el('span', { className: 'verb-bonus-label', text: '〜ました' }),
+              el('span', { className: 'verb-bonus-jp', text: verb.forms.masu_past.hiragana }),
+              showKanji && verb.kanji.masu_past !== verb.forms.masu_past.hiragana
+                ? el('span', { className: 'verb-form-kanji', text: `(${verb.kanji.masu_past})` })
+                : null,
+              el('span', { className: 'verb-bonus-reading', text: verb.forms.masu_past.reading }),
+              el('span', { text: '🔊' }),
+            ]),
+            el('button', {
+              type: 'button',
+              className: 'verb-bonus-chip',
+              onClick: (e) => {
+                e.stopPropagation();
+                handlers.onSpeak(verb.forms.te.hiragana, 1.0);
+              },
+            }, [
+              el('span', { className: 'verb-bonus-label', text: '〜て' }),
+              el('span', { className: 'verb-bonus-jp', text: verb.forms.te.hiragana }),
+              showKanji && verb.kanji.te !== verb.forms.te.hiragana
+                ? el('span', { className: 'verb-form-kanji', text: `(${verb.kanji.te})` })
+                : null,
+              el('span', { className: 'verb-bonus-reading', text: verb.forms.te.reading }),
+              el('span', { text: '🔊' }),
+            ]),
+          ])
+        );
+
+        back.appendChild(
+          el('div', { className: 'nuance-box', style: 'margin: 12px 0;' }, [
+            el('span', { className: 'nuance-title', text: '💡 어미 변화 공식' }),
+            document.createTextNode(verb.ruleNote),
+          ])
+        );
+
+        back.appendChild(
+          el('div', {
+            className: 'verb-example-box',
+            onClick: (e) => e.stopPropagation(),
+          }, [
+            el('div', { className: 'verb-ex-head' }, [
+              el('span', { className: 'verb-ex-tag', text: '카톡·일상 예문' }),
+              el('div', { className: 'note-actions' }, [
+                el('button', {
+                  type: 'button',
+                  className: 'btn btn-outline btn-sm',
+                  text: '🔊 1.0x',
+                  onClick: () => handlers.onSpeak(verb.example.jp_hiragana, 1.0),
+                }),
+                el('button', {
+                  type: 'button',
+                  className: 'btn btn-outline btn-sm',
+                  text: '🐢 0.7x',
+                  onClick: () => handlers.onSpeak(verb.example.jp_hiragana, 0.7),
+                }),
+              ]),
+            ]),
+            el('div', { className: 'verb-ex-jp', text: verb.example.jp_hiragana }),
+            showKanji && verb.example.jp_kanji
+              ? el('div', { className: 'verb-ex-kanji', text: verb.example.jp_kanji })
+              : null,
+            el('div', { className: 'verb-ex-reading', text: verb.example.reading }),
+            el('div', { className: 'verb-ex-kr', text: verb.example.kr_natural }),
+          ])
+        );
+
+        stage.appendChild(back);
+      }
+
+      stage.appendChild(
+        el('div', { className: 'flashcard-actions' }, [
+          el('button', {
+            type: 'button',
+            className: 'btn btn-outline btn-sm',
+            text: '← 이전',
+            onClick: () => handlers.onMoveCard(-1),
+          }),
+          el('button', {
+            type: 'button',
+            className: 'btn btn-outline btn-sm',
+            text: '🔊 기본형 듣기',
+            onClick: () => handlers.onSpeak(verb.forms.dict.hiragana, 1.0),
+          }),
+          el('button', {
+            type: 'button',
+            className: 'btn btn-outline btn-sm',
+            text: '😅 다시 볼래요',
+            onClick: () => handlers.onMarkVerb(verb.id, false),
+          }),
+          el('button', {
+            type: 'button',
+            className: isMastered ? 'btn btn-matcha btn-sm' : 'btn btn-primary btn-sm',
+            text: isMastered ? '✓ 마스터 (다음)' : '✅ 외웠어요',
+            onClick: () => handlers.onMarkVerb(verb.id, true),
+          }),
+        ])
+      );
+      nodes.push(stage);
+      clearAndAppend(container, nodes);
+      return;
+    }
+
+    // 2. 활용표 한눈에 뷰
+    if (subTab === 'table') {
+      const list = el('div', { className: 'verb-table-list' });
+      for (const v of filteredVerbs) {
+        const isMastered = masteredSet.has(v.id);
+        list.appendChild(
+          el('article', { className: 'verb-row-card' + (isMastered ? ' is-mastered' : '') }, [
+            el('div', { className: 'verb-row-head' }, [
+              el('div', { className: 'tag-group' }, [
+                renderVerbBadge(v),
+                el('strong', { className: 'verb-row-meaning', text: v.meaning }),
+              ]),
+              el('div', { className: 'note-actions' }, [
+                el('button', {
+                  type: 'button',
+                  className: 'btn btn-outline btn-sm',
+                  text: '🔊 예문',
+                  onClick: () => handlers.onSpeak(v.example.jp_hiragana, 1.0),
+                }),
+                el('button', {
+                  type: 'button',
+                  className: isMastered ? 'btn btn-matcha btn-sm' : 'btn btn-outline btn-sm',
+                  text: isMastered ? '✓ 외움' : '외웠어요',
+                  onClick: () => handlers.onToggleMastered(v.id),
+                }),
+              ]),
+            ]),
+            el('div', { className: 'verb-forms-grid is-compact' }, [
+              renderVerbFormCell(v, 'dict', '기본형', '', showKanji, handlers.onSpeak),
+              renderVerbFormCell(v, 'masu', '〜ます', '', showKanji, handlers.onSpeak),
+              renderVerbFormCell(v, 'nai', '〜ない', '', showKanji, handlers.onSpeak),
+              renderVerbFormCell(v, 'ta', '〜た', '', showKanji, handlers.onSpeak),
+            ]),
+            el('div', { className: 'verb-row-ex' }, [
+              el('span', { className: 'verb-row-ex-jp', text: v.example.jp_hiragana }),
+              showKanji && v.example.jp_kanji
+                ? el('span', { className: 'verb-form-kanji', text: ` (${v.example.jp_kanji})` })
+                : null,
+              el('span', { className: 'verb-row-ex-kr', text: ` — ${v.example.kr_natural}` }),
+            ]),
+          ])
+        );
+      }
+      nodes.push(list);
+      clearAndAppend(container, nodes);
+      return;
+    }
+
+    // 3. 동사 퀴즈 뷰 (유형 A: 그룹 맞히기 / 유형 B: 활용형 객관식 & 직접 입력)
+    const quizTypeDefs = [
+      { key: 'group', label: '그룹 맞히기' },
+      { key: 'conj_choice', label: '활용 객관식' },
+      { key: 'conj_input', label: '활용 직접 입력' },
+      { key: 'mix', label: '전체 믹스' },
+    ];
+    const typeRow = el('div', { className: 'control-row', style: 'margin-bottom: 14px;' });
+    const typeGrp = el('div', { className: 'control-group' }, [
+      el('span', { className: 'control-label', text: '퀴즈 유형' }),
+    ]);
+    for (const t of quizTypeDefs) {
+      typeGrp.appendChild(
+        el('button', {
+          type: 'button',
+          className: 'seg-btn' + (quizType === t.key ? ' is-active' : ''),
+          text: t.label,
+          onClick: () => handlers.onChangeQuizType(t.key),
+        })
+      );
+    }
+    typeRow.appendChild(typeGrp);
+    typeRow.appendChild(
+      el('button', {
+        type: 'button',
+        className: 'btn btn-primary btn-sm',
+        text: '↻ 새 동사 세트',
+        onClick: () => handlers.onNewQuizSet(),
+      })
+    );
+    nodes.push(typeRow);
+
+    if (sessionComplete) {
+      const total = questions.length;
+      const rate = total > 0 ? Math.round((sessionCorrect / total) * 100) : 0;
+      nodes.push(
+        el('div', { className: 'complete-card' }, [
+          el('div', { className: 'complete-emoji', text: rate >= 80 ? '🎉' : '💪' }),
+          el('h2', { className: 'complete-title', text: '동사 세트 완료!' }),
+          el('p', {
+            className: 'complete-sub',
+            text: rate >= 80 ? '동사 그룹과 활용형이 입에 붙고 있어요!' : '해설과 예문을 한 번 더 떠올리며 도전해 봐요.',
+          }),
+          el('div', { className: 'complete-stats' }, [
+            el('div', { className: 'complete-stat-box' }, [
+              el('span', { className: 'complete-stat-num', text: `${sessionCorrect}/${total}` }),
+              el('span', { className: 'complete-stat-label', text: '맞힌 문제' }),
+            ]),
+            el('div', { className: 'complete-stat-box' }, [
+              el('span', { className: 'complete-stat-num', text: `${rate}%` }),
+              el('span', { className: 'complete-stat-label', text: '세트 정답률' }),
+            ]),
+          ]),
+          el('div', { className: 'complete-actions' }, [
+            el('button', {
+              type: 'button',
+              className: 'btn btn-primary',
+              text: '↻ 다음 동사 세트 시작',
+              onClick: () => handlers.onNewQuizSet(),
+            }),
+          ]),
+        ])
+      );
+      clearAndAppend(container, nodes);
+      return;
+    }
+
+    const q = questions[quizIndex];
+    if (!q) {
+      nodes.push(
+        el('div', { className: 'empty-state' }, [
+          el('p', { text: '동사 퀴즈 세트를 생성해 주세요.' }),
+          el('button', {
+            type: 'button',
+            className: 'btn btn-primary btn-sm',
+            text: '퀴즈 시작',
+            onClick: () => handlers.onNewQuizSet(),
+          }),
+        ])
+      );
+      clearAndAppend(container, nodes);
+      return;
+    }
+
+    const total = questions.length;
+    const progressPct = Math.round(((quizIndex + (answered ? 1 : 0)) / total) * 100);
+    nodes.push(
+      el('div', { className: 'progress-wrap' }, [
+        el('div', { className: 'progress-track' }, [
+          el('div', { className: 'progress-fill', style: `width: ${progressPct}%` }),
+        ]),
+        el('span', { className: 'progress-text', text: `${quizIndex + 1} / ${total}` }),
+      ])
+    );
+
+    const verb = q.verb;
+    const card = el('article', { className: 'quiz-card' });
+    const typeLabel = q.type === 'group' ? '유형 A · 그룹 맞히기' : q.type === 'conj_choice' ? '유형 B · 활용형 선택' : '유형 B · 활용형 입력';
+    card.appendChild(
+      el('div', { className: 'card-meta-row' }, [
+        el('div', { className: 'tag-group' }, [
+          el('span', { className: 'tag tag-mode', text: typeLabel }),
+          answered ? renderVerbBadge(verb) : null,
+        ]),
+        el('button', {
+          type: 'button',
+          className: 'btn btn-outline btn-sm',
+          text: '🔊 듣기',
+          onClick: () => handlers.onSpeak(verb.forms.dict.hiragana, 1.0),
+        }),
+      ])
+    );
+
+    const promptArea = el('div', { className: 'question-prompt-area' }, [
+      el('p', { className: 'prompt-instruction', text: q.promptLabel }),
+      el('p', { className: 'prompt-jp', text: verb.forms.dict.hiragana }),
+      showKanji && verb.kanji.dict !== verb.forms.dict.hiragana
+        ? el('div', { className: 'verb-form-kanji', style: 'font-size:16px;margin-top:2px;', text: verb.kanji.dict })
+        : null,
+      el('p', { className: 'prompt-hint', text: `${verb.forms.dict.reading} · ${verb.meaning}` }),
+    ]);
+    card.appendChild(promptArea);
+
+    if (q.type === 'group' || q.type === 'conj_choice') {
+      const grid = el('div', { className: 'choices-grid' });
+      q.choices.forEach((choice, idx) => {
+        let cls = 'choice-btn verb-choice-btn';
+        if (answered) {
+          if (choice.isCorrect) cls += ' is-correct';
+          else if (selectedChoice === idx) cls += ' is-wrong';
+          else cls += ' is-dim';
+        }
+        grid.appendChild(
+          el(
+            'button',
+            {
+              type: 'button',
+              className: cls,
+              disabled: answered,
+              onClick: () => handlers.onSelectChoice(idx),
+            },
+            [
+              el('span', { className: 'choice-key', text: String(idx + 1) }),
+              el('div', { className: 'verb-choice-body' }, [
+                el('span', { className: q.type === 'group' ? '' : 'choice-jp', text: choice.hiragana }),
+                showKanji && choice.kanji && choice.kanji !== choice.hiragana
+                  ? el('span', { className: 'verb-choice-kanji', text: choice.kanji })
+                  : null,
+                el('span', { className: 'verb-choice-reading', text: choice.reading }),
+              ]),
+            ]
+          )
+        );
+      });
+      card.appendChild(grid);
+    } else {
+      // 유형 B: 직접 입력
+      if (!answered) {
+        const inp = el('input', {
+          type: 'text',
+          className: 'text-input',
+          placeholder: '히라가나 또는 한글 발음으로 입력 (예: たべた / 타베타)',
+          value: inputDraft || '',
+          onInput: (e) => handlers.onInputDraft(e.target.value),
+        });
+        card.appendChild(
+          el('form', {
+            className: 'fallback-form',
+            style: 'margin-top: 16px;',
+            onSubmit: (e) => {
+              e.preventDefault();
+              handlers.onSubmitInput(inp.value);
+            },
+          }, [
+            inp,
+            el('button', { type: 'submit', className: 'btn btn-primary btn-sm', text: '정답 확인' }),
+          ])
+        );
+      }
+    }
+
+    // 정답/오답 직후 상세 피드백 (항상 모든 보기 히라가나·발음·해설 표시!)
+    if (answered) {
+      const fb = el('div', { className: 'feedback-panel ' + (lastCorrect ? 'is-correct' : 'is-wrong') });
+      fb.appendChild(
+        el('div', { className: 'feedback-head' }, [
+          el('span', { className: 'feedback-verdict', text: lastCorrect ? '✅ 정답이에요!' : '❌ 아쉬워요! 해설을 확인해요' }),
+          !lastCorrect && lastUserAnswer
+            ? el('span', { className: 'tag tag-situation', text: `내 답: ${lastUserAnswer}` })
+            : null,
+        ])
+      );
+
+      const ansBox = el('div', { className: 'feedback-answer-box' }, [
+        el('div', { className: 'feedback-jp-answer', text: q.answerHiragana }),
+        el('div', { className: 'feedback-reading', text: q.type === 'group' ? `${verb.forms.dict.hiragana} (${verb.forms.dict.reading})` : q.answerReading }),
+        q.type !== 'group'
+          ? el('div', { className: 'note-actions', style: 'margin-top: 8px;' }, [
+              el('button', {
+                type: 'button',
+                className: 'tts-btn',
+                text: '🔊 1.0x 듣기',
+                onClick: () => handlers.onSpeak(q.answerHiragana, 1.0),
+              }),
+              el('button', {
+                type: 'button',
+                className: 'tts-btn',
+                text: '🐢 0.7x 느리게',
+                onClick: () => handlers.onSpeak(q.answerHiragana, 0.7),
+              }),
+            ])
+          : null,
+      ]);
+      fb.appendChild(ansBox);
+
+      fb.appendChild(
+        el('div', { className: 'nuance-box' }, [
+          el('span', { className: 'nuance-title', text: '💡 어미 변화·그룹 해설' }),
+          document.createTextNode(q.explanation),
+        ])
+      );
+
+      // 모든 보기 히라가나·발음·설명 항상 표시
+      if (Array.isArray(q.choices) && q.choices.length > 0) {
+        const rev = el('div', { className: 'verb-options-review' }, [
+          el('p', { className: 'breakdown-title', text: '보기 전체 정리 (히라가나 · 발음)' }),
+        ]);
+        const rGrid = el('div', { className: 'verb-options-grid' });
+        for (const c of q.choices) {
+          rGrid.appendChild(
+            el('div', { className: 'verb-opt-card' + (c.isCorrect ? ' is-correct' : '') }, [
+              el('div', { className: 'verb-opt-jp', text: c.hiragana }),
+              el('div', { className: 'verb-opt-reading', text: c.reading }),
+              c.note ? el('div', { className: 'verb-opt-note', text: c.note }) : null,
+            ])
+          );
+        }
+        rev.appendChild(rGrid);
+        fb.appendChild(rev);
+      }
+
+      // 4대 활용 미니 정리표
+      fb.appendChild(
+        el('div', { className: 'verb-forms-grid is-compact', style: 'margin-top: 12px;' }, [
+          renderVerbFormCell(verb, 'dict', '기본형', '', showKanji, handlers.onSpeak),
+          renderVerbFormCell(verb, 'masu', '〜ます', '', showKanji, handlers.onSpeak),
+          renderVerbFormCell(verb, 'nai', '〜ない', '', showKanji, handlers.onSpeak),
+          renderVerbFormCell(verb, 'ta', '〜た', '', showKanji, handlers.onSpeak),
+        ])
+      );
+
+      // 예문 박스
+      fb.appendChild(
+        el('div', { className: 'verb-example-box', style: 'margin-top: 12px;' }, [
+          el('div', { className: 'verb-ex-head' }, [
+            el('span', { className: 'verb-ex-tag', text: '카톡·일상 예문' }),
+            el('button', {
+              type: 'button',
+              className: 'btn btn-outline btn-sm',
+              text: '🔊 듣기',
+              onClick: () => handlers.onSpeak(verb.example.jp_hiragana, 1.0),
+            }),
+          ]),
+          el('div', { className: 'verb-ex-jp', text: verb.example.jp_hiragana }),
+          showKanji && verb.example.jp_kanji
+            ? el('div', { className: 'verb-ex-kanji', text: verb.example.jp_kanji })
+            : null,
+          el('div', { className: 'verb-ex-reading', text: verb.example.reading }),
+          el('div', { className: 'verb-ex-kr', text: verb.example.kr_natural }),
+        ])
+      );
+
+      const isLast = quizIndex >= questions.length - 1;
+      fb.appendChild(
+        el('div', { className: 'feedback-actions' }, [
+          el('button', {
+            type: 'button',
+            className: 'btn btn-primary',
+            text: isLast ? '결과 보기 →' : '다음 문제 →',
+            onClick: () => handlers.onNextQuestion(),
+          }),
+        ])
+      );
+      card.appendChild(fb);
+    }
+
+    nodes.push(card);
+    clearAndAppend(container, nodes);
+  }
+
   root.KanaApp = root.KanaApp || {};
   root.KanaApp.ui = {
     el,
     renderSummaryBar,
     renderQuizView,
+    renderVerbsView,
     renderStudioView,
     renderVocabView,
     renderReviewView,

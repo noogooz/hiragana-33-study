@@ -30,6 +30,13 @@
         goal: 20,
       },
       masteredWords: [], // 외운 단어 jp 문자열 배열
+      verbProgress: {
+        answered: 0,
+        correct: 0,
+        masteredIds: [],
+        recentIds: [],
+        showKanji: false,
+      },
       aiCache: [], // 로컬 전용 검증 AI 문장 캐시 (최대 30개, 클라우드 미전송)
       charWeakness: {}, // { 'は': { wrong: 2, attempts: 5 } }
       wrongNotes: [], // [{ id, wrongCount, lastWrongAt, lastUserAnswer, item }]
@@ -94,6 +101,21 @@
     return { date: today, count: 0, goal };
   }
 
+  function normalizeVerbProgress(src) {
+    const s = src && typeof src === 'object' ? src : {};
+    return {
+      answered: Number.isFinite(Number(s.answered)) ? Math.max(0, Math.floor(Number(s.answered))) : 0,
+      correct: Number.isFinite(Number(s.correct)) ? Math.max(0, Math.floor(Number(s.correct))) : 0,
+      masteredIds: Array.isArray(s.masteredIds)
+        ? s.masteredIds.filter((id) => typeof id === 'string' && id.length > 0)
+        : [],
+      recentIds: Array.isArray(s.recentIds)
+        ? s.recentIds.filter((id) => typeof id === 'string' && id.length > 0).slice(-60)
+        : [],
+      showKanji: Boolean(s.showKanji),
+    };
+  }
+
   function mergeWithDefaults(parsed) {
     const def = createDefaultState();
     if (!parsed) return def;
@@ -124,6 +146,7 @@
       masteredWords: Array.isArray(parsed.masteredWords)
         ? parsed.masteredWords.filter((s) => typeof s === 'string' && s.length > 0)
         : [],
+      verbProgress: normalizeVerbProgress(parsed.verbProgress),
       aiCache: Array.isArray(parsed.aiCache)
         ? parsed.aiCache.filter((e) => e && typeof e === 'object' && e.item && e.item.jp).slice(-30)
         : [],
@@ -251,6 +274,7 @@
         stats: cloneSnapshot(state.stats),
         dailyProgress: cloneSnapshot(normalizeDailyProgress(state.dailyProgress)),
         masteredWords: cloneSnapshot(state.masteredWords || []),
+        verbProgress: cloneSnapshot(normalizeVerbProgress(state.verbProgress)),
         charWeakness: cloneSnapshot(state.charWeakness),
         wrongNotes: cloneSnapshot(state.wrongNotes),
         bookmarks: cloneSnapshot(state.bookmarks),
@@ -367,6 +391,15 @@
           : normalizeDailyProgress(local.dailyProgress).goal,
       };
       const mergedMastered = mergeUniqueStrings(local.masteredWords, remote.masteredWords);
+      const localVp = normalizeVerbProgress(local.verbProgress);
+      const remoteVp = normalizeVerbProgress(remote.verbProgress);
+      const mergedVerbProgress = {
+        answered: Math.max(localVp.answered, remoteVp.answered),
+        correct: Math.max(localVp.correct, remoteVp.correct),
+        masteredIds: mergeUniqueStrings(localVp.masteredIds, remoteVp.masteredIds),
+        recentIds: mergeUniqueStrings(localVp.recentIds, remoteVp.recentIds).slice(-60),
+        showKanji: (remoteUpdatedAt || 0) >= (local.updatedAt || 0) ? remoteVp.showKanji : localVp.showKanji,
+      };
       const localAiCache = Array.isArray(local.aiCache) ? local.aiCache.slice(-30) : [];
 
       state = {
@@ -375,6 +408,7 @@
         stats: mergedStats,
         dailyProgress: mergedDaily,
         masteredWords: mergedMastered,
+        verbProgress: mergedVerbProgress,
         aiCache: localAiCache,
         charWeakness: mergedWeak,
         wrongNotes: mergedWrongs,
@@ -651,6 +685,89 @@
       return true;
     }
 
+    function getVerbProgress() {
+      state.verbProgress = normalizeVerbProgress(state.verbProgress);
+      return cloneSnapshot(state.verbProgress);
+    }
+
+    function recordVerbAnswer(verbId, isCorrect) {
+      state.verbProgress = normalizeVerbProgress(state.verbProgress);
+      state.verbProgress.answered += 1;
+      if (isCorrect) state.verbProgress.correct += 1;
+
+      state.stats.totalAnswered += 1;
+      state.dailyProgress = normalizeDailyProgress(state.dailyProgress);
+      state.dailyProgress.count += 1;
+      if (isCorrect) {
+        state.stats.totalCorrect += 1;
+        state.stats.currentStreak += 1;
+        if (state.stats.currentStreak > state.stats.bestStreak) {
+          state.stats.bestStreak = state.stats.currentStreak;
+        }
+      } else {
+        state.stats.currentStreak = 0;
+      }
+
+      if (typeof verbId === 'string' && verbId) {
+        pushRecentVerbIds([verbId], 30);
+        return getVerbProgress();
+      }
+      save();
+      return getVerbProgress();
+    }
+
+    function isVerbMastered(verbId) {
+      if (typeof verbId !== 'string' || !verbId) return false;
+      state.verbProgress = normalizeVerbProgress(state.verbProgress);
+      return state.verbProgress.masteredIds.includes(verbId);
+    }
+
+    function toggleMasteredVerb(verbId) {
+      if (typeof verbId !== 'string' || !verbId) return false;
+      state.verbProgress = normalizeVerbProgress(state.verbProgress);
+      const idx = state.verbProgress.masteredIds.indexOf(verbId);
+      if (idx >= 0) {
+        state.verbProgress.masteredIds.splice(idx, 1);
+        save();
+        return false;
+      }
+      state.verbProgress.masteredIds.push(verbId);
+      save();
+      return true;
+    }
+
+    function pushRecentVerbIds(ids, maxKeep) {
+      if (!Array.isArray(ids) || ids.length === 0) return;
+      const keep = typeof maxKeep === 'number' ? maxKeep : 30;
+      state.verbProgress = normalizeVerbProgress(state.verbProgress);
+      const merged = state.verbProgress.recentIds.concat(ids.filter((id) => typeof id === 'string' && id));
+      const uniqueFromEnd = [];
+      const seen = new Set();
+      for (let i = merged.length - 1; i >= 0; i--) {
+        const id = merged[i];
+        if (!seen.has(id)) {
+          seen.add(id);
+          uniqueFromEnd.unshift(id);
+        }
+        if (uniqueFromEnd.length >= keep) break;
+      }
+      state.verbProgress.recentIds = uniqueFromEnd;
+      save();
+    }
+
+    function resetRecentVerbIds() {
+      state.verbProgress = normalizeVerbProgress(state.verbProgress);
+      state.verbProgress.recentIds = [];
+      save();
+    }
+
+    function setVerbShowKanji(flag) {
+      state.verbProgress = normalizeVerbProgress(state.verbProgress);
+      state.verbProgress.showKanji = Boolean(flag);
+      save();
+      return state.verbProgress.showKanji;
+    }
+
     function getAiCache() {
       return Array.isArray(state.aiCache) ? cloneSnapshot(state.aiCache) : [];
     }
@@ -738,6 +855,13 @@
       getMasteredWords,
       isWordMastered,
       toggleMasteredWord,
+      getVerbProgress,
+      recordVerbAnswer,
+      isVerbMastered,
+      toggleMasteredVerb,
+      pushRecentVerbIds,
+      resetRecentVerbIds,
+      setVerbShowKanji,
       getAiCache,
       setAiCache,
       updateSettings,

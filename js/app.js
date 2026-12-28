@@ -1,7 +1,7 @@
 (function () {
   'use strict';
 
-  const { charset, grammar: grammarMod, storage: storageMod, sync: syncMod, speech, generator: generatorMod, ui } = window.KanaApp;
+  const { charset, grammar: grammarMod, verbs: verbsMod, storage: storageMod, sync: syncMod, speech, generator: generatorMod, ui } = window.KanaApp;
 
   const store = storageMod.createStorage();
   const gen = generatorMod.createGenerator(store);
@@ -110,6 +110,22 @@
     dialogueRoleplayInputs: {},
     dialogueRoleplayResults: {},
     dailyGoalCelebratedDate: '',
+
+    // 동사 마스터 상태
+    verbSubTab: 'cards',
+    verbGroupFilter: 'all',
+    verbCardIndex: 0,
+    verbCardFlipped: false,
+    verbQuizType: 'mix',
+    verbQuestions: [],
+    verbQuizIndex: 0,
+    verbAnswered: false,
+    verbSelectedChoice: null,
+    verbLastCorrect: false,
+    verbLastUserAnswer: '',
+    verbInputDraft: '',
+    verbSessionCorrect: 0,
+    verbSessionComplete: false,
 
     confirmClearWrongs: false,
     bookmarkFilter: '전체',
@@ -312,7 +328,7 @@
 
     const navChartLabel = document.getElementById('nav-chart-label');
     if (navChartLabel) {
-      navChartLabel.textContent = isStrict ? '배운 글자표 (33)' : `배운 글자표 (${activeSet.size})`;
+      navChartLabel.textContent = isStrict ? '글자표 (33)' : `글자표 (${activeSet.size})`;
     }
 
     const wrongBadges = [
@@ -608,6 +624,172 @@
       appState.speechFallback = !speech.isSpeechRecognitionSupported();
     }
     renderQuiz();
+  }
+
+  function startNewVerbQuizSet() {
+    if (!verbsMod) return;
+    const vp = typeof store.getVerbProgress === 'function' ? store.getVerbProgress() : { recentIds: [] };
+    appState.verbQuestions = verbsMod.buildVerbQuizSet({
+      filter: appState.verbGroupFilter,
+      quizType: appState.verbQuizType,
+      count: 10,
+      recentIds: vp.recentIds,
+    });
+    appState.verbQuizIndex = 0;
+    appState.verbAnswered = false;
+    appState.verbSelectedChoice = null;
+    appState.verbLastCorrect = false;
+    appState.verbLastUserAnswer = '';
+    appState.verbInputDraft = '';
+    appState.verbSessionCorrect = 0;
+    appState.verbSessionComplete = false;
+  }
+
+  function finalizeVerbAnswer(isCorrect, userAnswerText) {
+    const q = appState.verbQuestions[appState.verbQuizIndex];
+    if (!q || appState.verbAnswered) return;
+    appState.verbAnswered = true;
+    appState.verbLastCorrect = isCorrect;
+    appState.verbLastUserAnswer = String(userAnswerText || '');
+    if (isCorrect) appState.verbSessionCorrect += 1;
+    if (typeof store.recordVerbAnswer === 'function') {
+      store.recordVerbAnswer(q.verb.id, isCorrect);
+    }
+    const dp = typeof store.getDailyProgress === 'function' ? store.getDailyProgress() : null;
+    if (dp && dp.count === dp.goal && appState.dailyGoalCelebratedDate !== dp.date) {
+      appState.dailyGoalCelebratedDate = dp.date;
+      ui.showToast(`🎉 오늘 목표 ${dp.goal}문제를 달성했어요!`);
+    }
+    renderHeaderAndSummary();
+    renderVerbs();
+  }
+
+  function renderVerbs() {
+    const container = document.getElementById('view-verbs');
+    if (!container || !verbsMod) return;
+    const vp = typeof store.getVerbProgress === 'function'
+      ? store.getVerbProgress()
+      : { answered: 0, correct: 0, masteredIds: [], showKanji: false };
+    const filteredVerbs = verbsMod.filterVerbs(appState.verbGroupFilter);
+
+    ui.renderVerbsView(
+      container,
+      {
+        subTab: appState.verbSubTab,
+        groupFilter: appState.verbGroupFilter,
+        groupCounts: verbsMod.getGroupCounts(),
+        filteredVerbs,
+        allVerbsCount: verbsMod.VERBS.length,
+        masteredSet: new Set(vp.masteredIds || []),
+        showKanji: Boolean(vp.showKanji),
+        cardIndex: appState.verbCardIndex,
+        cardFlipped: appState.verbCardFlipped,
+        quizType: appState.verbQuizType,
+        questions: appState.verbQuestions,
+        quizIndex: appState.verbQuizIndex,
+        answered: appState.verbAnswered,
+        selectedChoice: appState.verbSelectedChoice,
+        lastCorrect: appState.verbLastCorrect,
+        lastUserAnswer: appState.verbLastUserAnswer,
+        inputDraft: appState.verbInputDraft,
+        sessionCorrect: appState.verbSessionCorrect,
+        sessionComplete: appState.verbSessionComplete,
+        verbStats: { answered: vp.answered || 0, correct: vp.correct || 0 },
+      },
+      {
+        onToggleKanji: () => {
+          const next = !vp.showKanji;
+          if (typeof store.setVerbShowKanji === 'function') store.setVerbShowKanji(next);
+          renderVerbs();
+        },
+        onChangeSubTab: (st) => {
+          speech.stopSpeaking();
+          appState.verbSubTab = st;
+          if (st === 'quiz' && appState.verbQuestions.length === 0) startNewVerbQuizSet();
+          renderVerbs();
+        },
+        onChangeFilter: (f) => {
+          appState.verbGroupFilter = f;
+          appState.verbCardIndex = 0;
+          appState.verbCardFlipped = false;
+          if (appState.verbSubTab === 'quiz') startNewVerbQuizSet();
+          renderVerbs();
+        },
+        onFlipCard: () => {
+          appState.verbCardFlipped = !appState.verbCardFlipped;
+          renderVerbs();
+        },
+        onMoveCard: (delta) => {
+          appState.verbCardIndex += delta;
+          appState.verbCardFlipped = false;
+          renderVerbs();
+        },
+        onMarkVerb: (verbId, mastered) => {
+          const cur = typeof store.isVerbMastered === 'function' ? store.isVerbMastered(verbId) : false;
+          if (mastered !== cur && typeof store.toggleMasteredVerb === 'function') {
+            store.toggleMasteredVerb(verbId);
+          }
+          appState.verbCardFlipped = false;
+          appState.verbCardIndex += 1;
+          ui.showToast(mastered ? '✅ 외웠어요! 다음 동사로 넘어가요.' : '😅 다시 볼 동사로 남겼어요.');
+          renderVerbs();
+        },
+        onToggleMastered: (verbId) => {
+          if (typeof store.toggleMasteredVerb === 'function') {
+            const m = store.toggleMasteredVerb(verbId);
+            ui.showToast(m ? '외운 동사로 체크했어요!' : '다시 학습할 동사로 옮겼어요.');
+          }
+          renderVerbs();
+        },
+        onChangeQuizType: (t) => {
+          appState.verbQuizType = t;
+          startNewVerbQuizSet();
+          renderVerbs();
+        },
+        onNewQuizSet: () => {
+          startNewVerbQuizSet();
+          renderVerbs();
+          ui.showToast('새 동사 퀴즈 세트를 시작했어요!');
+        },
+        onSelectChoice: (idx) => {
+          if (appState.verbAnswered) return;
+          const q = appState.verbQuestions[appState.verbQuizIndex];
+          if (!q || !q.choices[idx]) return;
+          appState.verbSelectedChoice = idx;
+          finalizeVerbAnswer(q.choices[idx].isCorrect, q.choices[idx].hiragana);
+        },
+        onInputDraft: (val) => {
+          appState.verbInputDraft = val;
+        },
+        onSubmitInput: (val) => {
+          if (appState.verbAnswered) return;
+          const trimmed = String(val || '').trim();
+          if (!trimmed) {
+            ui.showToast('히라가나 또는 한글 발음을 입력해 주세요.');
+            return;
+          }
+          const q = appState.verbQuestions[appState.verbQuizIndex];
+          if (!q) return;
+          const res = verbsMod.evaluateVerbInput(trimmed, q.verb, q.targetFormKey);
+          finalizeVerbAnswer(res.isCorrect, trimmed);
+        },
+        onNextQuestion: () => {
+          if (!appState.verbAnswered) return;
+          if (appState.verbQuizIndex >= appState.verbQuestions.length - 1) {
+            appState.verbSessionComplete = true;
+          } else {
+            appState.verbQuizIndex += 1;
+            appState.verbAnswered = false;
+            appState.verbSelectedChoice = null;
+            appState.verbLastCorrect = false;
+            appState.verbLastUserAnswer = '';
+            appState.verbInputDraft = '';
+          }
+          renderVerbs();
+        },
+        onSpeak: handleSpeak,
+      }
+    );
   }
 
   function renderStudio() {
@@ -1108,6 +1290,7 @@
 
     const views = {
       quiz: document.getElementById('view-quiz'),
+      verbs: document.getElementById('view-verbs'),
       studio: document.getElementById('view-studio'),
       vocab: document.getElementById('view-vocab'),
       review: document.getElementById('view-review'),
@@ -1125,6 +1308,10 @@
       btn.classList.toggle('is-active', btn.dataset.tab === tab);
     }
 
+    if (tab === 'verbs' && appState.verbSubTab === 'quiz' && appState.verbQuestions.length === 0) {
+      startNewVerbQuizSet();
+    }
+
     renderCurrentTab();
     if (typeof window !== 'undefined' && typeof window.scrollTo === 'function') {
       window.scrollTo({ top: 0, behavior: 'auto' });
@@ -1133,6 +1320,7 @@
 
   function renderCurrentTab() {
     if (appState.activeTab === 'quiz') renderQuiz();
+    else if (appState.activeTab === 'verbs') renderVerbs();
     else if (appState.activeTab === 'studio') renderStudio();
     else if (appState.activeTab === 'vocab') renderVocab();
     else if (appState.activeTab === 'review') renderReview();
@@ -1185,6 +1373,67 @@
 
       const tag = e.target && e.target.tagName ? e.target.tagName.toLowerCase() : '';
       if (tag === 'input' || tag === 'textarea' || tag === 'select' || appState.modalOpen) return;
+
+      // 동사 마스터 키보드 단축키
+      if (appState.activeTab === 'verbs' && verbsMod) {
+        if (appState.verbSubTab === 'cards') {
+          const list = verbsMod.filterVerbs(appState.verbGroupFilter);
+          if (list.length === 0) return;
+          if (e.key === ' ') {
+            e.preventDefault();
+            appState.verbCardFlipped = !appState.verbCardFlipped;
+            renderVerbs();
+          } else if (e.key === 'ArrowRight') {
+            e.preventDefault();
+            appState.verbCardIndex += 1;
+            appState.verbCardFlipped = false;
+            renderVerbs();
+          } else if (e.key === 'ArrowLeft') {
+            e.preventDefault();
+            appState.verbCardIndex -= 1;
+            appState.verbCardFlipped = false;
+            renderVerbs();
+          } else if (e.key === 'r' || e.key === 'R') {
+            e.preventDefault();
+            const safeIdx = ((appState.verbCardIndex % list.length) + list.length) % list.length;
+            handleSpeak(list[safeIdx].example.jp_hiragana, e.shiftKey ? 0.7 : 1.0);
+          }
+          return;
+        }
+        if (appState.verbSubTab === 'quiz' && !appState.verbSessionComplete) {
+          const vq = appState.verbQuestions[appState.verbQuizIndex];
+          if (!vq) return;
+          if (e.key >= '1' && e.key <= '4' && !appState.verbAnswered && (vq.type === 'group' || vq.type === 'conj_choice')) {
+            const idx = Number(e.key) - 1;
+            if (vq.choices[idx]) {
+              e.preventDefault();
+              appState.verbSelectedChoice = idx;
+              finalizeVerbAnswer(vq.choices[idx].isCorrect, vq.choices[idx].hiragana);
+            }
+            return;
+          }
+          if ((e.key === 'Enter' || e.key === ' ') && appState.verbAnswered) {
+            e.preventDefault();
+            if (appState.verbQuizIndex >= appState.verbQuestions.length - 1) {
+              appState.verbSessionComplete = true;
+            } else {
+              appState.verbQuizIndex += 1;
+              appState.verbAnswered = false;
+              appState.verbSelectedChoice = null;
+              appState.verbLastCorrect = false;
+              appState.verbLastUserAnswer = '';
+              appState.verbInputDraft = '';
+            }
+            renderVerbs();
+            return;
+          }
+          if (e.key === 'r' || e.key === 'R') {
+            e.preventDefault();
+            handleSpeak(appState.verbAnswered && vq.type !== 'group' ? vq.answerHiragana : vq.verb.forms.dict.hiragana, e.shiftKey ? 0.7 : 1.0);
+          }
+          return;
+        }
+      }
 
       // 단어장 플래시카드 Space 뒤집기
       if (appState.activeTab === 'vocab' && appState.vocabSubTab === 'flashcard' && e.key === ' ') {

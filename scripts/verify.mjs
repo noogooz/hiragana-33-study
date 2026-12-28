@@ -11,6 +11,7 @@ const generatorMod = require('../js/generator.js');
 const speechMod = require('../js/speech.js');
 const syncMod = require('../js/sync.js');
 const grammarMod = require('../js/grammar.js');
+const verbsMod = require('../js/verbs.js');
 
 const EXPECTED_BASIC = ['あ', 'い', 'お', 'か', 'く', 'こ', 'し', 'す', 'せ', 'と', 'な', 'に', 'は', 'ひ', 'へ', 'ほ', 'ま', 'み', 'も', 'や', 'れ', 'ん'];
 const EXPECTED_DAKUTEN = ['げ', 'ご', 'ざ', 'じ', 'ず', 'ぜ', 'だ', 'で', 'ば', 'び', 'べ'];
@@ -412,11 +413,11 @@ for (const [lv, rounds] of [['beginner', 5], ['intermediate', 5], ['advanced', 4
 console.log('✅ 5-1/5-2. 전 난이도 완주(초50/중50/고40/전체140) 무중복 & 난이도 전환 무중복 & 유사문장 0쌍 검증 통과');
 
 // 6. JS 파일 내 안전하지 않은 innerHTML 사용 여부 확인
-for (const file of ['js/charset.js', 'js/corpus.js', 'js/grammar.js', 'js/storage.js', 'js/sync.js', 'js/speech.js', 'js/generator.js', 'js/ui.js', 'js/app.js']) {
+for (const file of ['js/charset.js', 'js/corpus.js', 'js/grammar.js', 'js/verbs.js', 'js/storage.js', 'js/sync.js', 'js/speech.js', 'js/generator.js', 'js/ui.js', 'js/app.js']) {
   const src = fs.readFileSync(path.resolve(process.cwd(), file), 'utf8');
   assert.equal(/\binnerHTML\b|\bouterHTML\b|document\.write/.test(src), false, `${file}에 안전하지 않은 HTML 삽입이 있음`);
 }
-console.log('✅ 6. 전체 9개 JS 파일 DOM 렌더링 안전성(innerHTML 미사용) 검증 통과');
+console.log('✅ 6. 전체 10개 JS 파일 DOM 렌더링 안전성(innerHTML 미사용) 검증 통과');
 
 // 7. 문법 10강 & 실전 회화 6편 33자 엄격 검증
 assert.equal(grammarMod.GRAMMAR_LESSONS.length, 10, '문법 강좌는 10개여야 함');
@@ -640,5 +641,87 @@ assert.equal(corpus.CORPUS_UNLOCKABLE.length, 222, `CORPUS_UNLOCKABLE 개수는 
   }
   assert.ok(richCount >= 10, `62자 50문제 중 풍부한 ext-r-* 문장이 충분히 포함되어야 함 (현재 ${richCount}개)`);
   console.log(`✅ 10. 다양성 대개편 검증 통과 (확장 222개, 62자 50문제 중복 0건, 유사 0쌍, ext-r-* ${richCount}개 포함)`);
+}
+
+// 11. 동사 그룹별·활용형 마스터(verbs.js + storage.verbProgress) 검증
+{
+  assert.ok(verbsMod.VERBS.length >= 30, `동사는 최소 30개 이상이어야 함 (현재 ${verbsMod.VERBS.length})`);
+  const counts = verbsMod.getGroupCounts();
+  assert.ok(counts[1] >= 10 && counts[2] >= 6 && counts[3] >= 3, `그룹 분포 부족: ${JSON.stringify(counts)}`);
+
+  const vIds = new Set();
+  const requiredForms = ['dict', 'masu', 'nai', 'ta', 'masu_past', 'te'];
+  for (const v of verbsMod.VERBS) {
+    assert.ok(!vIds.has(v.id), `중복 동사 ID: ${v.id}`);
+    vIds.add(v.id);
+    assert.ok([1, 2, 3].includes(v.group), `잘못된 그룹 (${v.id}): ${v.group}`);
+    assert.ok(typeof v.meaning === 'string' && v.meaning.trim().length > 0);
+    for (const fk of requiredForms) {
+      assert.ok(v.forms[fk] && v.forms[fk].hiragana && v.forms[fk].reading, `활용 누락 (${v.id}.${fk})`);
+      assert.ok(v.kanji && typeof v.kanji[fk] === 'string', `한자 보조 누락 (${v.id}.${fk})`);
+    }
+    assert.ok(v.example && v.example.jp_hiragana && v.example.reading && v.example.kr_natural, `예문 누락 (${v.id})`);
+  }
+
+  // 필수 예외 및 불규칙 정확성 단언
+  const byDict = (d) => verbsMod.VERBS.find((v) => v.forms.dict.hiragana === d);
+  for (const exc of ['かえる', 'はいる', 'はしる', 'しる']) {
+    const v = byDict(exc);
+    assert.ok(v && v.group === 1 && v.isException === true, `필수 1그룹 예외 동사 누락/오분류: ${exc}`);
+  }
+  assert.equal(byDict('いく').forms.ta.hiragana, 'いった');
+  assert.equal(byDict('いく').forms.te.hiragana, 'いって');
+  assert.equal(byDict('くる').forms.nai.hiragana, 'こない');
+  assert.equal(byDict('あう').forms.nai.hiragana, 'あわない');
+  assert.equal(byDict('かえる').forms.nai.hiragana, 'かえらない');
+  assert.equal(byDict('かえる').forms.ta.hiragana, 'かえった');
+  assert.equal(byDict('たべる').forms.nai.hiragana, 'たべない');
+  assert.equal(byDict('たべる').forms.ta.hiragana, 'たべた');
+  assert.equal(byDict('のむ').forms.ta.hiragana, 'のんだ');
+
+  // 퀴즈 4종 유형 & 보기 발음 & recentIds 중복 회피
+  for (const qType of ['group', 'conj_choice', 'conj_input', 'mix']) {
+    const qs = verbsMod.buildVerbQuizSet({ filter: 'all', quizType: qType, count: 10, recentIds: [] });
+    assert.equal(qs.length, 10);
+    for (const q of qs) {
+      assert.ok(q.explanation && q.explanation.length > 5);
+      assert.ok(Array.isArray(q.choices) && q.choices.length >= 3);
+      for (const c of q.choices) {
+        assert.ok(c.hiragana && c.reading, `보기에 히라가나/발음 누락 (${q.verb.id})`);
+      }
+      assert.equal(q.choices.filter((c) => c.isCorrect).length, 1);
+    }
+  }
+  const first10 = verbsMod.buildVerbQuizSet({ filter: 'all', quizType: 'group', count: 10, recentIds: [] });
+  const firstIds = first10.map((q) => q.verb.id);
+  const second10 = verbsMod.buildVerbQuizSet({ filter: 'all', quizType: 'group', count: 10, recentIds: firstIds });
+  const overlap = second10.filter((q) => firstIds.includes(q.verb.id)).length;
+  assert.equal(overlap, 0, `동사 퀴즈 recentIds 중복 회피 실패 (overlap=${overlap})`);
+
+  // 직접 입력 채점 (히라가나 / 한글 발음 / 한자)
+  const taberu = byDict('たべる');
+  assert.equal(verbsMod.evaluateVerbInput('たべた', taberu, 'ta').isCorrect, true);
+  assert.equal(verbsMod.evaluateVerbInput('타베타', taberu, 'ta').isCorrect, true);
+  assert.equal(verbsMod.evaluateVerbInput('食べた', taberu, 'ta').isCorrect, true);
+  assert.equal(verbsMod.evaluateVerbInput('たべない', taberu, 'ta').isCorrect, false);
+
+  // storage.verbProgress 기본값(한자 OFF) · 마스터 · 클라우드 병합
+  const vs = storageMod.createStorage();
+  assert.equal(vs.getVerbProgress().showKanji, false, '한자 표시는 기본 OFF여야 함');
+  vs.setVerbShowKanji(true);
+  assert.equal(vs.getVerbProgress().showKanji, true);
+  vs.recordVerbAnswer('verb-01', true);
+  assert.equal(vs.getVerbProgress().answered, 1);
+  assert.equal(vs.getVerbProgress().correct, 1);
+  assert.equal(vs.toggleMasteredVerb('verb-01'), true);
+  const cloud = vs.exportCloudPayload();
+  assert.ok(cloud.verbProgress && cloud.verbProgress.masteredIds.includes('verb-01'));
+  vs.mergeInitialCloudPayload(
+    { verbProgress: { answered: 5, correct: 4, masteredIds: ['verb-02'], recentIds: ['verb-02'], showKanji: false } },
+    Date.now() + 5000
+  );
+  assert.equal(vs.getVerbProgress().answered, 5);
+  assert.ok(vs.isVerbMastered('verb-01') && vs.isVerbMastered('verb-02'));
+  console.log(`✅ 11. 동사 마스터 검증 통과 (총 ${verbsMod.VERBS.length}개, 예외 ${counts.exception}개, 퀴즈 4종·진행률 동기화 정상)`);
 }
 console.log('\n🎉 모든 자동 검증 항목을 통과했습니다!');
