@@ -313,14 +313,25 @@
         const compact = cand.jpCompact || charsetMod.stripToCompact(cand.jp);
         if (compact && !usedJp.has(compact)) {
           usedJp.add(compact);
-          distractors.push(cand.jp);
+          distractors.push({
+            text: cand.jp,
+            readingKo: cand.readingKo || '',
+            meaningKo: cand.meaningKo || '',
+          });
         }
         if (distractors.length >= 3) break;
       }
 
-      const options = fisherYatesShuffle([answerText].concat(distractors.slice(0, 3))).map((text) => ({
-        text,
-        isCorrect: text === answerText,
+      const answerObj = {
+        text: answerText,
+        readingKo: item.readingKo || '',
+        meaningKo: item.meaningKo || '',
+      };
+      const options = fisherYatesShuffle([answerObj].concat(distractors.slice(0, 3))).map((opt) => ({
+        text: opt.text,
+        readingKo: opt.readingKo,
+        meaningKo: opt.meaningKo,
+        isCorrect: opt.text === answerText,
       }));
       return { options, answerText };
     }

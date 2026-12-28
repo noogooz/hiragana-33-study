@@ -21,6 +21,7 @@
           if (s.mode) appState.mode = s.mode;
           const seenSet = new Set(typeof store.getSeenJp === 'function' ? store.getSeenJp() : []);
           const unstarted =
+            appState.activeTab === 'quiz' &&
             !appState.answered &&
             appState.currentIndex === 0 &&
             !appState.reviewCustomItems &&
@@ -118,6 +119,7 @@
     verbCardFlipped: false,
     verbQuizType: 'mix',
     verbQuestions: [],
+    lastVerbSetIds: [],
     verbQuizIndex: 0,
     verbAnswered: false,
     verbSelectedChoice: null,
@@ -339,12 +341,6 @@
       if (!badge) continue;
       badge.textContent = String(wrongCount);
       badge.hidden = wrongCount === 0;
-    }
-
-    const bmBadge = document.getElementById('nav-bookmark-count');
-    if (bmBadge) {
-      bmBadge.textContent = String(bookmarkCount);
-      bmBadge.hidden = bookmarkCount === 0;
     }
 
     const summaryEl = document.getElementById('summary-bar');
@@ -628,13 +624,29 @@
 
   function startNewVerbQuizSet() {
     if (!verbsMod) return;
+    const pool = verbsMod.filterVerbs(appState.verbGroupFilter);
     const vp = typeof store.getVerbProgress === 'function' ? store.getVerbProgress() : { recentIds: [] };
+    const recentSet = new Set(vp.recentIds || []);
+    const lastSet = new Set(appState.lastVerbSetIds || []);
+    const unseenCount = pool.filter((v) => !recentSet.has(v.id) && !lastSet.has(v.id)).length;
+    if (unseenCount < Math.min(10, pool.length) && typeof store.resetRecentVerbIds === 'function') {
+      store.resetRecentVerbIds();
+    }
+    const freshVp = typeof store.getVerbProgress === 'function' ? store.getVerbProgress() : { recentIds: [] };
+    const excludeIds = Array.from(new Set((freshVp.recentIds || []).concat(appState.lastVerbSetIds || [])));
+
     appState.verbQuestions = verbsMod.buildVerbQuizSet({
       filter: appState.verbGroupFilter,
       quizType: appState.verbQuizType,
       count: 10,
-      recentIds: vp.recentIds,
+      recentIds: excludeIds,
     });
+    const nextIds = appState.verbQuestions.map((q) => q.verb.id);
+    appState.lastVerbSetIds = nextIds;
+    if (typeof store.pushRecentVerbIds === 'function' && nextIds.length > 0) {
+      store.pushRecentVerbIds(nextIds, 30);
+    }
+
     appState.verbQuizIndex = 0;
     appState.verbAnswered = false;
     appState.verbSelectedChoice = null;
@@ -1086,14 +1098,6 @@
         },
       }
     );
-  }
-
-  function renderWrongNotes() {
-    renderReview();
-  }
-
-  function renderBookmarks() {
-    renderReview();
   }
 
   function renderChart() {

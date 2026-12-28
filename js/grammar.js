@@ -13,7 +13,7 @@
       requiredExtraChars: [],
       quizKeywords: ['は ', 'こんばんは', 'はは'],
       examples: [
-        { jp: 'これ は なん です か', readingKo: '코레 와 난 데스 카', meaningKo: '이것은 무엇입니까?', highlight: 'は→와' },
+        { jp: 'これ は なん です か', readingKo: '코레 와 난 데스 카', meaningKo: '이거 뭐예요?', highlight: 'は→와' },
         { jp: 'はは は いま おみせ に います', readingKo: '하하 와 이마 오미세 니 이마스', meaningKo: '어머니는 지금 가게에 계세요', highlight: 'はは(하하) / は(와)' },
         { jp: 'いま は ひま です', readingKo: '이마 와 히마 데스', meaningKo: '지금은 한가해요', highlight: 'は→와' },
         { jp: 'こんばんは', readingKo: '콘반와', meaningKo: '안녕하세요 (저녁 인사)', highlight: '끝 は→와' },
@@ -45,10 +45,10 @@
       requiredExtraChars: [],
       quizKeywords: ['です', 'か'],
       examples: [
-        { jp: 'これ は やすい です か', readingKo: '코레 와 야스이 데스 카', meaningKo: '이것은 저렴합니까?', highlight: 'ですか' },
-        { jp: 'いま なんじ です か', readingKo: '이마 난지 데스 카', meaningKo: '지금 몇 시입니까?', highlight: 'なんじ ですか' },
-        { jp: 'すずしい です', readingKo: '스즈시이 데스', meaningKo: '시원합니다', highlight: 'です' },
-        { jp: 'おいしい です か', readingKo: '오이시이 데스 카', meaningKo: '맛있습니까?', highlight: 'ですか' },
+        { jp: 'これ は やすい です か', readingKo: '코레 와 야스이 데스 카', meaningKo: '이거 저렴해요?', highlight: 'ですか' },
+        { jp: 'いま なんじ です か', readingKo: '이마 난지 데스 카', meaningKo: '지금 몇 시예요?', highlight: 'なんじ ですか' },
+        { jp: 'すずしい です', readingKo: '스즈시이 데스', meaningKo: '시원해요', highlight: 'です' },
+        { jp: 'おいしい です か', readingKo: '오이시이 데스 카', meaningKo: '맛있어요?', highlight: 'ですか' },
       ],
     },
     {
@@ -96,7 +96,7 @@
         { jp: 'いま へや に います', readingKo: '이마 헤야 니 이마스', meaningKo: '지금 방에 있어요', highlight: 'に います' },
         { jp: 'いま おみせ に いません', readingKo: '이마 오미세 니 이마센', meaningKo: '지금 가게에 없어요', highlight: 'に いません' },
         { jp: 'じかん は ない です', readingKo: '지칸 와 나이 데스', meaningKo: '시간은 없어요', highlight: 'ない です' },
-        { jp: 'いま ひま は ない です', readingKo: '이마 히마 와 나이 데스', meaningKo: '지금은 한가한 시간이 없어요', highlight: 'ない です' },
+        { jp: 'いま ひま は ない です', readingKo: '이마 히마 와 나이 데스', meaningKo: '지금은 여유가 없어요', highlight: 'ない です' },
       ],
     },
     {
@@ -180,7 +180,7 @@
           role: '손님',
           jp: 'すみません これ は なん です か',
           readingKo: '스미마센 코레 와 난 데스 카',
-          meaningKo: '저기요, 이것은 무엇입니까?',
+          meaningKo: '저기요, 이거 뭐예요?',
           acceptedTranscripts: ['すみませんこれはなんですか', 'すみませんこれは何ですか'],
         },
         {
@@ -188,7 +188,7 @@
           role: '점원',
           jp: 'おすし です おいしい です',
           readingKo: '오스시 데스 오이시이 데스',
-          meaningKo: '초밥입니다. 맛있어요.',
+          meaningKo: '초밥이에요. 맛있어요.',
           acceptedTranscripts: ['おすしですおいしいです', 'お寿司です美味しいです'],
         },
         {
@@ -260,7 +260,7 @@
           role: '손님',
           jp: 'すみません これ は やすい です か',
           readingKo: '스미마센 코레 와 야스이 데스 카',
-          meaningKo: '저기요, 이것은 저렴합니까?',
+          meaningKo: '저기요, 이거 싸요?',
           acceptedTranscripts: ['すみませんこれはやすいですか', 'すみませんこれは安いですか'],
         },
         {
@@ -268,7 +268,7 @@
           role: '점원',
           jp: 'はい やすい です',
           readingKo: '하이 야스이 데스',
-          meaningKo: '네, 저렴합니다.',
+          meaningKo: '네, 저렴해요.',
           acceptedTranscripts: ['はいやすいです', 'はい安いです'],
         },
         {

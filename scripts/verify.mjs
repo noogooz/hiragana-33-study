@@ -451,6 +451,9 @@ console.log('✅ 7. 문법 10강(기본 7 + 해금 3) & 실전 회화 6편 문�
     assert.equal(q.choices.length, 4);
     assert.equal(q.choices.filter((c) => c.isCorrect).length, 1);
     assert.equal(new Set(q.choices.map((c) => c.text)).size, 4, 'ko2jp_choice 보기에 중복 발생');
+    for (const c of q.choices) {
+      assert.ok(c.readingKo && c.meaningKo, `ko2jp_choice 보기 발음/뜻 누락: ${c.text}`);
+    }
   }
 
   // ko2jp_build
@@ -651,6 +654,7 @@ assert.equal(corpus.CORPUS_UNLOCKABLE.length, 222, `CORPUS_UNLOCKABLE 개수는 
 
   const vIds = new Set();
   const requiredForms = ['dict', 'masu', 'nai', 'ta', 'masu_past', 'te'];
+  const nonHiraRe = /[\u4E00-\u9FFF\u30A0-\u30FF]/;
   for (const v of verbsMod.VERBS) {
     assert.ok(!vIds.has(v.id), `중복 동사 ID: ${v.id}`);
     vIds.add(v.id);
@@ -658,9 +662,11 @@ assert.equal(corpus.CORPUS_UNLOCKABLE.length, 222, `CORPUS_UNLOCKABLE 개수는 
     assert.ok(typeof v.meaning === 'string' && v.meaning.trim().length > 0);
     for (const fk of requiredForms) {
       assert.ok(v.forms[fk] && v.forms[fk].hiragana && v.forms[fk].reading, `활용 누락 (${v.id}.${fk})`);
+      assert.equal(nonHiraRe.test(v.forms[fk].hiragana), false, `동사 활용형에 한자/가타카나 혼입 (${v.id}.${fk}): ${v.forms[fk].hiragana}`);
       assert.ok(v.kanji && typeof v.kanji[fk] === 'string', `한자 보조 누락 (${v.id}.${fk})`);
     }
     assert.ok(v.example && v.example.jp_hiragana && v.example.reading && v.example.kr_natural, `예문 누락 (${v.id})`);
+    assert.equal(nonHiraRe.test(v.example.jp_hiragana), false, `동사 예문 jp_hiragana에 한자/가타카나 혼입 (${v.id}): ${v.example.jp_hiragana}`);
   }
 
   // 필수 예외 및 불규칙 정확성 단언

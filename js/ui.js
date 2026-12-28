@@ -462,7 +462,15 @@
             },
             [
               el('span', { className: 'choice-key', text: String(idx + 1) }),
-              el('span', { className: qMode === 'ko2jp_choice' ? 'choice-jp' : '', text: choice.text }),
+              qMode === 'ko2jp_choice' && state.answered && (choice.readingKo || choice.meaningKo)
+                ? el('div', { className: 'choice-body-wrap' }, [
+                    el('span', { className: 'choice-jp', text: choice.text }),
+                    el('span', {
+                      className: 'choice-sub-info',
+                      text: `${choice.readingKo || ''}${choice.meaningKo ? ' · ' + choice.meaningKo : ''}`,
+                    }),
+                  ])
+                : el('span', { className: qMode === 'ko2jp_choice' ? 'choice-jp' : '', text: choice.text }),
             ]
           )
         );
@@ -735,6 +743,26 @@
       }
 
       fb.appendChild(renderWordBreakdown(item));
+
+      // 한→일 맞히기 응답 후 모든 보기의 히라가나 · 발음 · 뜻 정리
+      if (qMode === 'ko2jp_choice' && Array.isArray(currentQ.choices) && currentQ.choices.length > 0) {
+        const rev = el('div', { className: 'verb-options-review' }, [
+          el('p', { className: 'breakdown-title', text: '보기 전체 정리 (히라가나 · 발음 · 뜻)' }),
+        ]);
+        const rGrid = el('div', { className: 'verb-options-grid' });
+        for (const c of currentQ.choices) {
+          rGrid.appendChild(
+            el('div', { className: 'verb-opt-card' + (c.isCorrect ? ' is-correct' : '') }, [
+              el('div', { className: 'verb-opt-jp', text: c.text }),
+              c.readingKo ? el('div', { className: 'verb-opt-reading', text: c.readingKo }) : null,
+              c.meaningKo ? el('div', { className: 'verb-opt-note', text: c.isCorrect ? `정답 · ${c.meaningKo}` : c.meaningKo }) : null,
+            ])
+          );
+        }
+        rev.appendChild(rGrid);
+        fb.appendChild(rev);
+      }
+
       fb.appendChild(renderTutorSection(item, state, handlers));
 
       const isLast = state.currentIndex >= state.questions.length - 1;
@@ -2360,7 +2388,15 @@
               renderVerbBadge(verb),
               el('span', { className: 'verb-back-meaning', text: verb.meaning }),
             ]),
-            el('span', { className: 'verb-front-hint', text: '탭해서 앞면으로' }),
+            el('button', {
+              type: 'button',
+              className: 'btn btn-outline btn-sm',
+              text: '↺ 앞면으로',
+              onClick: (e) => {
+                e.stopPropagation();
+                handlers.onFlipCard();
+              },
+            }),
           ])
         );
 

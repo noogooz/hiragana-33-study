@@ -881,7 +881,7 @@
         { text: '와', isParticleHa: true, label: '조사 は→와' },
         { text: ' 난 데스 카', isParticleHa: false },
       ],
-      meaningKo: '이것은 무엇인가요?',
+      meaningKo: '이거 뭐예요?',
       toneTag: '존댓말',
       situationTag: '쇼핑',
       nuanceNote: '물건을 가리키며 물어볼 때 가장 기본이 되는 문장. 끝의 か는 살짝 올려요.',
@@ -1993,7 +1993,7 @@
         { text: '와', isParticleHa: true, label: '조사 は→와' },
         { text: ' 난 데스 카', isParticleHa: false },
       ],
-      meaningKo: '실례합니다, 이것은 무엇인가요?',
+      meaningKo: '저기요, 이거 뭐예요?',
       toneTag: '존댓말',
       situationTag: '쇼핑',
       nuanceNote: '여행 중 가게나 식당에서 모르는 메뉴·물건을 물어볼 때 그대로 써먹는 1순위 문장이에요.',
@@ -3406,7 +3406,7 @@
         { text: '와', isParticleHa: true, label: '조사 は→와' },
         { text: ' 난 데스 카', isParticleHa: false },
       ],
-      meaningKo: '이름은 무엇인가요?',
+      meaningKo: '이름이 뭐예요?',
       toneTag: '존댓말',
       situationTag: '일상 대화',
       nuanceNote: '자기소개나 첫 만남에서 바로 쓸 수 있는 문장이에요. 조사 は는 "와"로 읽어요.',
@@ -3559,7 +3559,7 @@
       jpCompact: 'これください',
       readingKo: '코레 쿠다사이',
       readingParts: [{ text: '코레 쿠다사이', isParticleHa: false }],
-      meaningKo: '이것 주세요',
+      meaningKo: '이거 주세요',
       toneTag: '존댓말',
       situationTag: '식당/주문',
       nuanceNote: '여행 일본어 1순위! 메뉴를 손가락으로 가리키며 말하면 어디서든 통해요.',
@@ -3877,7 +3877,7 @@
         { text: '와', isParticleHa: true, label: '조사 は→와' },
         { text: ' 토테모 다이지 데스', isParticleHa: false },
       ],
-      meaningKo: '이것은 정말 중요해요',
+      meaningKo: '이거 정말 중요해요',
       toneTag: '존댓말',
       situationTag: '일상 대화',
       nuanceNote: 'おだいじに(몸조리 잘하세요)의 だいじ가 단독으로 쓰이면 "중요함/소중함"이란 뜻이에요.',
@@ -4118,7 +4118,7 @@
         { text: '와', isParticleHa: true, label: '조사 は→와' },
         { text: ' 스코시 후벤 데스', isParticleHa: false },
       ],
-      meaningKo: '이것은 조금 불편해요',
+      meaningKo: '이건 조금 불편해요',
       toneTag: '존댓말',
       situationTag: '일상 대화',
       nuanceNote: '불만을 말할 때도 すこし(조금)를 넣으면 훨씬 부드럽고 일본식 표현이 돼요.',
@@ -4252,7 +4252,7 @@
         { text: '와', isParticleHa: true, label: '조사 は→와' },
         { text: ' 다메 데스', isParticleHa: false },
       ],
-      meaningKo: '이것은 안 돼요',
+      meaningKo: '이건 안 돼요',
       toneTag: '존댓말',
       situationTag: '일상 대화',
       nuanceNote: 'だめ는 "안 된다, 소용없다"는 뜻으로 일상 회화에서 정말 자주 써요.',
@@ -5554,7 +5554,7 @@
           "isParticleHa": false
         }
       ],
-      "meaningKo": "몰라요 / 알지 못해요",
+      "meaningKo": "몰라요",
       "toneTag": "존댓말",
       "situationTag": "일상 대화",
       "nuanceNote": "정보나 사실 자체를 알지 못한다고 말할 때 써요.",
@@ -5870,7 +5870,7 @@
           "isParticleHa": false
         }
       ],
-      "meaningKo": "다음에 또 봐요!",
+      "meaningKo": "다음에 또 보자!",
       "toneTag": "반말/친한 형·친구",
       "situationTag": "일상 대화",
       "nuanceNote": "기약 없는 가벼운 작별 인사로 정말 자주 써요.",
@@ -5941,7 +5941,7 @@
           "isParticleHa": false
         }
       ],
-      "meaningKo": "조심해서 가세요",
+      "meaningKo": "조심해서 가!",
       "toneTag": "반말/친한 형·친구",
       "situationTag": "건강/배려",
       "nuanceNote": "헤어질 때 몸이나 길을 조심하라고 챙기는 따뜻한 말이에요.",
@@ -6113,7 +6113,7 @@
           "isParticleHa": false
         }
       ],
-      "meaningKo": "늦었어요 미안해요",
+      "meaningKo": "늦어서 미안해!",
       "toneTag": "반말/친한 형·친구",
       "situationTag": "일상 대화",
       "nuanceNote": "약속 시간에 늦어 미안하다고 전할 때 쓰는 말이에요.",
@@ -10702,7 +10702,7 @@
           "isParticleHa": false
         }
       ],
-      "meaningKo": "아침밥을 드셨나요?",
+      "meaningKo": "아침밥 먹었어요?",
       "toneTag": "존댓말",
       "situationTag": "안부",
       "nuanceNote": "아침 안부 인사로 가볍게 묻기 좋은 문장이에요.",

@@ -103,7 +103,10 @@
     if (!cleanText) return false;
 
     try {
-      window.speechSynthesis.cancel();
+      stopSpeaking();
+      if (window.speechSynthesis.paused && typeof window.speechSynthesis.resume === 'function') {
+        window.speechSynthesis.resume();
+      }
       const utterance = new SpeechSynthesisUtterance(cleanText);
       utterance.lang = 'ja-JP';
       utterance.rate = typeof rate === 'number' ? rate : 1.0;
@@ -255,11 +258,19 @@
       this.stop();
 
       const Ctor = window.SpeechRecognition || window.webkitSpeechRecognition;
-      const rec = new Ctor();
-      rec.lang = 'ja-JP';
-      rec.interimResults = true;
-      rec.continuous = false;
-      rec.maxAlternatives = 5;
+      let rec = null;
+      try {
+        rec = new Ctor();
+        rec.lang = 'ja-JP';
+        rec.interimResults = true;
+        rec.continuous = false;
+        rec.maxAlternatives = 5;
+      } catch (_) {
+        if (this.callbacks.onFallback) {
+          this.callbacks.onFallback('이 환경에서는 음성 인식을 초기화할 수 없어요. 아래 직접 입력창을 이용해 주세요.');
+        }
+        return false;
+      }
 
       let finalTranscript = '';
       let alternatives = [];

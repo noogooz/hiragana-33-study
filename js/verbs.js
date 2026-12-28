@@ -52,10 +52,10 @@
         te: { hiragana: 'かって', reading: '캇테' },
       },
       example: {
-        jp_hiragana: 'コンビニ で パン を かった よ',
-        jp_kanji: 'コンビニ で パン を 買った よ',
-        reading: '콤비니 데 판 오 캇타 요',
-        kr_natural: '편의점에서 빵 사 왔어!',
+        jp_hiragana: 'おみせ で おかし を かった よ',
+        jp_kanji: 'お店 で お菓子 を 買った よ',
+        reading: '오미세 데 오카시 오 캇타 요',
+        kr_natural: '가게에서 과자 사 왔어!',
       },
     },
     {
@@ -250,10 +250,10 @@
         te: { hiragana: 'のんで', reading: '논데' },
       },
       example: {
-        jp_hiragana: 'きょう は さけ のまない で おく',
-        jp_kanji: '今日 は 酒 飲まない で おく',
-        reading: '쿄우 와 사케 노마나이 데 오쿠',
-        kr_natural: '오늘은 술 안 마시려고!',
+        jp_hiragana: 'きょう は おさけ のまない よ',
+        jp_kanji: '今日 は お酒 飲まない よ',
+        reading: '쿄우 와 오사케 노마나이 요',
+        kr_natural: '오늘은 술 안 마실 거야!',
       },
     },
     {
@@ -272,17 +272,17 @@
         te: { hiragana: 'よんで', reading: '욘데' },
       },
       example: {
-        jp_hiragana: 'さっき メッセージ よんだ よ',
-        jp_kanji: 'さっき メッセージ 読んだ よ',
-        reading: '삿키 멧세지 욘다 요',
-        kr_natural: '방금 카톡 읽었어!',
+        jp_hiragana: 'さっき の れんらく よんだ よ',
+        jp_kanji: 'さっき の 連絡 読んだ よ',
+        reading: '삿키 노 렌라쿠 욘다 요',
+        kr_natural: '방금 보낸 연락 읽었어!',
       },
     },
     {
       id: 'verb-13',
       group: 1,
       isException: false,
-      meaning: '쉬다 / 결근하다',
+      meaning: '쉬다 / 하루 쉬다',
       kanji: { dict: '休む', masu: '休みます', nai: '休まない', ta: '休んだ', masu_past: '休みました', te: '休んで' },
       ruleNote: '어미 む → み(ます) / ま(ない) / んだ(た, 탁음!)',
       forms: {
@@ -406,10 +406,10 @@
         te: { hiragana: 'はいって', reading: '하잇테' },
       },
       example: {
-        jp_hiragana: 'カフェ に はいった から おいで',
-        jp_kanji: 'カフェ に 入った から おいで',
-        reading: '카페 니 하잇타 카라 오이데',
-        kr_natural: '카페 들어왔으니까 이리로 와!',
+        jp_hiragana: 'おみせ に はいった から おいで',
+        jp_kanji: 'お店 に 入った から おいで',
+        reading: '오미세 니 하잇타 카라 오이데',
+        kr_natural: '가게 들어왔으니까 이리로 와!',
       },
     },
     {
@@ -474,7 +474,7 @@
       example: {
         jp_hiragana: 'きのう かみ を きった んだ',
         jp_kanji: '昨日 髪 を 切った んだ',
-        reading: '키노우 카미 오 킷타 은다',
+        reading: '키노우 카미 오 킷탄다',
         kr_natural: '어제 머리 잘랐어!',
       },
     },
@@ -628,10 +628,10 @@
         te: { hiragana: 'しめて', reading: '시메테' },
       },
       example: {
-        jp_hiragana: 'さむい から ドア しめて くれる？',
-        jp_kanji: '寒い から ドア 閉めて くれる？',
-        reading: '사무이 카라 도아 시메테 쿠레루?',
-        kr_natural: '추우니까 문 좀 닫아 줄래?',
+        jp_hiragana: 'さむい から まど しめて くれる？',
+        jp_kanji: '寒い から 窓 閉めて くれる？',
+        reading: '사무이 카라 마도 시메테 쿠레루?',
+        kr_natural: '추우니까 창문 좀 닫아 줄래?',
       },
     },
     {
@@ -762,10 +762,10 @@
         te: { hiragana: 'きて', reading: '키테' },
       },
       example: {
-        jp_hiragana: 'いま 駅 に きた よ -> 교체',
+        jp_hiragana: 'いま えき に きた よ',
         jp_kanji: '今 駅 に 来た よ',
         reading: '이마 에키 니 키타 요',
-        kr_natural: '지금 역 도착했어!',
+        kr_natural: '지금 역에 왔어!',
       },
     },
     {
@@ -813,9 +813,6 @@
       },
     },
   ];
-
-  // verb-34 예문 히라가나 전용 정리
-  VERBS[33].example.jp_hiragana = 'いま えき に きた よ';
 
   function fisherYatesShuffle(list) {
     const arr = list.slice();

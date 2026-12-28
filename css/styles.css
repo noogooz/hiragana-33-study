@@ -52,6 +52,7 @@ body {
   font-family: var(--font-ko);
   line-height: 1.5;
   -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
 }
 
 button,
@@ -2972,5 +2973,49 @@ select:focus-visible {
 
   .verb-options-grid {
     grid-template-columns: 1fr;
+  }
+}
+
+/* ==================== 전수 검토: 한→일 보기 서브정보 & 모바일 터치/가로스크롤 보강 ==================== */
+.choice-body-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  min-width: 0;
+}
+
+.choice-sub-info {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-secondary);
+  line-height: 1.35;
+}
+
+@media (max-width: 760px) {
+  .seg-btn,
+  .verb-kanji-toggle,
+  .tutor-chip {
+    min-height: 36px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .header-actions {
+    gap: 5px;
+  }
+}
+
+@media (max-width: 420px) {
+  .sync-pill,
+  .charset-pill {
+    padding: 5px 8px;
+    font-size: 11px;
+  }
+
+  .icon-btn {
+    width: 34px;
+    height: 34px;
   }
 }
