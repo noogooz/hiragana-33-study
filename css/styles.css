@@ -3019,3 +3019,101 @@ select:focus-visible {
     height: 34px;
   }
 }
+
+/* ==================== 동사 활용 용법 배지 · 가이드 바 · 검색 ==================== */
+.verb-form-labels {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 5px;
+  min-width: 0;
+}
+
+.verb-form-usage {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 7px;
+  border-radius: 999px;
+  font-size: 10px;
+  font-weight: 800;
+  line-height: 1.3;
+  white-space: nowrap;
+}
+
+.verb-form-usage.is-dict {
+  background: var(--surface-muted);
+  color: var(--text-secondary);
+}
+
+.verb-form-usage.is-polite {
+  background: var(--indigo-soft);
+  color: var(--indigo);
+}
+
+.verb-form-usage.is-neg {
+  background: var(--vermilion-soft);
+  color: var(--vermilion);
+}
+
+.verb-form-usage.is-past {
+  background: var(--amber-soft);
+  color: #9a5d06;
+}
+
+.verb-form-usage.is-polite-past {
+  background: #ebe7f7;
+  color: #4f3a8f;
+}
+
+.verb-form-usage.is-te {
+  background: var(--matcha-soft);
+  color: var(--matcha);
+}
+
+.verb-legend-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 14px;
+  padding: 10px 14px;
+  margin-bottom: 14px;
+  border-radius: 12px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+
+.verb-legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.verb-search-wrap {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.verb-search-input {
+  max-width: 380px;
+}
+
+.verb-search-count {
+  font-size: 13px;
+  font-weight: 800;
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+
+@media (max-width: 760px) {
+  .verb-bonus-chip {
+    flex-wrap: wrap;
+  }
+
+  .verb-search-input {
+    max-width: 100%;
+  }
+}

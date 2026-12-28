@@ -648,9 +648,54 @@ assert.equal(corpus.CORPUS_UNLOCKABLE.length, 222, `CORPUS_UNLOCKABLE 개수는 
 
 // 11. 동사 그룹별·활용형 마스터(verbs.js + storage.verbProgress) 검증
 {
-  assert.ok(verbsMod.VERBS.length >= 30, `동사는 최소 30개 이상이어야 함 (현재 ${verbsMod.VERBS.length})`);
+  assert.equal(verbsMod.VERBS.length, 100, `동사는 정확히 100개여야 함 (현재 ${verbsMod.VERBS.length})`);
   const counts = verbsMod.getGroupCounts();
-  assert.ok(counts[1] >= 10 && counts[2] >= 6 && counts[3] >= 3, `그룹 분포 부족: ${JSON.stringify(counts)}`);
+  assert.equal(counts[1], 60, `1그룹은 60개여야 함 (현재 ${counts[1]})`);
+  assert.equal(counts[2], 28, `2그룹은 28개여야 함 (현재 ${counts[2]})`);
+  assert.equal(counts[3], 12, `3그룹은 12개여야 함 (현재 ${counts[3]})`);
+  assert.equal(counts.exception, 12, `1그룹 예외는 12개여야 함 (현재 ${counts.exception})`);
+
+  // 일본어 문법 활용 규칙 자동 계산 검증기 (100개 × 5활용형 = 500개 전수 검사!)
+  const g1Rules = {
+    'う': ['い', 'わ', 'った', 'って'],
+    'つ': ['ち', 'た', 'った', 'って'],
+    'る': ['り', 'ら', 'った', 'って'],
+    'く': ['き', 'か', 'いた', 'いて'],
+    'ぐ': ['ぎ', 'が', 'いだ', 'いで'],
+    'す': ['し', 'さ', 'した', 'して'],
+    'む': ['み', 'ま', 'んだ', 'んで'],
+    'ぶ': ['び', 'ば', 'んだ', 'んで'],
+    'ぬ': ['に', 'な', 'んだ', 'んで'],
+  };
+  for (const v of verbsMod.VERBS) {
+    const d = v.forms.dict.hiragana;
+    let exp;
+    if (v.group === 3) {
+      if (d === 'くる') {
+        exp = { masu: 'きます', nai: 'こない', ta: 'きた', masu_past: 'きました', te: 'きて' };
+      } else {
+        const pre = d.replace(/する$/, '');
+        exp = { masu: `${pre}します`, nai: `${pre}しない`, ta: `${pre}した`, masu_past: `${pre}しました`, te: `${pre}して` };
+      }
+    } else if (v.group === 2) {
+      const stem = d.slice(0, -1);
+      exp = { masu: `${stem}ます`, nai: `${stem}ない`, ta: `${stem}た`, masu_past: `${stem}ました`, te: `${stem}て` };
+    } else {
+      const stem = d.slice(0, -1);
+      const last = d.slice(-1);
+      const [iS, aS, taS, teS] = g1Rules[last];
+      exp = {
+        masu: `${stem}${iS}ます`,
+        nai: d === 'ある' ? 'ない' : `${stem}${aS}ない`,
+        ta: d === 'いく' ? 'いった' : `${stem}${taS}`,
+        masu_past: `${stem}${iS}ました`,
+        te: d === 'いく' ? 'いって' : `${stem}${teS}`,
+      };
+    }
+    for (const fk of ['masu', 'nai', 'ta', 'masu_past', 'te']) {
+      assert.equal(v.forms[fk].hiragana, exp[fk], `활용 규칙 불일치 (${v.id} ${d}.${fk}): ${v.forms[fk].hiragana} !== ${exp[fk]}`);
+    }
+  }
 
   const vIds = new Set();
   const requiredForms = ['dict', 'masu', 'nai', 'ta', 'masu_past', 'te'];
@@ -669,21 +714,23 @@ assert.equal(corpus.CORPUS_UNLOCKABLE.length, 222, `CORPUS_UNLOCKABLE 개수는 
     assert.equal(nonHiraRe.test(v.example.jp_hiragana), false, `동사 예문 jp_hiragana에 한자/가타카나 혼입 (${v.id}): ${v.example.jp_hiragana}`);
   }
 
-  // 필수 예외 및 불규칙 정확성 단언
-  const byDict = (d) => verbsMod.VERBS.find((v) => v.forms.dict.hiragana === d);
-  for (const exc of ['かえる', 'はいる', 'はしる', 'しる']) {
-    const v = byDict(exc);
+  // 필수 예외 및 불규칙 정확성 단언 (같은 발음 다른 그룹 동사 대비 getVerb)
+  const byDict = (d, group) => verbsMod.VERBS.find((v) => v.forms.dict.hiragana === d && (group === undefined || v.group === group));
+  for (const exc of ['かえる', 'はいる', 'はしる', 'しる', 'いる', 'きる']) {
+    const v = byDict(exc, 1);
     assert.ok(v && v.group === 1 && v.isException === true, `필수 1그룹 예외 동사 누락/오분류: ${exc}`);
   }
-  assert.equal(byDict('いく').forms.ta.hiragana, 'いった');
-  assert.equal(byDict('いく').forms.te.hiragana, 'いって');
-  assert.equal(byDict('くる').forms.nai.hiragana, 'こない');
-  assert.equal(byDict('あう').forms.nai.hiragana, 'あわない');
-  assert.equal(byDict('かえる').forms.nai.hiragana, 'かえらない');
-  assert.equal(byDict('かえる').forms.ta.hiragana, 'かえった');
-  assert.equal(byDict('たべる').forms.nai.hiragana, 'たべない');
-  assert.equal(byDict('たべる').forms.ta.hiragana, 'たべた');
-  assert.equal(byDict('のむ').forms.ta.hiragana, 'のんだ');
+  assert.equal(byDict('いく', 1).forms.ta.hiragana, 'いった');
+  assert.equal(byDict('いく', 1).forms.te.hiragana, 'いって');
+  assert.equal(byDict('ある', 1).forms.nai.hiragana, 'ない');
+  assert.equal(byDict('くる', 3).forms.nai.hiragana, 'こない');
+  assert.equal(byDict('あう', 1).forms.nai.hiragana, 'あわない');
+  assert.equal(byDict('かえる', 1).forms.nai.hiragana, 'かえらない');
+  assert.equal(byDict('かえる', 1).forms.ta.hiragana, 'かえった');
+  assert.equal(byDict('かえる', 2).forms.ta.hiragana, 'かえた');
+  assert.equal(byDict('たべる', 2).forms.nai.hiragana, 'たべない');
+  assert.equal(byDict('たべる', 2).forms.ta.hiragana, 'たべた');
+  assert.equal(byDict('のむ', 1).forms.ta.hiragana, 'のんだ');
 
   // 퀴즈 4종 유형 & 보기 발음 & recentIds 중복 회피
   for (const qType of ['group', 'conj_choice', 'conj_input', 'mix']) {

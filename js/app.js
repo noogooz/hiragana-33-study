@@ -115,6 +115,7 @@
     // 동사 마스터 상태
     verbSubTab: 'cards',
     verbGroupFilter: 'all',
+    verbSearch: '',
     verbCardIndex: 0,
     verbCardFlipped: false,
     verbQuizType: 'mix',
@@ -644,7 +645,7 @@
     const nextIds = appState.verbQuestions.map((q) => q.verb.id);
     appState.lastVerbSetIds = nextIds;
     if (typeof store.pushRecentVerbIds === 'function' && nextIds.length > 0) {
-      store.pushRecentVerbIds(nextIds, 30);
+      store.pushRecentVerbIds(nextIds, 90);
     }
 
     appState.verbQuizIndex = 0;
@@ -692,6 +693,7 @@
         groupCounts: verbsMod.getGroupCounts(),
         filteredVerbs,
         allVerbsCount: verbsMod.VERBS.length,
+        search: appState.verbSearch,
         masteredSet: new Set(vp.masteredIds || []),
         showKanji: Boolean(vp.showKanji),
         cardIndex: appState.verbCardIndex,
@@ -726,6 +728,15 @@
           appState.verbCardFlipped = false;
           if (appState.verbSubTab === 'quiz') startNewVerbQuizSet();
           renderVerbs();
+        },
+        onSearch: (val) => {
+          appState.verbSearch = val;
+          renderVerbs();
+          const inp = container.querySelector('.verb-search-input');
+          if (inp) {
+            inp.focus();
+            inp.setSelectionRange(val.length, val.length);
+          }
         },
         onFlipCard: () => {
           appState.verbCardFlipped = !appState.verbCardFlipped;

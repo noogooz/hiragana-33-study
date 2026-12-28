@@ -2210,14 +2210,27 @@
     return el('span', { className: cls, text: label });
   }
 
+  const VERB_FORM_META = {
+    dict: { short: '기본형', usage: '반말 · 현재', hint: '~하다 / ~해', cls: 'is-dict' },
+    masu: { short: '〜ます', usage: '존댓말 · 현재', hint: '~해요 (질문: +か)', cls: 'is-polite' },
+    nai: { short: '〜ない', usage: '반말 · 부정', hint: '안 ~해 / ~하지 않아', cls: 'is-neg' },
+    ta: { short: '〜た', usage: '반말 · 과거', hint: '~했어 / ~했다', cls: 'is-past' },
+    masu_past: { short: '〜ました', usage: '존댓말 · 과거', hint: '~했어요 (질문: +か)', cls: 'is-polite-past' },
+    te: { short: '〜て', usage: '부탁 · 연결', hint: '~해 줘 / ~하고', cls: 'is-te' },
+  };
+
   function renderVerbFormCell(verb, formKey, shortLabel, hintLabel, showKanji, onSpeak) {
     const f = verb.forms[formKey];
+    const meta = VERB_FORM_META[formKey] || { short: shortLabel, usage: '', hint: hintLabel || '', cls: '' };
     const kj = showKanji && verb.kanji && verb.kanji[formKey] && verb.kanji[formKey] !== f.hiragana
       ? verb.kanji[formKey]
       : '';
-    return el('div', { className: 'verb-form-cell' }, [
+    return el('div', { className: `verb-form-cell ${meta.cls}` }, [
       el('div', { className: 'verb-form-top' }, [
-        el('span', { className: 'verb-form-label', text: shortLabel }),
+        el('div', { className: 'verb-form-labels' }, [
+          el('span', { className: 'verb-form-label', text: meta.short }),
+          meta.usage ? el('span', { className: `verb-form-usage ${meta.cls}`, text: meta.usage }) : null,
+        ]),
         el('button', {
           type: 'button',
           className: 'verb-mini-tts',
@@ -2233,7 +2246,46 @@
       el('div', { className: 'verb-form-jp', text: f.hiragana }),
       kj ? el('div', { className: 'verb-form-kanji', text: kj }) : null,
       el('div', { className: 'verb-form-reading', text: f.reading }),
-      hintLabel ? el('div', { className: 'verb-form-hint', text: hintLabel }) : null,
+      el('div', { className: 'verb-form-hint', text: hintLabel || meta.hint }),
+    ]);
+  }
+
+  function renderVerbBonusChips(verb, showKanji, onSpeak) {
+    return el('div', { className: 'verb-bonus-row' }, [
+      el('button', {
+        type: 'button',
+        className: 'verb-bonus-chip is-polite-past',
+        onClick: (e) => {
+          e.stopPropagation();
+          onSpeak(verb.forms.masu_past.hiragana, 1.0);
+        },
+      }, [
+        el('span', { className: 'verb-form-usage is-polite-past', text: '존댓말 · 과거' }),
+        el('span', { className: 'verb-bonus-label', text: '〜ました' }),
+        el('span', { className: 'verb-bonus-jp', text: verb.forms.masu_past.hiragana }),
+        showKanji && verb.kanji.masu_past !== verb.forms.masu_past.hiragana
+          ? el('span', { className: 'verb-form-kanji', text: `(${verb.kanji.masu_past})` })
+          : null,
+        el('span', { className: 'verb-bonus-reading', text: `${verb.forms.masu_past.reading} · ~했어요` }),
+        el('span', { text: '🔊' }),
+      ]),
+      el('button', {
+        type: 'button',
+        className: 'verb-bonus-chip is-te',
+        onClick: (e) => {
+          e.stopPropagation();
+          onSpeak(verb.forms.te.hiragana, 1.0);
+        },
+      }, [
+        el('span', { className: 'verb-form-usage is-te', text: '부탁 · 연결' }),
+        el('span', { className: 'verb-bonus-label', text: '〜て' }),
+        el('span', { className: 'verb-bonus-jp', text: verb.forms.te.hiragana }),
+        showKanji && verb.kanji.te !== verb.forms.te.hiragana
+          ? el('span', { className: 'verb-form-kanji', text: `(${verb.kanji.te})` })
+          : null,
+        el('span', { className: 'verb-bonus-reading', text: `${verb.forms.te.reading} · ~해 줘` }),
+        el('span', { text: '🔊' }),
+      ]),
     ]);
   }
 
@@ -2337,6 +2389,18 @@
     }
     nodes.push(filterRow);
 
+    // 한눈에 보는 활용 용법 가이드 바
+    nodes.push(
+      el('div', { className: 'verb-legend-bar' }, [
+        el('span', { className: 'verb-legend-item' }, [el('span', { className: 'verb-form-usage is-dict', text: '기본형' }), document.createTextNode(' 반말·현재 (~하다)')]),
+        el('span', { className: 'verb-legend-item' }, [el('span', { className: 'verb-form-usage is-polite', text: '〜ます' }), document.createTextNode(' 존댓말·현재 (+か 질문)')]),
+        el('span', { className: 'verb-legend-item' }, [el('span', { className: 'verb-form-usage is-neg', text: '〜ない' }), document.createTextNode(' 반말·부정 (안 ~해)')]),
+        el('span', { className: 'verb-legend-item' }, [el('span', { className: 'verb-form-usage is-past', text: '〜た' }), document.createTextNode(' 반말·과거 (~했어)')]),
+        el('span', { className: 'verb-legend-item' }, [el('span', { className: 'verb-form-usage is-polite-past', text: '〜ました' }), document.createTextNode(' 존댓말·과거 (~했어요)')]),
+        el('span', { className: 'verb-legend-item' }, [el('span', { className: 'verb-form-usage is-te', text: '〜て' }), document.createTextNode(' 부탁·연결 (~해 줘)')]),
+      ])
+    );
+
     if (filteredVerbs.length === 0) {
       nodes.push(
         el('div', { className: 'empty-state' }, [
@@ -2409,43 +2473,7 @@
           ])
         );
 
-        // 보너스 형태 (~ました, ~て)
-        back.appendChild(
-          el('div', { className: 'verb-bonus-row' }, [
-            el('button', {
-              type: 'button',
-              className: 'verb-bonus-chip',
-              onClick: (e) => {
-                e.stopPropagation();
-                handlers.onSpeak(verb.forms.masu_past.hiragana, 1.0);
-              },
-            }, [
-              el('span', { className: 'verb-bonus-label', text: '〜ました' }),
-              el('span', { className: 'verb-bonus-jp', text: verb.forms.masu_past.hiragana }),
-              showKanji && verb.kanji.masu_past !== verb.forms.masu_past.hiragana
-                ? el('span', { className: 'verb-form-kanji', text: `(${verb.kanji.masu_past})` })
-                : null,
-              el('span', { className: 'verb-bonus-reading', text: verb.forms.masu_past.reading }),
-              el('span', { text: '🔊' }),
-            ]),
-            el('button', {
-              type: 'button',
-              className: 'verb-bonus-chip',
-              onClick: (e) => {
-                e.stopPropagation();
-                handlers.onSpeak(verb.forms.te.hiragana, 1.0);
-              },
-            }, [
-              el('span', { className: 'verb-bonus-label', text: '〜て' }),
-              el('span', { className: 'verb-bonus-jp', text: verb.forms.te.hiragana }),
-              showKanji && verb.kanji.te !== verb.forms.te.hiragana
-                ? el('span', { className: 'verb-form-kanji', text: `(${verb.kanji.te})` })
-                : null,
-              el('span', { className: 'verb-bonus-reading', text: verb.forms.te.reading }),
-              el('span', { text: '🔊' }),
-            ]),
-          ])
-        );
+        back.appendChild(renderVerbBonusChips(verb, showKanji, handlers.onSpeak));
 
         back.appendChild(
           el('div', { className: 'nuance-box', style: 'margin: 12px 0;' }, [
@@ -2523,8 +2551,41 @@
 
     // 2. 활용표 한눈에 뷰
     if (subTab === 'table') {
+      const q = String(data.search || '').trim().toLowerCase();
+      const visibleVerbs = q
+        ? filteredVerbs.filter((v) =>
+            v.meaning.toLowerCase().includes(q) ||
+            v.forms.dict.hiragana.toLowerCase().includes(q) ||
+            v.forms.dict.reading.toLowerCase().includes(q)
+          )
+        : filteredVerbs;
+
+      nodes.push(
+        el('div', { className: 'verb-search-wrap' }, [
+          el('input', {
+            type: 'search',
+            className: 'text-input verb-search-input',
+            placeholder: '동사 뜻, 히라가나, 발음 검색... (예: 먹다, たべる, 타베루)',
+            value: data.search || '',
+            onInput: (e) => handlers.onSearch(e.target.value),
+          }),
+          el('span', { className: 'verb-search-count', text: `${visibleVerbs.length}개` }),
+        ])
+      );
+
+      if (visibleVerbs.length === 0) {
+        nodes.push(
+          el('div', { className: 'empty-state' }, [
+            el('div', { className: 'empty-state-icon', text: '🔍' }),
+            el('p', { text: '검색 조건에 맞는 동사가 없어요.' }),
+          ])
+        );
+        clearAndAppend(container, nodes);
+        return;
+      }
+
       const list = el('div', { className: 'verb-table-list' });
-      for (const v of filteredVerbs) {
+      for (const v of visibleVerbs) {
         const isMastered = masteredSet.has(v.id);
         list.appendChild(
           el('article', { className: 'verb-row-card' + (isMastered ? ' is-mastered' : '') }, [
@@ -2554,6 +2615,7 @@
               renderVerbFormCell(v, 'nai', '〜ない', '', showKanji, handlers.onSpeak),
               renderVerbFormCell(v, 'ta', '〜た', '', showKanji, handlers.onSpeak),
             ]),
+            renderVerbBonusChips(v, showKanji, handlers.onSpeak),
             el('div', { className: 'verb-row-ex' }, [
               el('span', { className: 'verb-row-ex-jp', text: v.example.jp_hiragana }),
               showKanji && v.example.jp_kanji

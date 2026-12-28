@@ -110,7 +110,7 @@
         ? s.masteredIds.filter((id) => typeof id === 'string' && id.length > 0)
         : [],
       recentIds: Array.isArray(s.recentIds)
-        ? s.recentIds.filter((id) => typeof id === 'string' && id.length > 0).slice(-60)
+        ? s.recentIds.filter((id) => typeof id === 'string' && id.length > 0).slice(-100)
         : [],
       showKanji: Boolean(s.showKanji),
     };
@@ -397,7 +397,7 @@
         answered: Math.max(localVp.answered, remoteVp.answered),
         correct: Math.max(localVp.correct, remoteVp.correct),
         masteredIds: mergeUniqueStrings(localVp.masteredIds, remoteVp.masteredIds),
-        recentIds: mergeUniqueStrings(localVp.recentIds, remoteVp.recentIds).slice(-60),
+        recentIds: mergeUniqueStrings(localVp.recentIds, remoteVp.recentIds).slice(-100),
         showKanji: (remoteUpdatedAt || 0) >= (local.updatedAt || 0) ? remoteVp.showKanji : localVp.showKanji,
       };
       const localAiCache = Array.isArray(local.aiCache) ? local.aiCache.slice(-30) : [];
@@ -709,7 +709,7 @@
       }
 
       if (typeof verbId === 'string' && verbId) {
-        pushRecentVerbIds([verbId], 30);
+        pushRecentVerbIds([verbId], 90);
         return getVerbProgress();
       }
       save();
