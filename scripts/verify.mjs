@@ -732,11 +732,62 @@ assert.equal(corpus.CORPUS_UNLOCKABLE.length, 222, `CORPUS_UNLOCKABLE 개수는 
   assert.equal(byDict('たべる', 2).forms.ta.hiragana, 'たべた');
   assert.equal(byDict('のむ', 1).forms.ta.hiragana, 'のんだ');
 
-  // 퀴즈 4종 유형 & 보기 발음 & recentIds 중복 회피
-  for (const qType of ['group', 'conj_choice', 'conj_input', 'mix']) {
+  // 희망 표현(〜たい) 100개 × 10종 = 1,000개 전수 수학 검증!
+  const desireKeys = verbsMod.DESIRE_FORM_KEYS;
+  assert.equal(desireKeys.length, 10, 'DESIRE_FORM_KEYS는 10종이어야 함');
+  for (const v of verbsMod.VERBS) {
+    const hStem = v.forms.masu.hiragana.slice(0, -2);
+    const rStem = v.forms.masu.reading.slice(0, -2);
+    const kStem = v.kanji.masu.slice(0, -2);
+    const expDesire = {
+      tai: [`${hStem}たい`, `${rStem}타이`, `${kStem}たい`],
+      tai_polite: [`${hStem}たい です`, `${rStem}타이 데스`, `${kStem}たい です`],
+      tai_neg: [`${hStem}たくない`, `${rStem}타쿠나이`, `${kStem}たくない`],
+      tai_neg_polite: [`${hStem}たくない です`, `${rStem}타쿠나이 데스`, `${kStem}たくない です`],
+      tai_past: [`${hStem}たかった`, `${rStem}타캇타`, `${kStem}たかった`],
+      tai_past_polite: [`${hStem}たかった です`, `${rStem}타캇타 데스`, `${kStem}たかった です`],
+      tai_past_neg: [`${hStem}たくなかった`, `${rStem}타쿠나캇타`, `${kStem}たくなかった`],
+      tai_past_neg_polite: [`${hStem}たくなかった です`, `${rStem}타쿠나캇타 데스`, `${kStem}たくなかった です`],
+      tai_q: [`${hStem}たい？`, `${rStem}타이?`, `${kStem}たい？`],
+      tai_q_polite: [`${hStem}たい です か`, `${rStem}타이 데스 카`, `${kStem}たい です か`],
+    };
+    for (const dk of desireKeys) {
+      assert.ok(v.forms[dk], `희망형 누락 (${v.id}.${dk})`);
+      assert.equal(v.forms[dk].hiragana, expDesire[dk][0], `희망형 불일치 (${v.id}.${dk})`);
+      assert.equal(v.forms[dk].reading, expDesire[dk][1], `희망형 발음 불일치 (${v.id}.${dk})`);
+      assert.equal(v.kanji[dk], expDesire[dk][2], `희망형 한자 불일치 (${v.id}.${dk})`);
+      assert.equal(nonHiraRe.test(v.forms[dk].hiragana), false, `희망형 한자/가타카나 혼입 (${v.id}.${dk})`);
+    }
+  }
+
+  // 구체 예시 단언 (たべる / いく / かえる 예외 / する / くる)
+  const taberuCheck = byDict('たべる');
+  assert.equal(taberuCheck.forms.tai.hiragana, 'たべたい');
+  assert.equal(taberuCheck.forms.tai_polite.hiragana, 'たべたい です');
+  assert.equal(taberuCheck.forms.tai_neg.hiragana, 'たべたくない');
+  assert.equal(taberuCheck.forms.tai_neg_polite.hiragana, 'たべたくない です');
+  assert.equal(taberuCheck.forms.tai_past.hiragana, 'たべたかった');
+  assert.equal(taberuCheck.forms.tai_past_polite.hiragana, 'たべたかった です');
+  assert.equal(taberuCheck.forms.tai_past_neg.hiragana, 'たべたくなかった');
+  assert.equal(taberuCheck.forms.tai_past_neg_polite.hiragana, 'たべたくなかった です');
+  assert.equal(taberuCheck.forms.tai_q.hiragana, 'たべたい？');
+  assert.equal(taberuCheck.forms.tai_q_polite.hiragana, 'たべたい です か');
+  assert.equal(byDict('いく', 1).forms.tai_past.hiragana, 'いきたかった');
+  assert.equal(byDict('いく', 1).forms.tai_neg_polite.hiragana, 'いきたくない です');
+  assert.equal(byDict('かえる', 1).forms.tai.hiragana, 'かえりたい');
+  assert.equal(byDict('かえる', 1).forms.tai_past.hiragana, 'かえりたかった');
+  assert.equal(byDict('する', 3).forms.tai.hiragana, 'したい');
+  assert.equal(byDict('くる', 3).forms.tai_past.hiragana, 'きたかった');
+
+  // 퀴즈 6종 유형 & 보기 발음 & 비의지 동사 제외 & recentIds 중복 회피
+  for (const qType of ['group', 'conj_choice', 'conj_input', 'desire_choice', 'desire_input', 'mix']) {
     const qs = verbsMod.buildVerbQuizSet({ filter: 'all', quizType: qType, count: 10, recentIds: [] });
     assert.equal(qs.length, 10);
     for (const q of qs) {
+      if (q.type === 'desire_choice' || q.type === 'desire_input') {
+        assert.equal(Boolean(q.verb.isNonVolitional), false, `비의지 동사가 희망 퀴즈에 출제됨: ${q.verb.id}`);
+        assert.ok(desireKeys.includes(q.targetFormKey), `희망 퀴즈 타깃 키 오류: ${q.targetFormKey}`);
+      }
       assert.ok(q.explanation && q.explanation.length > 5);
       assert.ok(Array.isArray(q.choices) && q.choices.length >= 3);
       for (const c of q.choices) {
@@ -751,12 +802,18 @@ assert.equal(corpus.CORPUS_UNLOCKABLE.length, 222, `CORPUS_UNLOCKABLE 개수는 
   const overlap = second10.filter((q) => firstIds.includes(q.verb.id)).length;
   assert.equal(overlap, 0, `동사 퀴즈 recentIds 중복 회피 실패 (overlap=${overlap})`);
 
-  // 직접 입력 채점 (히라가나 / 한글 발음 / 한자)
+  // 직접 입력 채점 (히라가나 / 한글 발음 / 한자 + 희망 표현 및 たくありません 변형)
   const taberu = byDict('たべる');
   assert.equal(verbsMod.evaluateVerbInput('たべた', taberu, 'ta').isCorrect, true);
   assert.equal(verbsMod.evaluateVerbInput('타베타', taberu, 'ta').isCorrect, true);
   assert.equal(verbsMod.evaluateVerbInput('食べた', taberu, 'ta').isCorrect, true);
   assert.equal(verbsMod.evaluateVerbInput('たべない', taberu, 'ta').isCorrect, false);
+  assert.equal(verbsMod.evaluateVerbInput('たべたかった', taberu, 'tai_past').isCorrect, true);
+  assert.equal(verbsMod.evaluateVerbInput('타베타캇타', taberu, 'tai_past').isCorrect, true);
+  assert.equal(verbsMod.evaluateVerbInput('食べたかった', taberu, 'tai_past').isCorrect, true);
+  assert.equal(verbsMod.evaluateVerbInput('たべたくないです', taberu, 'tai_neg_polite').isCorrect, true);
+  assert.equal(verbsMod.evaluateVerbInput('타베타쿠나이 데스', taberu, 'tai_neg_polite').isCorrect, true);
+  assert.equal(verbsMod.evaluateVerbInput('たべたくありません', taberu, 'tai_neg_polite').isCorrect, true);
 
   // storage.verbProgress 기본값(한자 OFF) · 마스터 · 클라우드 병합
   const vs = storageMod.createStorage();

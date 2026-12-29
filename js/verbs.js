@@ -8,9 +8,49 @@
     ta: { short: '〜た', usage: '반말 · 과거', label: '반말 과거형 (~た)', hint: '~했어 / ~했다' },
     masu_past: { short: '〜ました', usage: '존댓말 · 과거', label: '존댓말 과거형 (~ました)', hint: '~했어요 (질문: +か)' },
     te: { short: '〜て', usage: '부탁 · 연결', label: '연결·부탁형 (~て)', hint: '~해 줘 / ~하고' },
+    tai: { short: '〜たい', usage: '희망 · 반말 현재', label: '희망 반말 현재 (~たい)', hint: '~하고 싶어' },
+    tai_polite: { short: '〜たい です', usage: '희망 · 존댓말 현재', label: '희망 존댓말 현재 (~たい です)', hint: '~하고 싶어요' },
+    tai_neg: { short: '〜たくない', usage: '희망 · 반말 부정', label: '희망 반말 부정 (~たくない)', hint: '~하고 싶지 않아' },
+    tai_neg_polite: { short: '〜たくない です', usage: '희망 · 존댓말 부정', label: '희망 존댓말 부정 (~たくない です)', hint: '~하고 싶지 않아요' },
+    tai_past: { short: '〜たかった', usage: '희망 · 반말 과거', label: '희망 반말 과거 (~たかった)', hint: '~하고 싶었어' },
+    tai_past_polite: { short: '〜たかった です', usage: '희망 · 존댓말 과거', label: '희망 존댓말 과거 (~たかった です)', hint: '~하고 싶었어요' },
+    tai_past_neg: { short: '〜たくなかった', usage: '희망 · 반말 과거부정', label: '희망 반말 과거부정 (~たくなかった)', hint: '~하고 싶지 않았어' },
+    tai_past_neg_polite: { short: '〜たくなかった です', usage: '희망 · 존댓말 과거부정', label: '희망 존댓말 과거부정 (~たくなかった です)', hint: '~하고 싶지 않았어요' },
+    tai_q: { short: '〜たい？', usage: '희망 · 반말 질문', label: '희망 반말 질문 (~たい？)', hint: '~하고 싶어? (끝 올리기)' },
+    tai_q_polite: { short: '〜たい です か', usage: '희망 · 존댓말 질문', label: '희망 존댓말 질문 (~たい です か)', hint: '~하고 싶어요?' },
   };
 
   const QUIZ_FORM_KEYS = ['masu', 'nai', 'ta', 'masu_past', 'te'];
+  const DESIRE_FORM_KEYS = [
+    'tai',
+    'tai_polite',
+    'tai_neg',
+    'tai_neg_polite',
+    'tai_past',
+    'tai_past_polite',
+    'tai_past_neg',
+    'tai_past_neg_polite',
+    'tai_q',
+    'tai_q_polite',
+  ];
+  const DESIRE_QUIZ_FORM_KEYS = [
+    'tai',
+    'tai_polite',
+    'tai_neg',
+    'tai_neg_polite',
+    'tai_past',
+    'tai_past_polite',
+    'tai_past_neg',
+    'tai_q_polite',
+  ];
+  const NON_VOLITIONAL_IDS = new Set([
+    'verb-15', 'verb-44', 'verb-45', 'verb-63', 'verb-66',
+    'verb-69', 'verb-70', 'verb-71', 'verb-72', 'verb-83', 'verb-88',
+  ]);
+
+  function isDesireFormKey(key) {
+    return DESIRE_FORM_KEYS.includes(key);
+  }
 
   const VERBS = [
     // ==================== 1그룹 일반 (16개) ====================
@@ -3824,6 +3864,46 @@
 
   ];
 
+  function getMasuStems(verb) {
+    const hMasu = verb.forms.masu.hiragana;
+    const rMasu = verb.forms.masu.reading;
+    const kMasu = (verb.kanji && verb.kanji.masu) || hMasu;
+    return {
+      hStem: hMasu.endsWith('ます') ? hMasu.slice(0, -2) : hMasu,
+      rStem: rMasu.endsWith('마스') ? rMasu.slice(0, -2) : rMasu,
+      kStem: kMasu.endsWith('ます') ? kMasu.slice(0, -2) : kMasu,
+    };
+  }
+
+  function attachDesireForms(verb) {
+    const { hStem, rStem, kStem } = getMasuStems(verb);
+    verb.isNonVolitional = NON_VOLITIONAL_IDS.has(verb.id);
+    verb.forms.tai = { hiragana: `${hStem}たい`, reading: `${rStem}타이` };
+    verb.forms.tai_polite = { hiragana: `${hStem}たい です`, reading: `${rStem}타이 데스` };
+    verb.forms.tai_neg = { hiragana: `${hStem}たくない`, reading: `${rStem}타쿠나이` };
+    verb.forms.tai_neg_polite = { hiragana: `${hStem}たくない です`, reading: `${rStem}타쿠나이 데스` };
+    verb.forms.tai_past = { hiragana: `${hStem}たかった`, reading: `${rStem}타캇타` };
+    verb.forms.tai_past_polite = { hiragana: `${hStem}たかった です`, reading: `${rStem}타캇타 데스` };
+    verb.forms.tai_past_neg = { hiragana: `${hStem}たくなかった`, reading: `${rStem}타쿠나캇타` };
+    verb.forms.tai_past_neg_polite = { hiragana: `${hStem}たくなかった です`, reading: `${rStem}타쿠나캇타 데스` };
+    verb.forms.tai_q = { hiragana: `${hStem}たい？`, reading: `${rStem}타이?` };
+    verb.forms.tai_q_polite = { hiragana: `${hStem}たい です か`, reading: `${rStem}타이 데스 카` };
+
+    verb.kanji = verb.kanji || {};
+    verb.kanji.tai = `${kStem}たい`;
+    verb.kanji.tai_polite = `${kStem}たい です`;
+    verb.kanji.tai_neg = `${kStem}たくない`;
+    verb.kanji.tai_neg_polite = `${kStem}たくない です`;
+    verb.kanji.tai_past = `${kStem}たかった`;
+    verb.kanji.tai_past_polite = `${kStem}たかった です`;
+    verb.kanji.tai_past_neg = `${kStem}たくなかった`;
+    verb.kanji.tai_past_neg_polite = `${kStem}たくなかった です`;
+    verb.kanji.tai_q = `${kStem}たい？`;
+    verb.kanji.tai_q_polite = `${kStem}たい です か`;
+  }
+
+  VERBS.forEach(attachDesireForms);
+
   function fisherYatesShuffle(list) {
     const arr = list.slice();
     for (let i = arr.length - 1; i > 0; i--) {
@@ -3879,6 +3959,17 @@
     const tgt = verb.forms[formKey];
     const meta = FORM_LABELS[formKey] || { label: formKey };
 
+    if (isDesireFormKey(formKey)) {
+      const { hStem } = getMasuStems(verb);
+      const qTip =
+        formKey === 'tai_q_polite'
+          ? ` (반말 질문은 "${hStem}たい？"처럼 끝만 올려 말해요!)`
+          : formKey === 'tai_q'
+            ? ` (존댓말 질문은 "${hStem}たい です か"로 말해요!)`
+            : '';
+      return `희망 표현 공식! ます형("${verb.forms.masu.hiragana}")에서 ます를 뗀 어간 "${hStem}"에 たい를 붙이면 い형용사처럼 바뀌어요 → 부정: たくない / 과거: たかった / 과거부정: たくなかった / 존댓말: +です / 존댓말 질문: +ですか.${qTip}`;
+    }
+
     if (verb.isException) {
       return `⚠️ 1그룹 예외 동사! "${dict.hiragana}"는 2그룹처럼 る만 떼면 안 되고, 1그룹 규칙으로 바뀌어 ${meta.label}이 "${tgt.hiragana}(${tgt.reading})"가 돼요.`;
     }
@@ -3899,6 +3990,20 @@
   function buildTrickyDistractor(verb, formKey) {
     const d = verb.forms.dict.hiragana;
     const r = verb.forms.dict.reading;
+
+    if (isDesireFormKey(formKey)) {
+      const { hStem, rStem } = getMasuStems(verb);
+      if (formKey === 'tai') return { hiragana: `${d}たい`, reading: `${r}타이`, kanji: '', note: '❌ 기본형이 아니라 ます형 어간에 たい를 붙여야 해요!' };
+      if (formKey === 'tai_polite') return { hiragana: `${hStem}たいます`, reading: `${rStem}타이마스`, kanji: '', note: '❌ 〜たい 존댓말은 ます가 아니라 です를 붙여요!' };
+      if (formKey === 'tai_neg') return { hiragana: `${hStem}たいない`, reading: `${rStem}타이나이`, kanji: '', note: '❌ 〜たい는 い형용사라 い→くない로 바뀌어요!' };
+      if (formKey === 'tai_neg_polite') return { hiragana: `${hStem}たいない です`, reading: `${rStem}타이나이 데스`, kanji: '', note: '❌ 〜たい 부정은 い→くない로 바꿔야 해요!' };
+      if (formKey === 'tai_past') return { hiragana: `${hStem}たいた`, reading: `${rStem}타이타`, kanji: '', note: '❌ 〜たい 과거형은 い→かった로 바뀌어요!' };
+      if (formKey === 'tai_past_polite') return { hiragana: `${hStem}たいた です`, reading: `${rStem}타이타 데스`, kanji: '', note: '❌ 〜たい 과거형은 たかった です예요!' };
+      if (formKey === 'tai_past_neg') return { hiragana: `${hStem}たかったない`, reading: `${rStem}타캇타나이`, kanji: '', note: '❌ 과거부정은 たくない → たくなかった예요!' };
+      if (formKey === 'tai_q_polite') return { hiragana: `${hStem}たい ます か`, reading: `${rStem}타이 마스 카`, kanji: '', note: '❌ 〜たい 존댓말 질문은 たい です か예요!' };
+      return null;
+    }
+
     if (verb.isException && d.endsWith('る')) {
       const stem = d.slice(0, -1);
       const rStem = r.slice(0, -1);
@@ -3950,10 +4055,11 @@
       distractors.push(Object.assign({}, tricky, { isCorrect: false }));
     }
 
-    // 같은 동사의 다른 활용형들을 오답으로 우선 활용 (비교 학습 효과!)
-    const otherFormKeys = fisherYatesShuffle(
-      ['dict', 'masu', 'nai', 'ta', 'masu_past', 'te'].filter((k) => k !== formKey)
-    );
+    // 희망형은 희망형끼리, 기본형은 기본형끼리 비교하며 오답을 선택
+    const candidateKeys = isDesireFormKey(formKey)
+      ? DESIRE_QUIZ_FORM_KEYS.filter((k) => k !== formKey)
+      : ['dict', 'masu', 'nai', 'ta', 'masu_past', 'te'].filter((k) => k !== formKey);
+    const otherFormKeys = fisherYatesShuffle(candidateKeys);
     for (const k of otherFormKeys) {
       if (distractors.length >= 3) break;
       const f = verb.forms[k];
@@ -3997,12 +4103,15 @@
   function buildVerbQuizSet(options) {
     const opts = options || {};
     const filter = opts.filter || 'all';
-    const quizType = opts.quizType || 'mix'; // 'group' | 'conj_choice' | 'conj_input' | 'mix'
+    const quizType = opts.quizType || 'mix'; // 'group' | 'conj_choice' | 'conj_input' | 'desire_choice' | 'desire_input' | 'mix'
     const count = opts.count || 10;
     const recentIds = new Set(Array.isArray(opts.recentIds) ? opts.recentIds : []);
 
-    const pool = filterVerbs(filter);
-    if (pool.length === 0) return [];
+    const fullPool = filterVerbs(filter);
+    if (fullPool.length === 0) return [];
+    const isDesireOnly = quizType === 'desire_choice' || quizType === 'desire_input';
+    const volitionalPool = fullPool.filter((v) => !v.isNonVolitional);
+    const pool = isDesireOnly && volitionalPool.length > 0 ? volitionalPool : fullPool;
 
     const unseen = pool.filter((v) => !recentIds.has(v.id));
     let selected = fisherYatesShuffle(unseen).slice(0, count);
@@ -4014,12 +4123,14 @@
 
     const typePool =
       quizType === 'mix'
-        ? ['group', 'conj_choice', 'conj_input']
+        ? ['group', 'conj_choice', 'conj_input', 'desire_choice', 'desire_input']
         : [quizType];
 
     return selected.map((verb, idx) => {
-      const qType = typePool[idx % typePool.length];
-      const targetFormKey = QUIZ_FORM_KEYS[Math.floor(Math.random() * QUIZ_FORM_KEYS.length)];
+      let qType = typePool[idx % typePool.length];
+      if ((qType === 'desire_choice' || qType === 'desire_input') && verb.isNonVolitional) {
+        qType = qType === 'desire_choice' ? 'conj_choice' : 'conj_input';
+      }
       if (qType === 'group') {
         return {
           index: idx,
@@ -4033,10 +4144,13 @@
           answerReading: verb.forms.dict.reading,
         };
       }
+      const isDesireQ = qType === 'desire_choice' || qType === 'desire_input';
+      const targetPool = isDesireQ ? DESIRE_QUIZ_FORM_KEYS : QUIZ_FORM_KEYS;
+      const targetFormKey = targetPool[Math.floor(Math.random() * targetPool.length)];
       const meta = FORM_LABELS[targetFormKey];
       return {
         index: idx,
-        type: qType, // 'conj_choice' | 'conj_input'
+        type: qType, // 'conj_choice' | 'conj_input' | 'desire_choice' | 'desire_input'
         verb,
         targetFormKey,
         promptLabel: `${meta.label} (${meta.hint})`,
@@ -4065,6 +4179,13 @@
       target.reading,
       (verb.kanji && verb.kanji[formKey]) || '',
     ];
+    if (formKey === 'tai_neg_polite') {
+      const { hStem, rStem, kStem } = getMasuStems(verb);
+      candidates.push(`${hStem}たくありません`, `${rStem}타쿠아리마센`, `${kStem}たくありません`);
+    } else if (formKey === 'tai_past_neg_polite') {
+      const { hStem, rStem, kStem } = getMasuStems(verb);
+      candidates.push(`${hStem}たくありませんでした`, `${rStem}타쿠아리마센데시타`, `${kStem}たくありませんでした`);
+    }
     for (const c of candidates) {
       if (c && normalizeText(c) === clean) {
         return { isCorrect: true, matched: c };
@@ -4077,6 +4198,9 @@
     VERBS,
     FORM_LABELS,
     QUIZ_FORM_KEYS,
+    DESIRE_FORM_KEYS,
+    DESIRE_QUIZ_FORM_KEYS,
+    isDesireFormKey,
     filterVerbs,
     getGroupCounts,
     getGroupLabel,

@@ -2217,6 +2217,16 @@
     ta: { short: '〜た', usage: '반말 · 과거', hint: '~했어 / ~했다', cls: 'is-past' },
     masu_past: { short: '〜ました', usage: '존댓말 · 과거', hint: '~했어요 (질문: +か)', cls: 'is-polite-past' },
     te: { short: '〜て', usage: '부탁 · 연결', hint: '~해 줘 / ~하고', cls: 'is-te' },
+    tai: { short: '〜たい', usage: '희망 · 반말', hint: '~하고 싶어', cls: 'is-desire' },
+    tai_polite: { short: '〜たい です', usage: '희망 · 존댓말', hint: '~하고 싶어요', cls: 'is-desire-polite' },
+    tai_neg: { short: '〜たくない', usage: '희망 · 부정', hint: '~하고 싶지 않아', cls: 'is-desire-neg' },
+    tai_neg_polite: { short: '〜たくない です', usage: '희망 · 존댓말 부정', hint: '~하고 싶지 않아요', cls: 'is-desire-neg' },
+    tai_past: { short: '〜たかった', usage: '희망 · 과거', hint: '~하고 싶었어', cls: 'is-desire-past' },
+    tai_past_polite: { short: '〜たかった です', usage: '희망 · 존댓말 과거', hint: '~하고 싶었어요', cls: 'is-desire-past' },
+    tai_past_neg: { short: '〜たくなかった', usage: '과거 부정 · 반말', hint: '~하고 싶지 않았어', cls: 'is-desire-neg' },
+    tai_past_neg_polite: { short: '〜たくなかった です', usage: '과거 부정 · 존댓말', hint: '~하고 싶지 않았어요', cls: 'is-desire-neg' },
+    tai_q: { short: '〜たい？', usage: '희망 · 반말 질문', hint: '~하고 싶어? (끝 ↑)', cls: 'is-desire-q' },
+    tai_q_polite: { short: '〜たい です か', usage: '희망 · 존댓말 질문', hint: '~하고 싶어요?', cls: 'is-desire-q' },
   };
 
   function renderVerbFormCell(verb, formKey, shortLabel, hintLabel, showKanji, onSpeak) {
@@ -2285,6 +2295,74 @@
           : null,
         el('span', { className: 'verb-bonus-reading', text: `${verb.forms.te.reading} · ~해 줘` }),
         el('span', { text: '🔊' }),
+      ]),
+    ]);
+  }
+
+  function renderVerbDesireBlock(verb, showKanji, onSpeak) {
+    const desireKeys = [
+      'tai',
+      'tai_polite',
+      'tai_neg',
+      'tai_neg_polite',
+      'tai_past',
+      'tai_past_polite',
+      'tai_q',
+      'tai_q_polite',
+    ];
+    return el('div', {
+      className: 'verb-desire-section',
+      onClick: (e) => e.stopPropagation(),
+    }, [
+      el('div', { className: 'verb-desire-head' }, [
+        el('span', { className: 'verb-desire-title', text: '✨ 희망 표현 (〜たい · ~하고 싶다)' }),
+        el('div', { className: 'tag-group' }, [
+          el('span', { className: 'verb-desire-formula', text: 'ます 떼고 +たい · い형용사 변화' }),
+          verb.isNonVolitional
+            ? el('span', { className: 'verb-desire-note', text: '※ 문법 참고용' })
+            : null,
+        ]),
+      ]),
+      el(
+        'div',
+        { className: 'verb-forms-grid is-desire-grid' },
+        desireKeys.map((k) => renderVerbFormCell(verb, k, '', '', showKanji, onSpeak))
+      ),
+      el('div', { className: 'verb-bonus-row' }, [
+        el('button', {
+          type: 'button',
+          className: 'verb-bonus-chip is-desire-neg',
+          onClick: (e) => {
+            e.stopPropagation();
+            onSpeak(verb.forms.tai_past_neg.hiragana, 1.0);
+          },
+        }, [
+          el('span', { className: 'verb-form-usage is-desire-neg', text: '과거 부정 · 반말' }),
+          el('span', { className: 'verb-bonus-label', text: '〜たくなかった' }),
+          el('span', { className: 'verb-bonus-jp', text: verb.forms.tai_past_neg.hiragana }),
+          showKanji && verb.kanji.tai_past_neg !== verb.forms.tai_past_neg.hiragana
+            ? el('span', { className: 'verb-form-kanji', text: `(${verb.kanji.tai_past_neg})` })
+            : null,
+          el('span', { className: 'verb-bonus-reading', text: `${verb.forms.tai_past_neg.reading} · ~하고 싶지 않았어` }),
+          el('span', { text: '🔊' }),
+        ]),
+        el('button', {
+          type: 'button',
+          className: 'verb-bonus-chip is-desire-neg',
+          onClick: (e) => {
+            e.stopPropagation();
+            onSpeak(verb.forms.tai_past_neg_polite.hiragana, 1.0);
+          },
+        }, [
+          el('span', { className: 'verb-form-usage is-desire-neg', text: '과거 부정 · 존댓말' }),
+          el('span', { className: 'verb-bonus-label', text: '〜たくなかった です' }),
+          el('span', { className: 'verb-bonus-jp', text: verb.forms.tai_past_neg_polite.hiragana }),
+          showKanji && verb.kanji.tai_past_neg_polite !== verb.forms.tai_past_neg_polite.hiragana
+            ? el('span', { className: 'verb-form-kanji', text: `(${verb.kanji.tai_past_neg_polite})` })
+            : null,
+          el('span', { className: 'verb-bonus-reading', text: `${verb.forms.tai_past_neg_polite.reading} · ~하고 싶지 않았어요` }),
+          el('span', { text: '🔊' }),
+        ]),
       ]),
     ]);
   }
@@ -2398,6 +2476,7 @@
         el('span', { className: 'verb-legend-item' }, [el('span', { className: 'verb-form-usage is-past', text: '〜た' }), document.createTextNode(' 반말·과거 (~했어)')]),
         el('span', { className: 'verb-legend-item' }, [el('span', { className: 'verb-form-usage is-polite-past', text: '〜ました' }), document.createTextNode(' 존댓말·과거 (~했어요)')]),
         el('span', { className: 'verb-legend-item' }, [el('span', { className: 'verb-form-usage is-te', text: '〜て' }), document.createTextNode(' 부탁·연결 (~해 줘)')]),
+        el('span', { className: 'verb-legend-item' }, [el('span', { className: 'verb-form-usage is-desire', text: '〜たい' }), document.createTextNode(' 희망 (~하고 싶다 · 부정 たくない · 과거 たかった · 존댓말 +です · 질문 +ですか)')]),
       ])
     );
 
@@ -2474,6 +2553,7 @@
         );
 
         back.appendChild(renderVerbBonusChips(verb, showKanji, handlers.onSpeak));
+        back.appendChild(renderVerbDesireBlock(verb, showKanji, handlers.onSpeak));
 
         back.appendChild(
           el('div', { className: 'nuance-box', style: 'margin: 12px 0;' }, [
@@ -2551,6 +2631,8 @@
 
     // 2. 활용표 한눈에 뷰
     if (subTab === 'table') {
+      const tableMode = data.tableMode || 'basic';
+      const expandedDesireIds = data.expandedDesireIds || {};
       const q = String(data.search || '').trim().toLowerCase();
       const visibleVerbs = q
         ? filteredVerbs.filter((v) =>
@@ -2561,15 +2643,37 @@
         : filteredVerbs;
 
       nodes.push(
-        el('div', { className: 'verb-search-wrap' }, [
-          el('input', {
-            type: 'search',
-            className: 'text-input verb-search-input',
-            placeholder: '동사 뜻, 히라가나, 발음 검색... (예: 먹다, たべる, 타베루)',
-            value: data.search || '',
-            onInput: (e) => handlers.onSearch(e.target.value),
-          }),
-          el('span', { className: 'verb-search-count', text: `${visibleVerbs.length}개` }),
+        el('div', { className: 'verb-table-toolbar' }, [
+          el('div', { className: 'verb-search-wrap' }, [
+            el('input', {
+              type: 'search',
+              className: 'text-input verb-search-input',
+              placeholder: '동사 뜻, 히라가나, 발음 검색... (예: 먹다, たべる, 타베루)',
+              value: data.search || '',
+              onInput: (e) => handlers.onSearch(e.target.value),
+            }),
+            el('span', { className: 'verb-search-count', text: `${visibleVerbs.length}개` }),
+          ]),
+          el('div', { className: 'verb-table-mode-bar' }, [
+            el('button', {
+              type: 'button',
+              className: 'seg-btn' + (tableMode === 'basic' ? ' is-active' : ''),
+              text: '기본 활용',
+              onClick: () => handlers.onChangeTableMode('basic'),
+            }),
+            el('button', {
+              type: 'button',
+              className: 'seg-btn' + (tableMode === 'desire' ? ' is-active' : ''),
+              text: '✨ 희망 표현 (~たい)',
+              onClick: () => handlers.onChangeTableMode('desire'),
+            }),
+            el('button', {
+              type: 'button',
+              className: 'seg-btn' + (tableMode === 'both' ? ' is-active' : ''),
+              text: '전체 함께 보기',
+              onClick: () => handlers.onChangeTableMode('both'),
+            }),
+          ]),
         ])
       );
 
@@ -2587,43 +2691,81 @@
       const list = el('div', { className: 'verb-table-list' });
       for (const v of visibleVerbs) {
         const isMastered = masteredSet.has(v.id);
-        list.appendChild(
-          el('article', { className: 'verb-row-card' + (isMastered ? ' is-mastered' : '') }, [
-            el('div', { className: 'verb-row-head' }, [
-              el('div', { className: 'tag-group' }, [
-                renderVerbBadge(v),
-                el('strong', { className: 'verb-row-meaning', text: v.meaning }),
-              ]),
-              el('div', { className: 'note-actions' }, [
-                el('button', {
-                  type: 'button',
-                  className: 'btn btn-outline btn-sm',
-                  text: '🔊 예문',
-                  onClick: () => handlers.onSpeak(v.example.jp_hiragana, 1.0),
-                }),
-                el('button', {
-                  type: 'button',
-                  className: isMastered ? 'btn btn-matcha btn-sm' : 'btn btn-outline btn-sm',
-                  text: isMastered ? '✓ 외움' : '외웠어요',
-                  onClick: () => handlers.onToggleMastered(v.id),
-                }),
-              ]),
+        const isExpanded = Boolean(expandedDesireIds[v.id]);
+        const rowChildren = [
+          el('div', { className: 'verb-row-head' }, [
+            el('div', { className: 'tag-group' }, [
+              renderVerbBadge(v),
+              el('strong', { className: 'verb-row-meaning', text: v.meaning }),
             ]),
+            el('div', { className: 'note-actions' }, [
+              el('button', {
+                type: 'button',
+                className: 'btn btn-outline btn-sm',
+                text: '🔊 예문',
+                onClick: () => handlers.onSpeak(v.example.jp_hiragana, 1.0),
+              }),
+              el('button', {
+                type: 'button',
+                className: isMastered ? 'btn btn-matcha btn-sm' : 'btn btn-outline btn-sm',
+                text: isMastered ? '✓ 외움' : '외웠어요',
+                onClick: () => handlers.onToggleMastered(v.id),
+              }),
+            ]),
+          ]),
+        ];
+
+        if (tableMode === 'basic' || tableMode === 'both') {
+          rowChildren.push(
             el('div', { className: 'verb-forms-grid is-compact' }, [
               renderVerbFormCell(v, 'dict', '기본형', '', showKanji, handlers.onSpeak),
               renderVerbFormCell(v, 'masu', '〜ます', '', showKanji, handlers.onSpeak),
               renderVerbFormCell(v, 'nai', '〜ない', '', showKanji, handlers.onSpeak),
               renderVerbFormCell(v, 'ta', '〜た', '', showKanji, handlers.onSpeak),
-            ]),
-            renderVerbBonusChips(v, showKanji, handlers.onSpeak),
-            el('div', { className: 'verb-row-ex' }, [
-              el('span', { className: 'verb-row-ex-jp', text: v.example.jp_hiragana }),
-              showKanji && v.example.jp_kanji
-                ? el('span', { className: 'verb-form-kanji', text: ` (${v.example.jp_kanji})` })
-                : null,
-              el('span', { className: 'verb-row-ex-kr', text: ` — ${v.example.kr_natural}` }),
-            ]),
+            ])
+          );
+          rowChildren.push(renderVerbBonusChips(v, showKanji, handlers.onSpeak));
+        }
+
+        if (tableMode === 'basic') {
+          rowChildren.push(
+            el('button', {
+              type: 'button',
+              className: 'verb-desire-toggle-bar' + (isExpanded ? ' is-open' : ''),
+              'aria-expanded': isExpanded ? 'true' : 'false',
+              onClick: () => handlers.onToggleRowDesire(v.id),
+            }, [
+              el('span', { className: 'verb-desire-toggle-preview' }, [
+                el('span', { text: '✨ 희망 (~たい)' }),
+                el('span', { className: 'verb-desire-toggle-jp', text: v.forms.tai.hiragana }),
+                el('span', { className: 'verb-desire-toggle-rd', text: `(${v.forms.tai.reading})` }),
+                el('span', { text: `· 과거 ${v.forms.tai_past.hiragana}` }),
+              ]),
+              el('span', {
+                className: 'verb-desire-toggle-action',
+                text: isExpanded ? '접기 ▴' : '과거·부정·질문·존대 펼치기 ▾',
+              }),
+            ])
+          );
+          if (isExpanded) {
+            rowChildren.push(renderVerbDesireBlock(v, showKanji, handlers.onSpeak));
+          }
+        } else {
+          rowChildren.push(renderVerbDesireBlock(v, showKanji, handlers.onSpeak));
+        }
+
+        rowChildren.push(
+          el('div', { className: 'verb-row-ex' }, [
+            el('span', { className: 'verb-row-ex-jp', text: v.example.jp_hiragana }),
+            showKanji && v.example.jp_kanji
+              ? el('span', { className: 'verb-form-kanji', text: ` (${v.example.jp_kanji})` })
+              : null,
+            el('span', { className: 'verb-row-ex-kr', text: ` — ${v.example.kr_natural}` }),
           ])
+        );
+
+        list.appendChild(
+          el('article', { className: 'verb-row-card' + (isMastered ? ' is-mastered' : '') }, rowChildren)
         );
       }
       nodes.push(list);
@@ -2631,11 +2773,13 @@
       return;
     }
 
-    // 3. 동사 퀴즈 뷰 (유형 A: 그룹 맞히기 / 유형 B: 활용형 객관식 & 직접 입력)
+    // 3. 동사 퀴즈 뷰 (유형 A: 그룹 / 유형 B: 기본 활용 / 유형 C: 희망 표현)
     const quizTypeDefs = [
       { key: 'group', label: '그룹 맞히기' },
-      { key: 'conj_choice', label: '활용 객관식' },
-      { key: 'conj_input', label: '활용 직접 입력' },
+      { key: 'conj_choice', label: '기본 활용 객관식' },
+      { key: 'conj_input', label: '기본 활용 입력' },
+      { key: 'desire_choice', label: '✨ 희망 객관식' },
+      { key: 'desire_input', label: '✨ 희망 입력' },
       { key: 'mix', label: '전체 믹스' },
     ];
     const typeRow = el('div', { className: 'control-row', style: 'margin-bottom: 14px;' });
@@ -2728,7 +2872,16 @@
 
     const verb = q.verb;
     const card = el('article', { className: 'quiz-card' });
-    const typeLabel = q.type === 'group' ? '유형 A · 그룹 맞히기' : q.type === 'conj_choice' ? '유형 B · 활용형 선택' : '유형 B · 활용형 입력';
+    const typeLabel =
+      q.type === 'group'
+        ? '유형 A · 그룹 맞히기'
+        : q.type === 'conj_choice'
+          ? '유형 B · 활용형 선택'
+          : q.type === 'conj_input'
+            ? '유형 B · 활용형 입력'
+            : q.type === 'desire_choice'
+              ? '유형 C · 희망형 선택 (~たい)'
+              : '유형 C · 희망형 입력 (~たい)';
     card.appendChild(
       el('div', { className: 'card-meta-row' }, [
         el('div', { className: 'tag-group' }, [
@@ -2754,7 +2907,7 @@
     ]);
     card.appendChild(promptArea);
 
-    if (q.type === 'group' || q.type === 'conj_choice') {
+    if (q.type === 'group' || q.type === 'conj_choice' || q.type === 'desire_choice') {
       const grid = el('div', { className: 'choices-grid' });
       q.choices.forEach((choice, idx) => {
         let cls = 'choice-btn verb-choice-btn';
@@ -2787,12 +2940,15 @@
       });
       card.appendChild(grid);
     } else {
-      // 유형 B: 직접 입력
+      // 유형 B / C: 직접 입력
       if (!answered) {
         const inp = el('input', {
           type: 'text',
           className: 'text-input',
-          placeholder: '히라가나 또는 한글 발음으로 입력 (예: たべた / 타베타)',
+          placeholder:
+            q.type === 'desire_input'
+              ? '히라가나 또는 한글 발음 입력 (예: たべたかった / 타베타캇타)'
+              : '히라가나 또는 한글 발음으로 입력 (예: たべた / 타베타)',
           value: inputDraft || '',
           onInput: (e) => handlers.onInputDraft(e.target.value),
         });
@@ -2872,15 +3028,19 @@
         fb.appendChild(rev);
       }
 
-      // 4대 활용 미니 정리표
-      fb.appendChild(
-        el('div', { className: 'verb-forms-grid is-compact', style: 'margin-top: 12px;' }, [
-          renderVerbFormCell(verb, 'dict', '기본형', '', showKanji, handlers.onSpeak),
-          renderVerbFormCell(verb, 'masu', '〜ます', '', showKanji, handlers.onSpeak),
-          renderVerbFormCell(verb, 'nai', '〜ない', '', showKanji, handlers.onSpeak),
-          renderVerbFormCell(verb, 'ta', '〜た', '', showKanji, handlers.onSpeak),
-        ])
-      );
+      // 희망형 퀴즈면 희망 표현 전체표, 그 외엔 4대 기본 활용 미니 정리표
+      if (q.type === 'desire_choice' || q.type === 'desire_input') {
+        fb.appendChild(renderVerbDesireBlock(verb, showKanji, handlers.onSpeak));
+      } else {
+        fb.appendChild(
+          el('div', { className: 'verb-forms-grid is-compact', style: 'margin-top: 12px;' }, [
+            renderVerbFormCell(verb, 'dict', '기본형', '', showKanji, handlers.onSpeak),
+            renderVerbFormCell(verb, 'masu', '〜ます', '', showKanji, handlers.onSpeak),
+            renderVerbFormCell(verb, 'nai', '〜ない', '', showKanji, handlers.onSpeak),
+            renderVerbFormCell(verb, 'ta', '〜た', '', showKanji, handlers.onSpeak),
+          ])
+        );
+      }
 
       // 예문 박스
       fb.appendChild(

@@ -116,6 +116,8 @@
     verbSubTab: 'cards',
     verbGroupFilter: 'all',
     verbSearch: '',
+    verbTableMode: 'basic',
+    verbExpandedDesireIds: {},
     verbCardIndex: 0,
     verbCardFlipped: false,
     verbQuizType: 'mix',
@@ -694,6 +696,8 @@
         filteredVerbs,
         allVerbsCount: verbsMod.VERBS.length,
         search: appState.verbSearch,
+        tableMode: appState.verbTableMode,
+        expandedDesireIds: appState.verbExpandedDesireIds,
         masteredSet: new Set(vp.masteredIds || []),
         showKanji: Boolean(vp.showKanji),
         cardIndex: appState.verbCardIndex,
@@ -737,6 +741,14 @@
             inp.focus();
             inp.setSelectionRange(val.length, val.length);
           }
+        },
+        onChangeTableMode: (mode) => {
+          appState.verbTableMode = mode;
+          renderVerbs();
+        },
+        onToggleRowDesire: (verbId) => {
+          appState.verbExpandedDesireIds[verbId] = !appState.verbExpandedDesireIds[verbId];
+          renderVerbs();
         },
         onFlipCard: () => {
           appState.verbCardFlipped = !appState.verbCardFlipped;
@@ -1418,7 +1430,7 @@
         if (appState.verbSubTab === 'quiz' && !appState.verbSessionComplete) {
           const vq = appState.verbQuestions[appState.verbQuizIndex];
           if (!vq) return;
-          if (e.key >= '1' && e.key <= '4' && !appState.verbAnswered && (vq.type === 'group' || vq.type === 'conj_choice')) {
+          if (e.key >= '1' && e.key <= '4' && !appState.verbAnswered && (vq.type === 'group' || vq.type === 'conj_choice' || vq.type === 'desire_choice')) {
             const idx = Number(e.key) - 1;
             if (vq.choices[idx]) {
               e.preventDefault();
