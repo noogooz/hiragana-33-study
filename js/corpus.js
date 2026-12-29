@@ -2007,7 +2007,7 @@
         { jp: 'か', readingKo: '카', meaningKo: '(의문)', pos: '조사', particleNote: '' },
       ],
       distractorsReading: ['스미마센 코레 하 난 데스 카', '수미마젠 고레 와 난 데스 가', '스미마센 코레 와 남 테스 카'],
-      distractorsMeaning: ['실례합니다, 가게 지금 쉬는 날인가요?', '안녕하세요, 지금 식사 중이세요?', '감기인가요? 몸조리 잘하세요'],
+      distractorsMeaning: ['실례합니다, 가게 지금 쉬는 날인가요?', '안녕하세요, 지금 식사 시간이에요?', '감기인가요? 몸조리 잘하세요'],
     },
     {
       id: 'adv-02',
@@ -2056,7 +2056,7 @@
         { jp: 'おだいじに', readingKo: '오다이지니', meaningKo: '몸조리 잘하세요', pos: '표현', particleNote: '' },
       ],
       distractorsReading: ['가세 데스 카 오타이지니', '카세 데스 카 오다이시니', '카제 테스 가 아다이지니'],
-      distractorsMeaning: ['여기는 바람도 선선해요', '안녕하세요, 오늘 밤은 선선하네요', '잘 자, 오늘 밤은 일찍 자네!'],
+      distractorsMeaning: ['여기는 바람도 선선해요', '안녕하세요, 오늘 밤은 선선하네요', '잘 자, 오늘 밤은 좀 이르네!'],
     },
     {
       id: 'adv-04',
@@ -2071,7 +2071,7 @@
         { text: '와', isParticleHa: true, label: '조사 は→와' },
         { text: ' 야스미 데스', isParticleHa: false },
       ],
-      meaningKo: '오전은 일하고 오후는 쉬어요',
+      meaningKo: '오전은 일이고 오후는 휴무예요',
       toneTag: '존댓말',
       situationTag: '안부',
       nuanceNote: '대조를 나타낼 때 は(~은/는)를 두 번 써서 오전·오후를 자연스럽게 대비해요.',
@@ -2115,7 +2115,7 @@
         { jp: 'します', readingKo: '시마스', meaningKo: '합니다, 할게요', pos: '표현', particleNote: '' },
       ],
       distractorsReading: ['콘야 하 민나 데 오스시 니 시마스', '곤야 와 미나 테 오수시 니 지마스', '콘야 와 민나 데 오지시 미 시마스'],
-      distractorsMeaning: ['오늘 밤은 전골로 할게요', '안녕하세요, 지금 식사 중이세요?', '안녕하세요, 오늘 밤은 선선하네요'],
+      distractorsMeaning: ['오늘 밤은 전골로 할게요', '안녕하세요, 지금 식사 시간이에요?', '안녕하세요, 오늘 밤은 선선하네요'],
     },
     {
       id: 'adv-06',
@@ -2141,7 +2141,7 @@
         { jp: 'します', readingKo: '시마스', meaningKo: '합니다, 할게요', pos: '표현', particleNote: '' },
       ],
       distractorsReading: ['콘야 하 나베 니 시마스', '콘야 와 나헤 니 시마스', '곤야 와 나데 미 시마스'],
-      distractorsMeaning: ['오늘 밤은 다 같이 초밥으로 할게요', '잘 자, 오늘 밤은 일찍 자네!', '오전은 일하고 오후는 쉬어요'],
+      distractorsMeaning: ['오늘 밤은 다 같이 초밥으로 할게요', '잘 자, 오늘 밤은 좀 이르네!', '오전은 일이고 오후는 휴무예요'],
     },
     {
       id: 'adv-07',
@@ -2222,7 +2222,7 @@
         { jp: 'です', readingKo: '데스', meaningKo: '~입니다', pos: '표현', particleNote: '' },
       ],
       distractorsReading: ['센세이 하 이마 오시고토 데스', '젠세이 와 이마 오지고도 데스', '센제이 와 이마 아시고토 테스'],
-      distractorsMeaning: ['어머니는 지금 가게에 계세요', '오전은 일하고 오후는 쉬어요', '시간에 맞출 수 있을까요? 아직 일러요'],
+      distractorsMeaning: ['어머니는 지금 가게에 계세요', '오전은 일이고 오후는 휴무예요', '시간에 맞출 수 있을까요? 아직 일러요'],
     },
     {
       id: 'adv-10',
@@ -2235,10 +2235,10 @@
         { text: '와', isParticleHa: true, label: '조사 は→와' },
         { text: ' 하야이 나', isParticleHa: false },
       ],
-      meaningKo: '잘 자, 오늘 밤은 일찍 자네!',
+      meaningKo: '잘 자, 오늘 밤은 좀 이르네!',
       toneTag: '반말/친한 형·친구',
       situationTag: '밤 인사',
-      nuanceNote: '끝의 な는 다정하게 혼잣말하듯 얹는 감탄 어미예요. 조사 は(와)와 はやい(하야이) 대비!',
+      nuanceNote: 'はやい(이르다)만으로도 밤 인사 뒤라 "일찍 자네!" 뉘앙스가 통해요. 끝의 な는 다정한 감탄 어미예요.',
       acceptedTranscripts: ['おやすみこんやははやいな', 'お休み今夜は早いな'],
       tokens: [
         { jp: 'おやすみ', readingKo: '오야스미', meaningKo: '잘 자', pos: '표현', particleNote: '' },
@@ -2261,10 +2261,10 @@
         { text: '와', isParticleHa: true, label: '조사 は→와' },
         { text: ' 이마 고한 데스 카', isParticleHa: false },
       ],
-      meaningKo: '안녕하세요, 지금 식사 중이세요?',
+      meaningKo: '안녕하세요, 지금 식사 시간이에요?',
       toneTag: '존댓말',
       situationTag: '저녁 인사',
-      nuanceNote: 'こんばんは의 は는 "와", ごはん의 は는 "하"! 저녁에 안부 물을 때 자연스러워요.',
+      nuanceNote: 'こんばんは의 は는 "와", ごはん의 は는 "하"! 명사+ですか로 "지금 식사 시간이에요?"처럼 짧게 물을 수 있고, "밥 먹고 있어요?"는 "いま ごはん を たべて います か"라고 해요.',
       acceptedTranscripts: ['こんばんは いま ごはん です か', 'こんばんは今ご飯ですか', '今晩は今ご飯ですか'],
       tokens: [
         { jp: 'こんばんは', readingKo: '콘반와', meaningKo: '안녕하세요 (저녁)', pos: '표현', particleNote: '끝 글자 は는 조사로 "와" 발음' },
@@ -2302,7 +2302,7 @@
         { jp: 'です', readingKo: '데스', meaningKo: '~네요/입니다', pos: '표현', particleNote: '' },
       ],
       distractorsReading: ['콘반하 콘야 하 스즈시이 데스', '콘반와 곤야 와 수스시이 데스', '콘반와 콘야 하 스지시이 테스'],
-      distractorsMeaning: ['한국은 지금 선선해요', '여기는 바람도 선선해요', '안녕하세요, 지금 식사 중이세요?'],
+      distractorsMeaning: ['한국은 지금 선선해요', '여기는 바람도 선선해요', '안녕하세요, 지금 식사 시간이에요?'],
     },
     {
       id: 'adv-13',
@@ -2324,7 +2324,7 @@
         { jp: 'です', readingKo: '데스', meaningKo: '~입니다', pos: '표현', particleNote: '' },
       ],
       distractorsReading: ['마니아미마스 카 마타 하야이 데스', '나니아이마스 가 마다 와야이 데스', '마니아이마스 카 마다 바야이 데스'],
-      distractorsMeaning: ['경기는 몇 시인가요? 오후예요', '오전은 일하고 오후는 쉬어요', '선생님은 지금 업무 중이세요'],
+      distractorsMeaning: ['경기는 몇 시인가요? 오후예요', '오전은 일이고 오후는 휴무예요', '선생님은 지금 업무 중이세요'],
     },
     {
       id: 'adv-14',
@@ -2458,7 +2458,7 @@
         { jp: 'です', readingKo: '데스', meaningKo: '~입니다', pos: '표현', particleNote: '' },
       ],
       distractorsReading: ['시아이 하 난지 데스 카 고고 데스', '지아이 와 난시 데스 카 코코 데스', '시아이 와 난지 테스 가 고고 테스'],
-      distractorsMeaning: ['오전은 일하고 오후는 쉬어요', '시간에 맞출 수 있을까요? 아직 일러요', '실례합니다, 이것은 무엇인가요?'],
+      distractorsMeaning: ['오전은 일이고 오후는 휴무예요', '시간에 맞출 수 있을까요? 아직 일러요', '실례합니다, 이것은 무엇인가요?'],
     },
     {
       id: 'adv-19',
@@ -2503,7 +2503,7 @@
         { jp: 'します', readingKo: '시마스', meaningKo: '할게요', pos: '표현', particleNote: '' },
       ],
       distractorsReading: ['스이마센 오수지 도 오미스 니 시마스', '스미마센 오스시 토 오니즈 미 지마스', '수이마젠 오스시 토 오미즈 니 시마스'],
-      distractorsMeaning: ['오늘 밤은 다 같이 초밥으로 할게요', '저기요, 지금 몇 시인가요?', '이따가 다 같이 밥 먹기로 할게요'],
+      distractorsMeaning: ['오늘 밤은 다 같이 초밥으로 할게요', '저기요, 지금 몇 시인가요?', '이따가 다 같이 식사로 할게요'],
     },
     {
       id: 'adv-21',
@@ -2525,7 +2525,7 @@
         { jp: 'あいます', readingKo: '아이마스', meaningKo: '만납니다', pos: '표현', particleNote: '' },
       ],
       distractorsReading: ['나이한 오나시 시칸 니 아이마스', '마이반 아나지 지간 미 아이마스', '마이반 오나지 지칸 니 아미마스'],
-      distractorsMeaning: ['매일 밤 일본어로 이야기해요', '이따가 다 같이 밥 먹기로 할게요', '경기는 다 같이 볼게요'],
+      distractorsMeaning: ['매일 밤 일본어로 이야기해요', '이따가 다 같이 식사로 할게요', '경기는 다 같이 볼게요'],
     },
     {
       id: 'adv-22',
@@ -2600,7 +2600,7 @@
         { jp: 'いません', readingKo: '이마센', meaningKo: '없습니다', pos: '표현', particleNote: '' },
       ],
       distractorsReading: ['카레 하 이마 코코 니 이마센', '가레 와 이마 고고 니 이마젠', '카네 와 이나 코코 미 이마센'],
-      distractorsMeaning: ['선생님은 지금 여기에 안 계세요', '그는 정말로 좋은 사람이에요', '형은 일본에서 일해요'],
+      distractorsMeaning: ['선생님은 지금 여기에 안 계세요', '그는 정말로 좋은 사람이에요', '형은 일본에서 근무 중이에요'],
     },
     {
       id: 'adv-25',
@@ -2609,7 +2609,7 @@
       jpCompact: 'みんなもばんごはんにいく',
       readingKo: '민나 모 반고한 니 이쿠',
       readingParts: [{ text: '민나 모 반고한 니 이쿠', isParticleHa: false }],
-      meaningKo: '다들도 저녁 먹으러 갈래?',
+      meaningKo: '다들 저녁 먹으러 갈래?',
       toneTag: '반말/친한 형·친구',
       situationTag: '밥 약속',
       nuanceNote: '끝을 살짝 올리면 단톡방에서 편하게 던지는 저녁 초대 멘트가 돼요.',
@@ -2622,7 +2622,7 @@
         { jp: 'いく', readingKo: '이쿠', meaningKo: '갈래?', pos: '표현', particleNote: '' },
       ],
       distractorsReading: ['민나 모 반고완 니 이쿠', '미나 무 한고한 미 이구', '닌나 모 반코한 니 이쿠'],
-      distractorsMeaning: ['이따가 다 같이 밥 먹기로 할게요', '오늘 밤은 다 같이 초밥으로 할게요', '어머니랑 가게에 가'],
+      distractorsMeaning: ['이따가 다 같이 식사로 할게요', '오늘 밤은 다 같이 초밥으로 할게요', '어머니랑 가게에 가'],
     },
     {
       id: 'adv-26',
@@ -2631,7 +2631,7 @@
       jpCompact: 'あとでみんなでごはんにします',
       readingKo: '아토데 민나 데 고한 니 시마스',
       readingParts: [{ text: '아토데 민나 데 고한 니 시마스', isParticleHa: false }],
-      meaningKo: '이따가 다 같이 밥 먹기로 할게요',
+      meaningKo: '이따가 다 같이 식사로 할게요',
       toneTag: '존댓말',
       situationTag: '밥 약속',
       nuanceNote: 'ごはん에 に します를 붙이면 "식사하는 걸로 정할게요"라는 자연스러운 계획 표현이 돼요.',
@@ -2645,7 +2645,7 @@
         { jp: 'します', readingKo: '시마스', meaningKo: '할게요', pos: '표현', particleNote: '' },
       ],
       distractorsReading: ['아토데 민나 데 고완 니 시마스', '아도테 미나 데 코한 미 지마스', '아토데 닌나 데 고한 니 시나스'],
-      distractorsMeaning: ['다들도 저녁 먹으러 갈래?', '저기요, 초밥이랑 물로 할게요', '잠깐 쉴게요, 이따가 이야기할게요'],
+      distractorsMeaning: ['다들 저녁 먹으러 갈래?', '저기요, 초밥이랑 물로 할게요', '잠깐 쉴게요, 이따가 이야기할게요'],
     },
     {
       id: 'adv-27',
@@ -2839,7 +2839,7 @@
         { jp: 'か', readingKo: '카', meaningKo: '(의문)', pos: '조사', particleNote: '' },
       ],
       distractorsReading: ['니혼 헤 이쿠 지칸 하 마다 데스 카', '니혼 에 이구 시칸 와 마타 데스 가', '미혼 에 이쿠 지간 와 마다 테스 카'],
-      distractorsMeaning: ['형은 일본에서 일해요', '시간에 맞출 수 있을까요? 아직 일러요', '말투가 아직 조금 이상한가요?'],
+      distractorsMeaning: ['형은 일본에서 근무 중이에요', '시간에 맞출 수 있을까요? 아직 일러요', '말투가 아직 조금 이상한가요?'],
     },
     {
       id: 'adv-34',
@@ -2852,10 +2852,10 @@
         { text: '와', isParticleHa: true, label: '조사 は→와' },
         { text: ' 니혼 데 오시고토 데스', isParticleHa: false },
       ],
-      meaningKo: '형은 일본에서 일해요',
+      meaningKo: '형은 일본에서 근무 중이에요',
       toneTag: '존댓말',
       situationTag: '일상 대화',
-      nuanceNote: '남에게 내 형/오빠를 소개할 때 あに를 써요. 동작 장소 뒤には で(~에서)!',
+      nuanceNote: '일본어에선 "にほん で おしごと です"처럼 명사+です로 "일본에서 근무(업무)예요"를 자연스럽게 말해요. 동사로는 "にほん で はたらいて います"를 써요.',
       acceptedTranscripts: ['あにはにほんでおしごとです', '兄は日本でお仕事です'],
       tokens: [
         { jp: 'あに', readingKo: '아니', meaningKo: '형, 오빠 (내 가족)', pos: '명사', particleNote: '' },
@@ -2892,7 +2892,7 @@
         { jp: 'いく', readingKo: '이쿠', meaningKo: '가다', pos: '표현', particleNote: '' },
       ],
       distractorsReading: ['와와 토 오미세 헤 이쿠', '하하 도 오미제 에 이구', '바바 토 아미세 에 이쿠'],
-      distractorsMeaning: ['어머니는 지금 가게에 계세요', '다들도 저녁 먹으러 갈래?', '형은 일본에서 일해요'],
+      distractorsMeaning: ['어머니는 지금 가게에 계세요', '다들 저녁 먹으러 갈래?', '형은 일본에서 근무 중이에요'],
     },
     {
       id: 'adv-36',
@@ -2918,7 +2918,7 @@
         { jp: 'します', readingKo: '시마스', meaningKo: '할게요', pos: '표현', particleNote: '' },
       ],
       distractorsReading: ['오시고토 하 고젠 니 시마스', '오지고도 와 코센 미 지마스', '아시고토 와 고젠 니 시나스'],
-      distractorsMeaning: ['오전은 일하고 오후는 쉬어요', '형은 일본에서 일해요', '잠깐 쉴게요, 이따가 이야기할게요'],
+      distractorsMeaning: ['오전은 일이고 오후는 휴무예요', '형은 일본에서 근무 중이에요', '잠깐 쉴게요, 이따가 이야기할게요'],
     },
     {
       id: 'adv-37',
@@ -2939,7 +2939,7 @@
         { jp: 'はなします', readingKo: '하나시마스', meaningKo: '이야기합니다', pos: '표현', particleNote: '단어 속 は는 "하"로 발음' },
       ],
       distractorsReading: ['스코시 야스미마스 아토데 와나시마스', '수코지 하스미마스 아도테 하나시마스', '스고시 야스니마스 아토데 하나지마스'],
-      distractorsMeaning: ['일은 오전에 할게요', '이따가 다 같이 밥 먹기로 할게요', '매일 밤 일본어로 이야기해요'],
+      distractorsMeaning: ['일은 오전에 할게요', '이따가 다 같이 식사로 할게요', '매일 밤 일본어로 이야기해요'],
     },
     {
       id: 'adv-38',
@@ -2996,7 +2996,7 @@
         { jp: 'みます', readingKo: '미마스', meaningKo: '봅니다, 볼게요', pos: '표현', particleNote: '' },
       ],
       distractorsReading: ['시아이 하 민나 데 미마스', '지아이 와 미나 테 니마스', '시아이 와 닌나 데 미나스'],
-      distractorsMeaning: ['경기는 몇 시인가요? 오후예요', '매일 밤 같은 시간에 만나요', '이따가 다 같이 밥 먹기로 할게요'],
+      distractorsMeaning: ['경기는 몇 시인가요? 오후예요', '매일 밤 같은 시간에 만나요', '이따가 다 같이 식사로 할게요'],
     },
     {
       id: 'adv-40',
@@ -3533,7 +3533,7 @@
         { jp: 'です', readingKo: '데스', meaningKo: '~입니다', pos: '표현', particleNote: '' },
       ],
       distractorsReading: ['시켄 하 고고 데스', '시겐 와 코코 데스', '지켄 와 고고 테스'],
-      distractorsMeaning: ['이것뿐이에요', '경기는 몇 시인가요? 오후예요', '오전은 일하고 오후는 쉬어요'],
+      distractorsMeaning: ['이것뿐이에요', '경기는 몇 시인가요? 오후예요', '오전은 일이고 오후는 휴무예요'],
     },
     // --- さ ---
     {
@@ -3690,7 +3690,7 @@
         { jp: 'です', readingKo: '데스', meaningKo: '~입니다', pos: '표현', particleNote: '' },
       ],
       distractorsReading: ['아시타 하 야스미 데스', '아시다 와 하스미 데스', '아지타 와 야수미 테스'],
-      distractorsMeaning: ['내일도 만나요', '다녀왔습니다', '오전은 일하고 오후는 쉬어요'],
+      distractorsMeaning: ['내일도 만나요', '다녀왔습니다', '오전은 일이고 오후는 휴무예요'],
     },
     // --- ち ---
     {
@@ -3758,7 +3758,7 @@
         { jp: 'か', readingKo: '카', meaningKo: '(의문)', pos: '조사', particleNote: '' },
       ],
       distractorsReading: ['콘니치하 이마 히마 데스 카', '콘니치와 이마 비마 데스 가', '곤니지와 이나 히마 테스 카'],
-      distractorsMeaning: ['매일 일본어로 이야기해요', '안녕하세요, 지금 식사 중이세요?', '지금은 한가해요'],
+      distractorsMeaning: ['매일 일본어로 이야기해요', '안녕하세요, 지금 식사 시간이에요?', '지금은 한가해요'],
     },
     // --- つ ---
     {
@@ -4088,7 +4088,7 @@
         { jp: 'か', readingKo: '카', meaningKo: '(의문)', pos: '조사', particleNote: '' },
       ],
       distractorsReading: ['오미스 모미마스 카', '오미즈 누미마스 가', '오니즈 노니마스 카'],
-      distractorsMeaning: ['이 가게 맛있어요', '마셔요 / 마실게요', '안녕하세요, 지금 식사 중이세요?'],
+      distractorsMeaning: ['이 가게 맛있어요', '마셔요 / 마실게요', '안녕하세요, 지금 식사 시간이에요?'],
     },
     // --- ふ ---
     {
@@ -4290,7 +4290,7 @@
         { jp: 'か', readingKo: '카', meaningKo: '(의문)', pos: '조사', particleNote: '' },
       ],
       distractorsReading: ['콘야 하 아메 데스 카', '곤야 와 아네 데스 카', '콘야 와 아메 테스 가'],
-      distractorsMeaning: ['이것은 안 돼요', '오늘 밤은 선선하네요', '안녕하세요, 지금 식사 중이세요?'],
+      distractorsMeaning: ['이것은 안 돼요', '오늘 밤은 선선하네요', '안녕하세요, 지금 식사 시간이에요?'],
     },
     // --- ゆ ---
     {
@@ -4577,7 +4577,7 @@
         { jp: 'か', readingKo: '카', meaningKo: '(의문)', pos: '조사', particleNote: '' },
       ],
       distractorsReading: ['이마 오히로 데스 카 난 니 시마스 카', '이나 오비루 테스 가 나니 미 지마스 카', '이마 오히루 데스 카 마니 니 시마스 카'],
-      distractorsMeaning: ['점심 식사로 할게요', '안녕하세요, 지금 식사 중이세요?', '무엇으로 하시겠어요?'],
+      distractorsMeaning: ['점심 식사로 할게요', '안녕하세요, 지금 식사 시간이에요?', '무엇으로 하시겠어요?'],
     },
     // --- ろ ---
     {
@@ -5017,7 +5017,7 @@
         { jp: 'います', readingKo: '이마스', meaningKo: '있습니다', pos: '표현', particleNote: '' },
       ],
       distractorsReading: ['카조쿠 하 니혼 니 이마스', '카소쿠 와 니혼 니 이마스', '가조쿠 와 미혼 미 이마스'],
-      distractorsMeaning: ['오늘 밤은 가족과 식사해요', '일본에 가', '어머니는 지금 가게에 계세요'],
+      distractorsMeaning: ['오늘 밤은 가족이랑 식사예요', '일본에 가', '어머니는 지금 가게에 계세요'],
     },
     {
       id: 'ext-u-78',
@@ -5030,7 +5030,7 @@
         { text: '와', isParticleHa: true, label: '조사 は→와' },
         { text: ' 카조쿠 데 고한 데스', isParticleHa: false },
       ],
-      meaningKo: '오늘 밤은 가족과 식사해요',
+      meaningKo: '오늘 밤은 가족이랑 식사예요',
       toneTag: '존댓말',
       situationTag: '밥 약속',
       nuanceNote: '조사 は는 "와", 단어 속 ごはん의 は는 "한"! 저녁 약속 거절·안부로 딱 맞아요.',
@@ -12191,55 +12191,22 @@
     {
       "id": "ext-r-105",
       "level": "advanced",
-      "jp": "せんせい に しつもん を ききます",
-      "jpCompact": "せんせいにしつもんをききます",
-      "readingKo": "센세이 니 시츠몬 오 키키마스",
+      "jp": "せんせい に しつもん します",
+      "jpCompact": "せんせいにしつもんします",
+      "readingKo": "센세이 니 시츠몬 시마스",
       "readingParts": [
         {
-          "text": "센세이",
-          "isParticleHa": false
-        },
-        {
-          "text": " ",
-          "isParticleHa": false
-        },
-        {
-          "text": "니",
-          "isParticleHa": false
-        },
-        {
-          "text": " ",
-          "isParticleHa": false
-        },
-        {
-          "text": "시츠몬",
-          "isParticleHa": false
-        },
-        {
-          "text": " ",
-          "isParticleHa": false
-        },
-        {
-          "text": "오",
-          "isParticleHa": true,
-          "label": "조사 を→오"
-        },
-        {
-          "text": " ",
-          "isParticleHa": false
-        },
-        {
-          "text": "키키마스",
+          "text": "센세이 니 시츠몬 시마스",
           "isParticleHa": false
         }
       ],
-      "meaningKo": "선생님께 질문을 여쭤봐요",
+      "meaningKo": "선생님께 질문해요",
       "toneTag": "존댓말",
       "situationTag": "일상 대화",
-      "nuanceNote": "질문할 대상 뒤에는 조사 に를 써요.",
+      "nuanceNote": "일본어에서는 \"しつもん を ききます\"보다 \"しつもん します(질문합니다)\"가 훨씬 자연스러워요.",
       "acceptedTranscripts": [
-        "せんせいにしつもんをききます",
-        "先生に質問を聞きます"
+        "せんせいにしつもんします",
+        "先生に質問します"
       ],
       "tokens": [
         {
@@ -12264,24 +12231,17 @@
           "particleNote": ""
         },
         {
-          "jp": "を",
-          "readingKo": "오",
-          "meaningKo": "~을/를",
-          "pos": "조사",
-          "particleNote": "조사 を는 \"오\"로 발음"
-        },
-        {
-          "jp": "ききます",
-          "readingKo": "키키마스",
-          "meaningKo": "묻습니다, 듣습니다",
+          "jp": "します",
+          "readingKo": "시마스",
+          "meaningKo": "합니다",
           "pos": "표현",
           "particleNote": ""
         }
       ],
       "distractorsReading": [
-        "센세이 니 시츠몬 워 키키마스",
-        "센세에 니 시츠몬 오 키키마스",
-        "센세이 니 시츠몬 오 키키마즈"
+        "센세에 니 시츠몬 시마스",
+        "센세이 니 시즈몬 시마스",
+        "센세이 니 시츠몬 시마즈"
       ],
       "distractorsMeaning": [
         "정말로 고마워",
@@ -13644,6 +13604,305 @@
         "아쉽네요 / 유감이에요",
         "비행기",
         "시계"
+      ]
+    },
+    {
+      "id": "ext-r-121",
+      "level": "intermediate",
+      "jp": "いま ごはん を たべて います か",
+      "jpCompact": "いまごはんをたべていますか",
+      "readingKo": "이마 고한 오 타베테 이마스 카",
+      "readingParts": [
+        { "text": "이마 고한 ", "isParticleHa": false },
+        { "text": "오", "isParticleHa": true, "label": "조사 を→오" },
+        { "text": " 타베테 이마스 카", "isParticleHa": false }
+      ],
+      "meaningKo": "지금 밥 먹고 있어요?",
+      "toneTag": "존댓말",
+      "situationTag": "안부",
+      "nuanceNote": "진행형(~하고 있어요)은 \"〜て います\"를 써요! \"たべて です か\"는 틀린 표현이고 \"たべて います か\"가 자연스러워요.",
+      "acceptedTranscripts": [
+        "いまごはんをたべていますか",
+        "今ご飯を食べていますか",
+        "いまごはんたべていますか"
+      ],
+      "tokens": [
+        { "jp": "いま", "readingKo": "이마", "meaningKo": "지금", "pos": "명사", "particleNote": "" },
+        { "jp": "ごはん", "readingKo": "고한", "meaningKo": "밥", "pos": "명사", "particleNote": "단어 속 は는 \"하\"로 발음" },
+        { "jp": "を", "readingKo": "오", "meaningKo": "~을/를", "pos": "조사", "particleNote": "조사 を는 \"오\"로 발음" },
+        { "jp": "たべて", "readingKo": "타베테", "meaningKo": "먹고", "pos": "표현", "particleNote": "" },
+        { "jp": "います", "readingKo": "이마스", "meaningKo": "있습니다 (~는 중이에요)", "pos": "표현", "particleNote": "" },
+        { "jp": "か", "readingKo": "카", "meaningKo": "(의문)", "pos": "조사", "particleNote": "" }
+      ],
+      "distractorsReading": [
+        "이마 고완 오 타베테 이마스 카",
+        "이마 고한 워 타베테 이마스 카",
+        "이마 고한 오 타베데 이마즈 카"
+      ],
+      "distractorsMeaning": [
+        "지금 밥 먹는 중이에요",
+        "지금 뭐 하고 있어요?",
+        "아침밥 먹었어요?"
+      ]
+    },
+    {
+      "id": "ext-r-122",
+      "level": "intermediate",
+      "jp": "いま ごはん を たべて います",
+      "jpCompact": "いまごはんをたべています",
+      "readingKo": "이마 고한 오 타베테 이마스",
+      "readingParts": [
+        { "text": "이마 고한 ", "isParticleHa": false },
+        { "text": "오", "isParticleHa": true, "label": "조사 を→오" },
+        { "text": " 타베테 이마스", "isParticleHa": false }
+      ],
+      "meaningKo": "지금 밥 먹는 중이에요",
+      "toneTag": "존댓말",
+      "situationTag": "안부",
+      "nuanceNote": "지금 막 하고 있는 동작은 동사 て형 + います! 반말 회화에선 \"たべてる\"로 줄여 말해요.",
+      "acceptedTranscripts": [
+        "いまごはんをたべています",
+        "今ご飯を食べています",
+        "いまごはんたべています"
+      ],
+      "tokens": [
+        { "jp": "いま", "readingKo": "이마", "meaningKo": "지금", "pos": "명사", "particleNote": "" },
+        { "jp": "ごはん", "readingKo": "고한", "meaningKo": "밥", "pos": "명사", "particleNote": "단어 속 は는 \"하\"로 발음" },
+        { "jp": "を", "readingKo": "오", "meaningKo": "~을/를", "pos": "조사", "particleNote": "조사 を는 \"오\"로 발음" },
+        { "jp": "たべて", "readingKo": "타베테", "meaningKo": "먹고", "pos": "표현", "particleNote": "" },
+        { "jp": "います", "readingKo": "이마스", "meaningKo": "있습니다 (~는 중이에요)", "pos": "표현", "particleNote": "" }
+      ],
+      "distractorsReading": [
+        "이마 고한 워 타베테 이마스",
+        "이마 고완 오 타베테 이마스",
+        "이마 고한 오 다베테 이마즈"
+      ],
+      "distractorsMeaning": [
+        "지금 책 읽고 있어요",
+        "지금 집에서 쉬고 있어요",
+        "많이 먹었어요"
+      ]
+    },
+    {
+      "id": "ext-r-123",
+      "level": "intermediate",
+      "jp": "いま なに を して います か",
+      "jpCompact": "いまなにをしていますか",
+      "readingKo": "이마 나니 오 시테 이마스 카",
+      "readingParts": [
+        { "text": "이마 나니 ", "isParticleHa": false },
+        { "text": "오", "isParticleHa": true, "label": "조사 を→오" },
+        { "text": " 시테 이마스 카", "isParticleHa": false }
+      ],
+      "meaningKo": "지금 뭐 하고 있어요?",
+      "toneTag": "존댓말",
+      "situationTag": "안부",
+      "nuanceNote": "카톡·전화 안부 1순위! する의 て형 して + います か예요.",
+      "acceptedTranscripts": [
+        "いまなにをしていますか",
+        "今何をしていますか",
+        "いまなにしてますか"
+      ],
+      "tokens": [
+        { "jp": "いま", "readingKo": "이마", "meaningKo": "지금", "pos": "명사", "particleNote": "" },
+        { "jp": "なに", "readingKo": "나니", "meaningKo": "무엇, 뭐", "pos": "명사", "particleNote": "" },
+        { "jp": "を", "readingKo": "오", "meaningKo": "~을/를", "pos": "조사", "particleNote": "조사 を는 \"오\"로 발음" },
+        { "jp": "して", "readingKo": "시테", "meaningKo": "하고", "pos": "표현", "particleNote": "" },
+        { "jp": "います", "readingKo": "이마스", "meaningKo": "있습니다", "pos": "표현", "particleNote": "" },
+        { "jp": "か", "readingKo": "카", "meaningKo": "(의문)", "pos": "조사", "particleNote": "" }
+      ],
+      "distractorsReading": [
+        "이마 나니 워 시테 이마스 카",
+        "이마 난 오 시테 이마스 카",
+        "이마 나니 오 지테 이마즈 카"
+      ],
+      "distractorsMeaning": [
+        "지금 밥 먹고 있어요?",
+        "지금 몇 시인가요?",
+        "지금 음악 듣고 있어요"
+      ]
+    },
+    {
+      "id": "ext-r-124",
+      "level": "intermediate",
+      "jp": "いま ほん を よんで います",
+      "jpCompact": "いまほんをよんでいます",
+      "readingKo": "이마 혼 오 욘데 이마스",
+      "readingParts": [
+        { "text": "이마 혼 ", "isParticleHa": false },
+        { "text": "오", "isParticleHa": true, "label": "조사 を→오" },
+        { "text": " 욘데 이마스", "isParticleHa": false }
+      ],
+      "meaningKo": "지금 책 읽고 있어요",
+      "toneTag": "존댓말",
+      "situationTag": "취미/여가",
+      "nuanceNote": "よむ(읽다)의 て형 よんで + います로 \"읽고 있어요\"가 돼요.",
+      "acceptedTranscripts": [
+        "いまほんをよんでいます",
+        "今本を読んでいます"
+      ],
+      "tokens": [
+        { "jp": "いま", "readingKo": "이마", "meaningKo": "지금", "pos": "명사", "particleNote": "" },
+        { "jp": "ほん", "readingKo": "혼", "meaningKo": "책", "pos": "명사", "particleNote": "" },
+        { "jp": "を", "readingKo": "오", "meaningKo": "~을/를", "pos": "조사", "particleNote": "조사 を는 \"오\"로 발음" },
+        { "jp": "よんで", "readingKo": "욘데", "meaningKo": "읽고", "pos": "표현", "particleNote": "" },
+        { "jp": "います", "readingKo": "이마스", "meaningKo": "있습니다", "pos": "표현", "particleNote": "" }
+      ],
+      "distractorsReading": [
+        "이마 혼 워 욘데 이마스",
+        "이마 혼 오 요테 이마스",
+        "이마 폰 오 욘테 이마즈"
+      ],
+      "distractorsMeaning": [
+        "지금 음악 듣고 있어요",
+        "매일 만화를 읽어요",
+        "지금 방 청소하고 있어요"
+      ]
+    },
+    {
+      "id": "ext-r-125",
+      "level": "intermediate",
+      "jp": "いま おんがく を きいて います",
+      "jpCompact": "いまおんがくをきいています",
+      "readingKo": "이마 온가쿠 오 키이테 이마스",
+      "readingParts": [
+        { "text": "이마 온가쿠 ", "isParticleHa": false },
+        { "text": "오", "isParticleHa": true, "label": "조사 を→오" },
+        { "text": " 키이테 이마스", "isParticleHa": false }
+      ],
+      "meaningKo": "지금 음악 듣고 있어요",
+      "toneTag": "존댓말",
+      "situationTag": "취미/여가",
+      "nuanceNote": "きく(듣다)의 て형 きいて + います! 일상에서 정말 자주 써요.",
+      "acceptedTranscripts": [
+        "いまおんがくをきいています",
+        "今音楽を聴いています",
+        "今音楽を聞いています"
+      ],
+      "tokens": [
+        { "jp": "いま", "readingKo": "이마", "meaningKo": "지금", "pos": "명사", "particleNote": "" },
+        { "jp": "おんがく", "readingKo": "온가쿠", "meaningKo": "음악", "pos": "명사", "particleNote": "" },
+        { "jp": "を", "readingKo": "오", "meaningKo": "~을/를", "pos": "조사", "particleNote": "조사 を는 \"오\"로 발음" },
+        { "jp": "きいて", "readingKo": "키이테", "meaningKo": "듣고", "pos": "표현", "particleNote": "" },
+        { "jp": "います", "readingKo": "이마스", "meaningKo": "있습니다", "pos": "표현", "particleNote": "" }
+      ],
+      "distractorsReading": [
+        "이마 온가쿠 워 키이테 이마스",
+        "이마 온카쿠 오 기이테 이마스",
+        "이마 온가쿠 오 키테 이마즈"
+      ],
+      "distractorsMeaning": [
+        "지금 책 읽고 있어요",
+        "음악을 정말 좋아해요",
+        "지금 친구랑 이야기하고 있어요"
+      ]
+    },
+    {
+      "id": "ext-r-126",
+      "level": "advanced",
+      "jp": "いま ともだち と はなして います",
+      "jpCompact": "いまともだちとはなしています",
+      "readingKo": "이마 토모다치 토 하나시테 이마스",
+      "readingParts": [
+        { "text": "이마 토모다치 토 하나시테 이마스", "isParticleHa": false }
+      ],
+      "meaningKo": "지금 친구랑 이야기하고 있어요",
+      "toneTag": "존댓말",
+      "situationTag": "일상 대화",
+      "nuanceNote": "はなす(이야기하다)의 て형 はなして + います! 단어 속 は는 \"하\"로 읽어요.",
+      "acceptedTranscripts": [
+        "いまともだちとはなしています",
+        "今友達と話しています"
+      ],
+      "tokens": [
+        { "jp": "いま", "readingKo": "이마", "meaningKo": "지금", "pos": "명사", "particleNote": "" },
+        { "jp": "ともだち", "readingKo": "토모다치", "meaningKo": "친구", "pos": "명사", "particleNote": "" },
+        { "jp": "と", "readingKo": "토", "meaningKo": "~랑, ~와 함께", "pos": "조사", "particleNote": "" },
+        { "jp": "はなして", "readingKo": "하나시테", "meaningKo": "이야기하고", "pos": "표현", "particleNote": "단어 속 は는 \"하\"로 발음" },
+        { "jp": "います", "readingKo": "이마스", "meaningKo": "있습니다", "pos": "표현", "particleNote": "" }
+      ],
+      "distractorsReading": [
+        "이마 토모다치 토 와나시테 이마스",
+        "이마 도모다지 도 하나시테 이마스",
+        "이마 토모다치 토 하나지테 이마즈"
+      ],
+      "distractorsMeaning": [
+        "친구랑 놀아요",
+        "친구랑 영화를 봐요",
+        "지금 집에서 쉬고 있어요"
+      ]
+    },
+    {
+      "id": "ext-r-127",
+      "level": "advanced",
+      "jp": "いま へや を そうじ して います",
+      "jpCompact": "いまへやをそうじしています",
+      "readingKo": "이마 헤야 오 소우지 시테 이마스",
+      "readingParts": [
+        { "text": "이마 헤야 ", "isParticleHa": false },
+        { "text": "오", "isParticleHa": true, "label": "조사 を→오" },
+        { "text": " 소우지 시테 이마스", "isParticleHa": false }
+      ],
+      "meaningKo": "지금 방 청소하고 있어요",
+      "toneTag": "존댓말",
+      "situationTag": "일상 대화",
+      "nuanceNote": "명사 + する 동사도 して います를 붙이면 바로 \"~하는 중이에요\"가 돼요.",
+      "acceptedTranscripts": [
+        "いまへやをそうじしています",
+        "今部屋を掃除しています"
+      ],
+      "tokens": [
+        { "jp": "いま", "readingKo": "이마", "meaningKo": "지금", "pos": "명사", "particleNote": "" },
+        { "jp": "へや", "readingKo": "헤야", "meaningKo": "방", "pos": "명사", "particleNote": "" },
+        { "jp": "を", "readingKo": "오", "meaningKo": "~을/를", "pos": "조사", "particleNote": "조사 を는 \"오\"로 발음" },
+        { "jp": "そうじ", "readingKo": "소우지", "meaningKo": "청소", "pos": "명사", "particleNote": "" },
+        { "jp": "して", "readingKo": "시테", "meaningKo": "하고", "pos": "표현", "particleNote": "" },
+        { "jp": "います", "readingKo": "이마스", "meaningKo": "있습니다", "pos": "표현", "particleNote": "" }
+      ],
+      "distractorsReading": [
+        "이마 에야 오 소우지 시테 이마스",
+        "이마 헤야 워 소우지 시테 이마스",
+        "이마 헤야 오 소우시 지테 이마즈"
+      ],
+      "distractorsMeaning": [
+        "방을 청소해요",
+        "지금 밥 먹는 중이에요",
+        "방은 조금 좁아요"
+      ]
+    },
+    {
+      "id": "ext-r-128",
+      "level": "intermediate",
+      "jp": "いま うち で やすんで います",
+      "jpCompact": "いまうちでやすんでいます",
+      "readingKo": "이마 우치 데 야슨데 이마스",
+      "readingParts": [
+        { "text": "이마 우치 데 야슨데 이마스", "isParticleHa": false }
+      ],
+      "meaningKo": "지금 집에서 쉬고 있어요",
+      "toneTag": "존댓말",
+      "situationTag": "안부",
+      "nuanceNote": "やすむ(쉬다)의 て형 やすんで + います! 집에서 쉬고 있을 때 바로 써먹어 보세요.",
+      "acceptedTranscripts": [
+        "いまうちでやすんでいます",
+        "今家で休んでいます"
+      ],
+      "tokens": [
+        { "jp": "いま", "readingKo": "이마", "meaningKo": "지금", "pos": "명사", "particleNote": "" },
+        { "jp": "うち", "readingKo": "우치", "meaningKo": "집 (우리 집)", "pos": "명사", "particleNote": "" },
+        { "jp": "で", "readingKo": "데", "meaningKo": "~에서", "pos": "조사", "particleNote": "" },
+        { "jp": "やすんで", "readingKo": "야슨데", "meaningKo": "쉬고", "pos": "표현", "particleNote": "" },
+        { "jp": "います", "readingKo": "이마스", "meaningKo": "있습니다", "pos": "표현", "particleNote": "" }
+      ],
+      "distractorsReading": [
+        "이마 우치 테 야슨데 이마스",
+        "이마 우지 데 야스데 이마스",
+        "이마 우치 데 야슨테 이마즈"
+      ],
+      "distractorsMeaning": [
+        "조금 쉴게요",
+        "지금은 집에 있어요",
+        "지금 밥 먹는 중이에요"
       ]
     },
   ];

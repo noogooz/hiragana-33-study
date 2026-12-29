@@ -1006,6 +1006,8 @@
         `CRITICAL RULE: EVERY character in jp and tokens[].jp (except spaces) MUST be inside this exact allowed hiragana set: ${allowedList}`,
         forbiddenLine,
         'NO kanji, NO katakana, NO small kana (NO っ, ゃ, ゅ, ょ — e.g. NEVER write ちょっと/いっしょ/きょう/でんしゃ/おちゃ/りょこう), NO p-row (ぱぴぷぺぽ), NO English in jp.',
+        'GRAMMAR RULE: Progressive actions ("~하고 있어요 / ~하는 중이에요") MUST use "〜て います" / "〜て います か" (e.g. "いま ごはん を たべて います か"). NEVER write ungrammatical て-form + です (NEVER "たべて です か").',
+        'TRANSLATION RULE: meaningKo MUST faithfully match the exact words and structure of jp so Korean->Japanese quizzes are fair and natural (e.g. NEVER translate noun-only "いま ごはん です か" as "지금 밥 먹는 중이에요?" — use "지금 식사 시간이에요?").',
         `Focus theme for this batch: ${theme}.`,
         usedLine,
         examplesLine,
