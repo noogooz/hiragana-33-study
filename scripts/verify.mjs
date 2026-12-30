@@ -12,6 +12,7 @@ const speechMod = require('../js/speech.js');
 const syncMod = require('../js/sync.js');
 const grammarMod = require('../js/grammar.js');
 const verbsMod = require('../js/verbs.js');
+const starterDataMod = require('../js/starterData.js');
 
 const EXPECTED_BASIC = ['あ', 'い', 'お', 'か', 'く', 'こ', 'し', 'す', 'せ', 'と', 'な', 'に', 'は', 'ひ', 'へ', 'ほ', 'ま', 'み', 'も', 'や', 'れ', 'ん'];
 const EXPECTED_DAKUTEN = ['げ', 'ご', 'ざ', 'じ', 'ず', 'ぜ', 'だ', 'で', 'ば', 'び', 'べ'];
@@ -413,11 +414,11 @@ for (const [lv, rounds] of [['beginner', 5], ['intermediate', 5], ['advanced', 4
 console.log('✅ 5-1/5-2. 전 난이도 완주(초50/중50/고40/전체140) 무중복 & 난이도 전환 무중복 & 유사문장 0쌍 검증 통과');
 
 // 6. JS 파일 내 안전하지 않은 innerHTML 사용 여부 확인
-for (const file of ['js/charset.js', 'js/corpus.js', 'js/grammar.js', 'js/verbs.js', 'js/storage.js', 'js/sync.js', 'js/speech.js', 'js/generator.js', 'js/ui.js', 'js/app.js']) {
+for (const file of ['js/charset.js', 'js/corpus.js', 'js/grammar.js', 'js/verbs.js', 'js/starterData.js', 'js/storage.js', 'js/sync.js', 'js/speech.js', 'js/generator.js', 'js/ui.js', 'js/app.js']) {
   const src = fs.readFileSync(path.resolve(process.cwd(), file), 'utf8');
   assert.equal(/\binnerHTML\b|\bouterHTML\b|document\.write/.test(src), false, `${file}에 안전하지 않은 HTML 삽입이 있음`);
 }
-console.log('✅ 6. 전체 10개 JS 파일 DOM 렌더링 안전성(innerHTML 미사용) 검증 통과');
+console.log('✅ 6. 전체 11개 JS 파일 DOM 렌더링 안전성(innerHTML 미사용) 검증 통과');
 
 // 7. 문법 10강 & 실전 회화 6편 33자 엄격 검증
 assert.equal(grammarMod.GRAMMAR_LESSONS.length, 10, '문법 강좌는 10개여야 함');
@@ -861,5 +862,83 @@ assert.equal(corpus.CORPUS_UNLOCKABLE.length, 400, `CORPUS_UNLOCKABLE 개수는 
   assert.equal(vs.getVerbProgress().answered, 5);
   assert.ok(vs.isVerbMastered('verb-01') && vs.isVerbMastered('verb-02'));
   console.log(`✅ 11. 동사 마스터 검증 통과 (총 ${verbsMod.VERBS.length}개, 예외 ${counts.exception}개, 퀴즈 4종·진행률 동기화 정상)`);
+}
+
+// 12. 왕초보 필수 단어 30개 카테고리 & 기초 생활 일본어 회화 100문장 검증
+{
+  assert.equal(starterDataMod.BASIC_VOCAB_CATEGORIES.length, 30, '기초 단어 카테고리는 정확히 30개여야 함');
+  assert.equal(starterDataMod.BASIC_VOCAB.length, 574, `기초 단어 고유 개수는 574개여야 함 (현재 ${starterDataMod.BASIC_VOCAB.length})`);
+  assert.equal(starterDataMod.LIFE_SENTENCE_CATEGORIES.length, 6, '생활 회화 카테고리는 정확히 6개여야 함');
+  assert.equal(starterDataMod.LIFE_SENTENCES.length, 100, `생활 회화는 정확히 100문장이어야 함 (현재 ${starterDataMod.LIFE_SENTENCES.length})`);
+
+  const existingIds = new Set(
+    corpus.CORPUS_33.map((x) => x.id)
+      .concat(corpus.CORPUS_UNLOCKABLE.map((x) => x.id))
+      .concat(verbsMod.VERBS.map((x) => x.id))
+  );
+  const starterIds = new Set();
+  for (const entry of starterDataMod.BASIC_VOCAB.concat(starterDataMod.LIFE_SENTENCES)) {
+    assert.ok(entry.id && entry.category && entry.jp && entry.kana && entry.ko && entry.meaning, `필수 필드 누락: ${entry.id}`);
+    assert.equal(typeof entry.note, 'string', `note 필드 형식 오류: ${entry.id}`);
+    assert.equal(existingIds.has(entry.id), false, `기존 ID와 충돌: ${entry.id}`);
+    assert.equal(starterIds.has(entry.id), false, `신규 데이터 중복 ID: ${entry.id}`);
+    starterIds.add(entry.id);
+  }
+
+  for (const cat of starterDataMod.BASIC_VOCAB_CATEGORIES) {
+    assert.ok(starterDataMod.filterBasicVocab(cat).length >= 10, `기초 단어 카테고리 부족: ${cat}`);
+  }
+  const lifeCounts = starterDataMod.getLifeSentenceCategoryCounts();
+  assert.equal(lifeCounts['인원·동행 말하기'], 14);
+  assert.equal(lifeCounts['자리·개수·계산·나이'], 19);
+  assert.equal(lifeCounts['사진 찍기'], 11);
+  assert.equal(lifeCounts['하루 일정·이동·식사 계획'], 21);
+  assert.equal(lifeCounts['페이스 조절·날씨·의사 결정'], 17);
+  assert.equal(lifeCounts['활동·쇼핑·마무리·소감'], 18);
+
+  // 숫자 11~19 누락 없이 모두 존재 + 주요 예외 note 검증
+  for (const numJp of ['十一', '十二', '十三', '十四', '十五', '十六', '十七', '十八', '十九']) {
+    assert.ok(starterDataMod.BASIC_VOCAB.some((v) => v.jp === numJp), `숫자 누락: ${numJp}`);
+  }
+  for (const excJp of ['三百', '六百', '二十歳', '1日', '20日', '一万']) {
+    const found = starterDataMod.BASIC_VOCAB.find((v) => v.jp === excJp);
+    assert.ok(found && found.note.length > 0, `예외/주의사항 note 누락: ${excJp}`);
+  }
+
+  // 퀴즈 생성·중복 방지·한자/가나/한글발음 채점·레거시 localStorage 호환성
+  const st = storageMod.createStorage({
+    getItem: (k) => (k === 'kana33_app_state_v1' ? JSON.stringify({ recentIds: { beginner: ['beg-01'] }, stats: { totalAnswered: 5, totalCorrect: 4 } }) : null),
+    setItem: () => {},
+  });
+  assert.deepEqual(st.getRecentIds('beginner'), ['beg-01'], '레거시 recentIds 보존 실패');
+  assert.deepEqual(st.getRecentIds('basic_vocab'), [], '신규 dataset 키 기본값 누락');
+
+  const sg = generatorMod.createGenerator(st);
+  const vq1 = sg.buildQuestionSet({ dataset: 'basic_vocab', category: '숫자', mode: 'mix', count: 10 });
+  const vq2 = sg.buildQuestionSet({ dataset: 'basic_vocab', category: '숫자', mode: 'mix', count: 10 });
+  assert.equal(vq1.length, 10);
+  assert.equal(vq2.length, 10);
+  const vq1Ids = new Set(vq1.map((q) => q.item.id));
+  assert.equal(vq2.filter((q) => vq1Ids.has(q.item.id)).length, 0, '기초 단어 연속 2세트 중복 발생');
+
+  const lq = sg.buildQuestionSet({ dataset: 'life_sentences', category: '전체', mode: 'mix', count: 10 });
+  assert.equal(lq.length, 10);
+  for (const q of vq1.concat(lq)) {
+    if (q.questionMode === 'reading' || q.questionMode === 'meaning' || q.questionMode === 'ko2jp_choice') {
+      assert.equal(q.choices.length, 4);
+      assert.equal(q.choices.filter((c) => c.isCorrect).length, 1);
+    }
+  }
+
+  const day1 = starterDataMod.toQuizItem(starterDataMod.BASIC_VOCAB.find((v) => v.jp === '1日'), 'basic_vocab', starterDataMod.BASIC_VOCAB);
+  assert.equal(speechMod.evaluateTranslationAnswer('1日', day1).isCorrect, true);
+  assert.equal(speechMod.evaluateTranslationAnswer('ついたち', day1).isCorrect, true);
+  assert.equal(speechMod.evaluateTranslationAnswer('츠이타치', day1).isCorrect, true);
+  const s1 = starterDataMod.toQuizItem(starterDataMod.LIFE_SENTENCES[0], 'life_sentences', starterDataMod.LIFE_SENTENCES);
+  assert.equal(speechMod.evaluateTranslationAnswer('子供1人です。', s1).isCorrect, true);
+  assert.equal(speechMod.evaluateTranslationAnswer('こどもひとりです', s1).isCorrect, true);
+  assert.equal(speechMod.evaluateTranslationAnswer('코도모 히토리 데스', s1).isCorrect, true);
+
+  console.log(`✅ 12. 왕초보 기초 단어 30개 카테고리(${starterDataMod.BASIC_VOCAB.length}개) & 생활 회화 ${starterDataMod.LIFE_SENTENCES.length}문장 검증 통과`);
 }
 console.log('\n🎉 모든 자동 검증 항목을 통과했습니다!');

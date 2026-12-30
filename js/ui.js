@@ -196,24 +196,72 @@
   function renderQuizView(container, state, handlers) {
     const nodes = [];
 
-    // 상단 난이도 / 모드 / 새 문제 세트 컨트롤
+    // 상단 학습 세트 / 난이도(또는 카테고리) / 모드 / 새 문제 세트 컨트롤
     const controls = el('div', { className: 'quiz-controls' });
-
-    const levelRow = el('div', { className: 'control-row' });
-    const levelGroup = el('div', { className: 'control-group' }, [
-      el('span', { className: 'control-label', text: '난이도' }),
+    const quizDataset = state.quizDataset || 'corpus';
+    const datasetDefs = [
+      { key: 'corpus', label: '33자·확장 회화' },
+      { key: 'basic_vocab', label: '기초 단어 30' },
+      { key: 'life_sentences', label: '생활 회화 100' },
+    ];
+    const datasetRow = el('div', { className: 'control-row quiz-dataset-row' });
+    const datasetGrp = el('div', { className: 'control-group' }, [
+      el('span', { className: 'control-label', text: '학습 세트' }),
     ]);
-    for (const lv of ['all', 'beginner', 'intermediate', 'advanced']) {
-      levelGroup.appendChild(
+    for (const ds of datasetDefs) {
+      datasetGrp.appendChild(
         el('button', {
           type: 'button',
-          className: 'seg-btn' + (state.level === lv ? ' is-active' : ''),
-          text: LEVEL_LABELS[lv],
-          onClick: () => handlers.onChangeLevel(lv),
+          className: 'seg-btn' + (quizDataset === ds.key ? ' is-active' : ''),
+          text: ds.label,
+          onClick: () => handlers.onChangeQuizDataset(ds.key),
         })
       );
     }
-    levelRow.appendChild(levelGroup);
+    datasetRow.appendChild(datasetGrp);
+    controls.appendChild(datasetRow);
+
+    const levelRow = el('div', { className: 'control-row' });
+    if (quizDataset === 'corpus') {
+      const levelGroup = el('div', { className: 'control-group' }, [
+        el('span', { className: 'control-label', text: '난이도' }),
+      ]);
+      for (const lv of ['all', 'beginner', 'intermediate', 'advanced']) {
+        levelGroup.appendChild(
+          el('button', {
+            type: 'button',
+            className: 'seg-btn' + (state.level === lv ? ' is-active' : ''),
+            text: LEVEL_LABELS[lv],
+            onClick: () => handlers.onChangeLevel(lv),
+          })
+        );
+      }
+      levelRow.appendChild(levelGroup);
+    } else {
+      const catCounts = state.quizCategoryCounts || {};
+      const catList = ['전체'].concat(Array.isArray(state.quizCategories) ? state.quizCategories : []);
+      const catSelect = el(
+        'select',
+        {
+          className: 'starter-select',
+          'aria-label': '카테고리 선택',
+          onChange: (e) => handlers.onChangeQuizCategory(e.target.value),
+        },
+        catList.map((cat) =>
+          el('option', {
+            value: cat,
+            selected: (state.quizStarterCategory || '전체') === cat,
+            text: `${cat} (${catCounts[cat] || 0})`,
+          })
+        )
+      );
+      levelRow.appendChild(
+        el('div', { className: 'control-group' }, [
+          el('span', { className: 'control-label', text: '카테고리' }),
+          catSelect,
+        ])
+      );
+    }
     levelRow.appendChild(
       el('button', {
         type: 'button',
@@ -421,19 +469,20 @@
 
     // 스포일러 방지: 한→일 맞히기·문장 조립은 정답 확인 전까지 TTS 숨김
     if (!isKoToJp || state.answered) {
+      const ttsTarget = item.ttsText || item.jp;
       promptArea.appendChild(
         el('div', { className: 'tts-row' }, [
           el('button', {
             type: 'button',
             className: 'tts-btn',
             text: '🔊 1.0x 듣기',
-            onClick: () => handlers.onSpeak(item.jp, 1.0),
+            onClick: () => handlers.onSpeak(ttsTarget, 1.0),
           }),
           el('button', {
             type: 'button',
             className: 'tts-btn',
             text: '🐢 0.7x 느리게',
-            onClick: () => handlers.onSpeak(item.jp, 0.7),
+            onClick: () => handlers.onSpeak(ttsTarget, 0.7),
           }),
         ])
       );
@@ -592,7 +641,7 @@
             type: 'button',
             className: 'btn btn-outline btn-sm',
             text: '🔊 발음 힌트',
-            onClick: () => handlers.onSpeak(item.jp, 0.85),
+            onClick: () => handlers.onSpeak(item.ttsText || item.jp, 0.85),
           }),
         ]);
         panel.appendChild(hintBar);
@@ -710,6 +759,9 @@
           isKoToJp
             ? el('div', { className: 'feedback-jp-answer', text: item.jp })
             : null,
+          item.kana && item.kana !== item.jp
+            ? el('div', { className: 'feedback-kana', text: item.kana })
+            : null,
           el('div', { className: 'feedback-reading' }, [renderPronunciationNode(item, true)]),
           el('div', { className: 'feedback-meaning', text: `뜻: ${item.meaningKo}` }),
         ])
@@ -754,6 +806,7 @@
           rGrid.appendChild(
             el('div', { className: 'verb-opt-card' + (c.isCorrect ? ' is-correct' : '') }, [
               el('div', { className: 'verb-opt-jp', text: c.text }),
+              c.kana && c.kana !== c.text ? el('div', { className: 'verb-opt-note', text: c.kana }) : null,
               c.readingKo ? el('div', { className: 'verb-opt-reading', text: c.readingKo }) : null,
               c.meaningKo ? el('div', { className: 'verb-opt-note', text: c.isCorrect ? `정답 · ${c.meaningKo}` : c.meaningKo }) : null,
             ])
@@ -1771,6 +1824,26 @@
       search,
       posFilter,
       onlyUnmastered,
+      basicVocab,
+      basicCategories,
+      basicCounts,
+      basicCategory,
+      basicSearch,
+      basicHideReading,
+      basicHideMeaning,
+      basicRevealedIds,
+      basicOnlyUnmastered,
+      lifeSentences,
+      lifeCategories,
+      lifeCounts,
+      lifeCategory,
+      lifeSearch,
+      lifeHideReading,
+      lifeHideMeaning,
+      lifeRevealedIds,
+      lifeOnlyUnmastered,
+      flashcardDeck,
+      flashcardCategory,
       flashcardDirection,
       flashcardOnlyUnmastered,
       flashcardIndex,
@@ -1778,6 +1851,8 @@
     } = data;
 
     const nodes = [];
+    const basicList = Array.isArray(basicVocab) ? basicVocab : [];
+    const lifeList = Array.isArray(lifeSentences) ? lifeSentences : [];
     const masteredCount = allWords.filter((w) => masteredSet.has(w.jp)).length;
     const masteryPct = allWords.length > 0 ? Math.round((masteredCount / allWords.length) * 100) : 0;
 
@@ -1785,8 +1860,20 @@
       el('div', { className: 'sub-tabs' }, [
         el('button', {
           type: 'button',
+          className: 'sub-tab' + (subTab === 'basic_vocab' ? ' is-active' : ''),
+          text: `기초 단어 30 (${basicList.length})`,
+          onClick: () => handlers.onChangeSubTab('basic_vocab'),
+        }),
+        el('button', {
+          type: 'button',
+          className: 'sub-tab' + (subTab === 'life_sentences' ? ' is-active' : ''),
+          text: `생활 회화 (${lifeList.length})`,
+          onClick: () => handlers.onChangeSubTab('life_sentences'),
+        }),
+        el('button', {
+          type: 'button',
           className: 'sub-tab' + (subTab === 'list' ? ' is-active' : ''),
-          text: `단어 사전 (${allWords.length})`,
+          text: `33자 단어 사전 (${allWords.length})`,
           onClick: () => handlers.onChangeSubTab('list'),
         }),
         el('button', {
@@ -1797,6 +1884,364 @@
         }),
       ])
     );
+
+    if (subTab === 'basic_vocab') {
+      const cat = basicCategory || '전체';
+      const q = String(basicSearch || '').trim().toLowerCase();
+      const catItems = cat === '전체'
+        ? basicList
+        : basicList.filter((v) => v.category === cat || (Array.isArray(v.tags) && v.tags.includes(cat)));
+      const catMastered = catItems.filter((v) => masteredSet.has(v.jp)).length;
+      const catPct = catItems.length > 0 ? Math.round((catMastered / catItems.length) * 100) : 0;
+
+      const filtered = catItems.filter((v) => {
+        if (basicOnlyUnmastered && masteredSet.has(v.jp)) return false;
+        if (!q) return true;
+        return (
+          v.jp.toLowerCase().includes(q) ||
+          v.kana.toLowerCase().includes(q) ||
+          v.ko.toLowerCase().includes(q) ||
+          v.meaning.toLowerCase().includes(q) ||
+          v.category.toLowerCase().includes(q)
+        );
+      });
+
+      nodes.push(
+        el('div', { className: 'view-header-card' }, [
+          el('div', null, [
+            el('h2', { className: 'view-title', text: '왕초보 필수 단어 (30개 카테고리)' }),
+            el('p', {
+              className: 'view-desc',
+              text: `${cat} ${catItems.length}개 · 외운 단어 ${catMastered}개 (${catPct}%)`,
+            }),
+          ]),
+          el('div', { className: 'note-actions' }, [
+            el('button', {
+              type: 'button',
+              className: 'btn btn-outline btn-sm',
+              text: '🃏 이 카테고리 플래시카드',
+              onClick: () => handlers.onJumpToStarterFlashcard('basic_vocab', cat),
+            }),
+            el('button', {
+              type: 'button',
+              className: 'btn btn-primary btn-sm',
+              text: '📝 이 카테고리 퀴즈',
+              onClick: () => handlers.onJumpToStarterQuiz('basic_vocab', cat),
+            }),
+          ]),
+        ])
+      );
+
+      const chipRow = el('div', { className: 'starter-cat-chips' });
+      for (const cName of ['전체'].concat(basicCategories || [])) {
+        chipRow.appendChild(
+          el('button', {
+            type: 'button',
+            className: 'starter-cat-btn' + (cat === cName ? ' is-active' : ''),
+            onClick: () => handlers.onBasicCategory(cName),
+          }, [
+            document.createTextNode(cName),
+            el('span', { className: 'starter-cat-count', text: String((basicCounts && basicCounts[cName]) || 0) }),
+          ])
+        );
+      }
+      nodes.push(chipRow);
+
+      nodes.push(
+        el('div', { className: 'starter-controls-bar' }, [
+          el('input', {
+            type: 'search',
+            className: 'text-input vocab-search basic-vocab-search',
+            placeholder: '일본어, 히라가나, 한글 발음, 뜻 검색...',
+            value: basicSearch || '',
+            onInput: (e) => handlers.onBasicSearch(e.target.value),
+          }),
+          el('button', {
+            type: 'button',
+            className: 'seg-btn' + (basicHideReading ? ' is-active' : ''),
+            text: basicHideReading ? '발음 보이기' : '발음 가리기',
+            onClick: () => handlers.onToggleBasicHideReading(),
+          }),
+          el('button', {
+            type: 'button',
+            className: 'seg-btn' + (basicHideMeaning ? ' is-active' : ''),
+            text: basicHideMeaning ? '뜻 보이기' : '뜻 가리기',
+            onClick: () => handlers.onToggleBasicHideMeaning(),
+          }),
+          el('button', {
+            type: 'button',
+            className: 'seg-btn' + (basicOnlyUnmastered ? ' is-active' : ''),
+            text: basicOnlyUnmastered ? '✓ 미암기만' : '미암기만 보기',
+            onClick: () => handlers.onToggleBasicUnmastered(),
+          }),
+        ])
+      );
+
+      if (filtered.length === 0) {
+        nodes.push(
+          el('div', { className: 'empty-state' }, [
+            el('div', { className: 'empty-state-icon', text: '🔍' }),
+            el('h3', { className: 'empty-state-title', text: '조건에 맞는 단어가 없어요' }),
+            el('p', { text: '검색어 또는 카테고리를 바꿔 보세요.' }),
+          ])
+        );
+      } else {
+        const grid = el('div', { className: 'vocab-grid' });
+        for (const v of filtered) {
+          const isMastered = masteredSet.has(v.jp);
+          const revealed = Boolean(basicRevealedIds && basicRevealedIds[v.id]);
+          const hideRd = Boolean(basicHideReading && !revealed);
+          const hideMn = Boolean(basicHideMeaning && !revealed);
+          const ttsTarget = handlers.getStarterTtsText ? handlers.getStarterTtsText(v) : (v.kana || v.jp);
+
+          const bodyNodes = [
+            el('div', { className: 'token-top' }, [
+              el('span', { className: 'vocab-jp', text: v.jp }),
+              el('span', { className: 'starter-card-cat', text: v.category }),
+            ]),
+          ];
+          if (hideRd) {
+            bodyNodes.push(el('span', { className: 'vocab-hidden-mask', text: '발음 보기 (탭)' }));
+          } else {
+            if (v.kana && v.kana !== v.jp) {
+              bodyNodes.push(el('div', { className: 'vocab-kana', text: v.kana }));
+            }
+            bodyNodes.push(el('div', { className: 'vocab-reading', text: v.ko }));
+          }
+          if (hideMn) {
+            bodyNodes.push(el('span', { className: 'vocab-hidden-mask', text: '뜻 보기 (탭)' }));
+          } else {
+            bodyNodes.push(el('div', { className: 'vocab-meaning', text: v.meaning }));
+          }
+          if (v.note) {
+            bodyNodes.push(el('div', { className: 'vocab-note-pill', text: `※ ${v.note}` }));
+          }
+
+          grid.appendChild(
+            el('article', { className: 'vocab-card' + (isMastered ? ' is-mastered' : '') }, [
+              el('div', {
+                className: 'vocab-reveal-body',
+                onClick: () => {
+                  if (basicHideReading || basicHideMeaning) {
+                    handlers.onToggleBasicReveal(v.id);
+                  }
+                },
+              }, bodyNodes),
+              el('div', { className: 'vocab-actions' }, [
+                el('div', { className: 'note-actions' }, [
+                  el('button', {
+                    type: 'button',
+                    className: 'btn btn-outline btn-sm',
+                    text: '🔊',
+                    title: '1.0x 듣기',
+                    onClick: () => handlers.onSpeak(ttsTarget, 1.0),
+                  }),
+                  el('button', {
+                    type: 'button',
+                    className: 'btn btn-outline btn-sm',
+                    text: '🐢',
+                    title: '0.7x 느리게',
+                    onClick: () => handlers.onSpeak(ttsTarget, 0.7),
+                  }),
+                ]),
+                el('button', {
+                  type: 'button',
+                  className: isMastered ? 'btn btn-matcha btn-sm' : 'btn btn-outline btn-sm',
+                  text: isMastered ? '✓ 외움' : '외웠어요',
+                  onClick: () => handlers.onToggleMastered(v.jp),
+                }),
+              ]),
+            ])
+          );
+        }
+        nodes.push(grid);
+      }
+
+      clearAndAppend(container, nodes);
+      return;
+    }
+
+    if (subTab === 'life_sentences') {
+      const cat = lifeCategory || '전체';
+      const q = String(lifeSearch || '').trim().toLowerCase();
+      const catItems = cat === '전체'
+        ? lifeList
+        : lifeList.filter((s) => s.category === cat);
+      const catMastered = catItems.filter((s) => masteredSet.has(s.jp)).length;
+      const catPct = catItems.length > 0 ? Math.round((catMastered / catItems.length) * 100) : 0;
+
+      const filtered = catItems.filter((s) => {
+        if (lifeOnlyUnmastered && masteredSet.has(s.jp)) return false;
+        if (!q) return true;
+        return (
+          s.jp.toLowerCase().includes(q) ||
+          s.kana.toLowerCase().includes(q) ||
+          s.ko.toLowerCase().includes(q) ||
+          s.meaning.toLowerCase().includes(q) ||
+          s.category.toLowerCase().includes(q)
+        );
+      });
+
+      nodes.push(
+        el('div', { className: 'view-header-card' }, [
+          el('div', null, [
+            el('h2', { className: 'view-title', text: '기초 생활 일본어 회화 (100문장)' }),
+            el('p', {
+              className: 'view-desc',
+              text: `${cat} ${catItems.length}문장 · 외운 문장 ${catMastered}개 (${catPct}%)`,
+            }),
+          ]),
+          el('div', { className: 'note-actions' }, [
+            el('button', {
+              type: 'button',
+              className: 'btn btn-outline btn-sm',
+              text: '🃏 플래시카드',
+              onClick: () => handlers.onJumpToStarterFlashcard('life_sentences', cat),
+            }),
+            el('button', {
+              type: 'button',
+              className: 'btn btn-primary btn-sm',
+              text: '📝 이 주제 퀴즈',
+              onClick: () => handlers.onJumpToStarterQuiz('life_sentences', cat),
+            }),
+          ]),
+        ])
+      );
+
+      const chipRow = el('div', { className: 'starter-cat-chips' });
+      for (const cName of ['전체'].concat(lifeCategories || [])) {
+        chipRow.appendChild(
+          el('button', {
+            type: 'button',
+            className: 'starter-cat-btn' + (cat === cName ? ' is-active' : ''),
+            onClick: () => handlers.onLifeCategory(cName),
+          }, [
+            document.createTextNode(cName),
+            el('span', { className: 'starter-cat-count', text: String((lifeCounts && lifeCounts[cName]) || 0) }),
+          ])
+        );
+      }
+      nodes.push(chipRow);
+
+      nodes.push(
+        el('div', { className: 'starter-controls-bar' }, [
+          el('input', {
+            type: 'search',
+            className: 'text-input vocab-search life-sentence-search',
+            placeholder: '일본어, 히라가나, 한글 발음, 뜻 검색...',
+            value: lifeSearch || '',
+            onInput: (e) => handlers.onLifeSearch(e.target.value),
+          }),
+          el('button', {
+            type: 'button',
+            className: 'seg-btn' + (lifeHideReading ? ' is-active' : ''),
+            text: lifeHideReading ? '읽기·발음 보이기' : '읽기·발음 가리기',
+            onClick: () => handlers.onToggleLifeHideReading(),
+          }),
+          el('button', {
+            type: 'button',
+            className: 'seg-btn' + (lifeHideMeaning ? ' is-active' : ''),
+            text: lifeHideMeaning ? '뜻 보이기' : '뜻 가리기',
+            onClick: () => handlers.onToggleLifeHideMeaning(),
+          }),
+          el('button', {
+            type: 'button',
+            className: 'seg-btn' + (lifeOnlyUnmastered ? ' is-active' : ''),
+            text: lifeOnlyUnmastered ? '✓ 미암기만' : '미암기만 보기',
+            onClick: () => handlers.onToggleLifeUnmastered(),
+          }),
+        ])
+      );
+
+      if (filtered.length === 0) {
+        nodes.push(
+          el('div', { className: 'empty-state' }, [
+            el('div', { className: 'empty-state-icon', text: '🔍' }),
+            el('h3', { className: 'empty-state-title', text: '조건에 맞는 문장이 없어요' }),
+            el('p', { text: '검색어 또는 카테고리를 바꿔 보세요.' }),
+          ])
+        );
+      } else {
+        const list = el('div', { className: 'life-sentence-list' });
+        for (const s of filtered) {
+          const isMastered = masteredSet.has(s.jp);
+          const isSaved = handlers.isBookmarked ? handlers.isBookmarked(s.id) : false;
+          const revealed = Boolean(lifeRevealedIds && lifeRevealedIds[s.id]);
+          const hideRd = Boolean(lifeHideReading && !revealed);
+          const hideMn = Boolean(lifeHideMeaning && !revealed);
+          const numText = s.id.replace('life_s_', '#');
+          const ttsTarget = handlers.getStarterTtsText ? handlers.getStarterTtsText(s) : (s.kana || s.jp);
+
+          const bodyNodes = [
+            el('div', { className: 'life-sentence-jp', text: s.jp }),
+          ];
+          if (hideRd) {
+            bodyNodes.push(el('span', { className: 'vocab-hidden-mask', text: '읽기·발음 보기 (탭)' }));
+          } else {
+            bodyNodes.push(el('div', { className: 'vocab-kana', text: s.kana }));
+            bodyNodes.push(el('div', { className: 'life-sentence-reading', text: s.ko }));
+          }
+          if (hideMn) {
+            bodyNodes.push(el('span', { className: 'vocab-hidden-mask', text: '뜻 보기 (탭)' }));
+          } else {
+            bodyNodes.push(el('div', { className: 'life-sentence-meaning', text: s.meaning }));
+          }
+          if (s.note) {
+            bodyNodes.push(el('div', { className: 'vocab-note-pill', text: `※ ${s.note}` }));
+          }
+
+          list.appendChild(
+            el('article', { className: 'life-sentence-card' + (isMastered ? ' is-mastered' : '') }, [
+              el('div', { className: 'life-sentence-head' }, [
+                el('div', { className: 'tag-group' }, [
+                  el('span', { className: 'life-sentence-num', text: numText }),
+                  el('span', { className: 'starter-card-cat', text: s.category }),
+                ]),
+                el('div', { className: 'note-actions' }, [
+                  el('button', {
+                    type: 'button',
+                    className: 'btn btn-outline btn-sm',
+                    text: '🔊 1.0x',
+                    onClick: () => handlers.onSpeak(ttsTarget, 1.0),
+                  }),
+                  el('button', {
+                    type: 'button',
+                    className: 'btn btn-outline btn-sm',
+                    text: '🐢 0.7x',
+                    onClick: () => handlers.onSpeak(ttsTarget, 0.7),
+                  }),
+                  el('button', {
+                    type: 'button',
+                    className: 'bookmark-btn' + (isSaved ? ' is-saved' : ''),
+                    'aria-label': isSaved ? '즐겨찾기 해제' : '즐겨찾기 저장',
+                    text: isSaved ? '★' : '☆',
+                    onClick: () => handlers.onToggleLifeBookmark(s),
+                  }),
+                  el('button', {
+                    type: 'button',
+                    className: isMastered ? 'btn btn-matcha btn-sm' : 'btn btn-outline btn-sm',
+                    text: isMastered ? '✓ 외움' : '외웠어요',
+                    onClick: () => handlers.onToggleMastered(s.jp),
+                  }),
+                ]),
+              ]),
+              el('div', {
+                className: 'vocab-reveal-body',
+                onClick: () => {
+                  if (lifeHideReading || lifeHideMeaning) {
+                    handlers.onToggleLifeReveal(s.id);
+                  }
+                },
+              }, bodyNodes),
+            ])
+          );
+        }
+        nodes.push(list);
+      }
+
+      clearAndAppend(container, nodes);
+      return;
+    }
 
     if (subTab === 'list') {
       const q = String(search || '').trim().toLowerCase();
@@ -1917,18 +2362,102 @@
       return;
     }
 
-    // 플래시카드 서브탭
-    const deck = flashcardOnlyUnmastered
-      ? allWords.filter((w) => !masteredSet.has(w.jp))
-      : allWords;
+    // 플래시카드 서브탭 (33자 단어 / 기초 단어 30 / 생활 회화 100)
+    const activeDeckType = flashcardDeck || 'corpus';
+    const activeDeckCat = flashcardCategory || '전체';
+    let sourceCards = [];
+    let deckCats = [];
+    let deckCounts = {};
 
+    if (activeDeckType === 'basic_vocab') {
+      deckCats = basicCategories || [];
+      deckCounts = basicCounts || {};
+      const filtered = activeDeckCat === '전체'
+        ? basicList
+        : basicList.filter((v) => v.category === activeDeckCat || (Array.isArray(v.tags) && v.tags.includes(activeDeckCat)));
+      sourceCards = filtered.map((v) => ({
+        jp: v.jp,
+        kana: v.kana,
+        readingKo: v.ko,
+        meaningKo: v.meaning,
+        pos: v.category,
+        note: v.note || '',
+        ttsText: handlers.getStarterTtsText ? handlers.getStarterTtsText(v) : (v.kana || v.jp),
+        examples: [],
+      }));
+    } else if (activeDeckType === 'life_sentences') {
+      deckCats = lifeCategories || [];
+      deckCounts = lifeCounts || {};
+      const filtered = activeDeckCat === '전체'
+        ? lifeList
+        : lifeList.filter((s) => s.category === activeDeckCat);
+      sourceCards = filtered.map((s) => ({
+        jp: s.jp,
+        kana: s.kana,
+        readingKo: s.ko,
+        meaningKo: s.meaning,
+        pos: s.category,
+        note: s.note || '',
+        ttsText: handlers.getStarterTtsText ? handlers.getStarterTtsText(s) : (s.kana || s.jp),
+        examples: [],
+      }));
+    } else {
+      sourceCards = allWords.map((w) => Object.assign({}, w, { kana: '', note: '', ttsText: w.jp }));
+    }
+
+    const deck = flashcardOnlyUnmastered
+      ? sourceCards.filter((w) => !masteredSet.has(w.jp))
+      : sourceCards;
+
+    const deckBarChildren = [
+      el('button', {
+        type: 'button',
+        className: 'seg-btn' + (activeDeckType === 'basic_vocab' ? ' is-active' : ''),
+        text: `기초 단어 30`,
+        onClick: () => handlers.onChangeFlashcardDeck('basic_vocab'),
+      }),
+      el('button', {
+        type: 'button',
+        className: 'seg-btn' + (activeDeckType === 'life_sentences' ? ' is-active' : ''),
+        text: `생활 회화 100`,
+        onClick: () => handlers.onChangeFlashcardDeck('life_sentences'),
+      }),
+      el('button', {
+        type: 'button',
+        className: 'seg-btn' + (activeDeckType === 'corpus' ? ' is-active' : ''),
+        text: `33자 단어`,
+        onClick: () => handlers.onChangeFlashcardDeck('corpus'),
+      }),
+    ];
+    if (activeDeckType !== 'corpus' && deckCats.length > 0) {
+      deckBarChildren.push(
+        el(
+          'select',
+          {
+            className: 'starter-select',
+            'aria-label': '플래시카드 카테고리 선택',
+            onChange: (e) => handlers.onChangeFlashcardCategory(e.target.value),
+          },
+          ['전체'].concat(deckCats).map((c) =>
+            el('option', {
+              value: c,
+              selected: activeDeckCat === c,
+              text: `${c} (${deckCounts[c] || 0})`,
+            })
+          )
+        )
+      );
+    }
+    nodes.push(el('div', { className: 'flashcard-deck-bar' }, deckBarChildren));
+
+    const deckMastered = sourceCards.filter((w) => masteredSet.has(w.jp)).length;
     nodes.push(
       el('div', { className: 'view-header-card' }, [
         el('div', null, [
           el('h2', { className: 'view-title', text: '플래시카드 암기' }),
           el('p', {
             className: 'view-desc',
-            text: `카드를 클릭하거나 Space 키를 눌러 뒤집어요. · 남은 미암기 단어 ${allWords.length - masteredCount}개`,
+            text: `카드를 클릭하거나 Space 키를 눌러 뒤집어요. · 남은 미암기 카드 ${Math.max(0, sourceCards.length - deckMastered)}개`,
           }),
         ]),
         el('div', { className: 'note-actions' }, [
@@ -1958,7 +2487,7 @@
       nodes.push(
         el('div', { className: 'empty-state' }, [
           el('div', { className: 'empty-state-icon', text: '🎉' }),
-          el('h3', { className: 'empty-state-title', text: '모든 단어를 외웠어요!' }),
+          el('h3', { className: 'empty-state-title', text: '모든 카드를 외웠어요!' }),
           el('p', { text: '전체 카드로 전환해 가볍게 복습해 보세요.' }),
           el('button', {
             type: 'button',
@@ -1991,8 +2520,14 @@
             ? [
                 el('span', { className: 'tag tag-mode', text: cardWord.pos }),
                 el('div', { className: 'flashcard-main-jp', text: cardWord.jp }),
+                cardWord.kana && cardWord.kana !== cardWord.jp
+                  ? el('div', { className: 'flashcard-kana', text: cardWord.kana })
+                  : null,
                 el('div', { className: 'flashcard-reading', text: cardWord.readingKo }),
                 el('div', { className: 'flashcard-meaning', text: cardWord.meaningKo }),
+                cardWord.note
+                  ? el('div', { className: 'flashcard-note', text: `※ ${cardWord.note}` })
+                  : null,
                 ex
                   ? el('div', { className: 'flashcard-example', text: `${ex.jp} — ${ex.meaningKo}` })
                   : null,
@@ -2020,7 +2555,7 @@
             type: 'button',
             className: 'btn btn-outline btn-sm',
             text: '🔊 듣기',
-            onClick: () => handlers.onSpeak(cardWord.jp, 1.0),
+            onClick: () => handlers.onSpeak(cardWord.ttsText || cardWord.jp, 1.0),
           }),
           el('button', {
             type: 'button',

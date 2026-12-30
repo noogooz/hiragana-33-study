@@ -46,12 +46,16 @@
         intermediate: [],
         advanced: [],
         all: [],
+        basic_vocab: [],
+        life_sentences: [],
       },
       lastSetIds: {
         beginner: [],
         intermediate: [],
         advanced: [],
         all: [],
+        basic_vocab: [],
+        life_sentences: [],
       },
       seenJp: [], // 전역 출제 문장 이력 (jpCompact 배열, 최대 1000개)
       settings: {
@@ -87,6 +91,8 @@
       intermediate: src && Array.isArray(src.intermediate) ? src.intermediate.slice() : [],
       advanced: src && Array.isArray(src.advanced) ? src.advanced.slice() : [],
       all: src && Array.isArray(src.all) ? src.all.slice() : [],
+      basic_vocab: src && Array.isArray(src.basic_vocab) ? src.basic_vocab.slice() : [],
+      life_sentences: src && Array.isArray(src.life_sentences) ? src.life_sentences.slice() : [],
     };
   }
 
@@ -356,6 +362,8 @@
         intermediate: mergeUniqueStrings(local.recentIds.intermediate, remote.recentIds.intermediate),
         advanced: mergeUniqueStrings(local.recentIds.advanced, remote.recentIds.advanced),
         all: mergeUniqueStrings(local.recentIds.all, remote.recentIds.all),
+        basic_vocab: mergeUniqueStrings(local.recentIds.basic_vocab, remote.recentIds.basic_vocab),
+        life_sentences: mergeUniqueStrings(local.recentIds.life_sentences, remote.recentIds.life_sentences),
       };
       const mergedLastSet = (remoteUpdatedAt || 0) >= (local.updatedAt || 0)
         ? remote.lastSetIds

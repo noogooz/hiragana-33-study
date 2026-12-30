@@ -1,7 +1,7 @@
 (function () {
   'use strict';
 
-  const { charset, grammar: grammarMod, verbs: verbsMod, storage: storageMod, sync: syncMod, speech, generator: generatorMod, ui } = window.KanaApp;
+  const { charset, grammar: grammarMod, verbs: verbsMod, starterData: starterDataMod, storage: storageMod, sync: syncMod, speech, generator: generatorMod, ui } = window.KanaApp;
 
   const store = storageMod.createStorage();
   const gen = generatorMod.createGenerator(store);
@@ -95,11 +95,27 @@
 
     // UI 보조 상태
     studioSubTab: 'grammar',
-    vocabSubTab: 'list',
+    vocabSubTab: 'basic_vocab',
     reviewSubTab: 'wrong',
+    quizDataset: 'corpus',
+    quizStarterCategory: '전체',
     vocabSearch: '',
     vocabPosFilter: '전체',
     vocabOnlyUnmastered: false,
+    basicVocabCategory: '전체',
+    basicVocabSearch: '',
+    basicHideReading: false,
+    basicHideMeaning: false,
+    basicRevealedIds: {},
+    basicOnlyUnmastered: false,
+    lifeSentenceCategory: '전체',
+    lifeSentenceSearch: '',
+    lifeHideReading: false,
+    lifeHideMeaning: false,
+    lifeRevealedIds: {},
+    lifeOnlyUnmastered: false,
+    flashcardDeck: 'basic_vocab',
+    flashcardCategory: '전체',
     flashcardDirection: 'jp2ko',
     flashcardOnlyUnmastered: true,
     flashcardIndex: 0,
@@ -224,6 +240,8 @@
 
     // 0초 즉시 로컬 풀 기반 세트 생성
     appState.questions = gen.buildQuestionSet({
+      dataset: appState.quizDataset,
+      category: appState.quizStarterCategory,
       level: appState.level,
       mode: appState.mode,
       count,
@@ -255,14 +273,19 @@
     renderAll();
 
     if (!opts.silentToast && !appState.reviewCustomItems) {
-      const prog = gen.getDeckProgress(appState.level);
+      const prog = gen.getDeckProgress(appState.level, appState.quizDataset, appState.quizStarterCategory);
       if (prog.total > 0 && prog.remaining === 0) {
-        ui.showToast('🎉 이 난이도의 모든 새 문장을 완주했어요! 다음 세트부터 새 순환을 시작해요.');
+        ui.showToast('🎉 이 세트의 모든 새 문장을 완주했어요! 다음 세트부터 새 순환을 시작해요.');
       }
     }
 
-    // 선택적 백그라운드 AI 프리패치 (버퍼 6개 미만일 때 UI 비차단 보충)
-    if (!appState.reviewCustomItems && store.getState().settings.aiEnabled && gen.getPrefetchStatus().bufferedCount < 6) {
+    // 선택적 백그라운드 AI 프리패치 (기본 33자/확장 코퍼스일 때만)
+    if (
+      !appState.reviewCustomItems &&
+      appState.quizDataset === 'corpus' &&
+      store.getState().settings.aiEnabled &&
+      gen.getPrefetchStatus().bufferedCount < 6
+    ) {
       gen.prefetchAiInBackground(appState.level).then(() => {
         const isTyping =
           appState.manualInputDraft.length > 0 ||
@@ -360,9 +383,26 @@
 
   function renderQuiz() {
     const container = document.getElementById('view-quiz');
+    const isStarterQuiz =
+      appState.quizDataset === 'basic_vocab' || appState.quizDataset === 'life_sentences';
+    const quizCategories = starterDataMod && isStarterQuiz
+      ? appState.quizDataset === 'basic_vocab'
+        ? starterDataMod.BASIC_VOCAB_CATEGORIES
+        : starterDataMod.LIFE_SENTENCE_CATEGORIES
+      : [];
+    const quizCategoryCounts = starterDataMod && isStarterQuiz
+      ? appState.quizDataset === 'basic_vocab'
+        ? starterDataMod.getBasicVocabCategoryCounts()
+        : starterDataMod.getLifeSentenceCategoryCounts()
+      : {};
+
     ui.renderQuizView(
       container,
       {
+        quizDataset: appState.quizDataset,
+        quizStarterCategory: appState.quizStarterCategory,
+        quizCategories,
+        quizCategoryCounts,
         level: appState.level,
         mode: appState.mode,
         questions: appState.questions,
@@ -385,7 +425,7 @@
         speechTranscript: appState.speechTranscript,
         manualInputDraft: appState.manualInputDraft,
         stats: store.getStats(),
-        deckProgress: gen.getDeckProgress(appState.level),
+        deckProgress: gen.getDeckProgress(appState.level, appState.quizDataset, appState.quizStarterCategory),
         aiStatus: gen.getPrefetchStatus(),
         hasAiApiKey: Boolean(store.getState().settings && store.getState().settings.aiApiKey),
         tutorMessages: appState.tutorMessages,
@@ -393,6 +433,16 @@
         tutorLoading: appState.tutorLoading,
       },
       {
+        onChangeQuizDataset: (ds) => {
+          if (appState.quizDataset === 'corpus') rollbackUnansweredFromCurrentSet();
+          appState.quizDataset = ds;
+          appState.quizStarterCategory = '전체';
+          startNewQuestionSet();
+        },
+        onChangeQuizCategory: (cat) => {
+          appState.quizStarterCategory = cat || '전체';
+          startNewQuestionSet();
+        },
         onChangeLevel: (lv) => {
           rollbackUnansweredFromCurrentSet();
           appState.level = lv;
@@ -578,7 +628,7 @@
   }
 
   function rollbackUnansweredFromCurrentSet() {
-    if (appState.reviewCustomItems || !Array.isArray(appState.questions) || appState.questions.length === 0) {
+    if (appState.reviewCustomItems || appState.quizDataset !== 'corpus' || !Array.isArray(appState.questions) || appState.questions.length === 0) {
       return;
     }
     const unansweredIds = [];
@@ -983,6 +1033,26 @@
         search: appState.vocabSearch,
         posFilter: appState.vocabPosFilter,
         onlyUnmastered: appState.vocabOnlyUnmastered,
+        basicVocab: starterDataMod ? starterDataMod.BASIC_VOCAB : [],
+        basicCategories: starterDataMod ? starterDataMod.BASIC_VOCAB_CATEGORIES : [],
+        basicCounts: starterDataMod ? starterDataMod.getBasicVocabCategoryCounts() : {},
+        basicCategory: appState.basicVocabCategory,
+        basicSearch: appState.basicVocabSearch,
+        basicHideReading: appState.basicHideReading,
+        basicHideMeaning: appState.basicHideMeaning,
+        basicRevealedIds: appState.basicRevealedIds,
+        basicOnlyUnmastered: appState.basicOnlyUnmastered,
+        lifeSentences: starterDataMod ? starterDataMod.LIFE_SENTENCES : [],
+        lifeCategories: starterDataMod ? starterDataMod.LIFE_SENTENCE_CATEGORIES : [],
+        lifeCounts: starterDataMod ? starterDataMod.getLifeSentenceCategoryCounts() : {},
+        lifeCategory: appState.lifeSentenceCategory,
+        lifeSearch: appState.lifeSentenceSearch,
+        lifeHideReading: appState.lifeHideReading,
+        lifeHideMeaning: appState.lifeHideMeaning,
+        lifeRevealedIds: appState.lifeRevealedIds,
+        lifeOnlyUnmastered: appState.lifeOnlyUnmastered,
+        flashcardDeck: appState.flashcardDeck,
+        flashcardCategory: appState.flashcardCategory,
         flashcardDirection: appState.flashcardDirection,
         flashcardOnlyUnmastered: appState.flashcardOnlyUnmastered,
         flashcardIndex: appState.flashcardIndex,
@@ -991,6 +1061,108 @@
       {
         onChangeSubTab: (st) => {
           appState.vocabSubTab = st;
+          appState.flashcardFlipped = false;
+          renderVocab();
+        },
+        getStarterTtsText: (entry) => (starterDataMod ? starterDataMod.getTtsText(entry) : (entry.kana || entry.jp)),
+        isBookmarked: (id) => store.isBookmarked(id),
+        onToggleLifeBookmark: (entry) => {
+          if (!starterDataMod) return;
+          const qItem = starterDataMod.toQuizItem(entry, 'life_sentences', starterDataMod.LIFE_SENTENCES);
+          const saved = store.toggleBookmark(qItem);
+          ui.showToast(saved ? '즐겨찾기에 저장했어요 ★' : '즐겨찾기를 해제했어요');
+          renderHeaderAndSummary();
+          renderVocab();
+        },
+        onBasicCategory: (cat) => {
+          appState.basicVocabCategory = cat;
+          appState.basicRevealedIds = {};
+          renderVocab();
+        },
+        onBasicSearch: (val) => {
+          appState.basicVocabSearch = val;
+          renderVocab();
+          const inp = container.querySelector('.basic-vocab-search');
+          if (inp) {
+            inp.focus();
+            inp.setSelectionRange(val.length, val.length);
+          }
+        },
+        onToggleBasicHideReading: () => {
+          appState.basicHideReading = !appState.basicHideReading;
+          appState.basicRevealedIds = {};
+          renderVocab();
+        },
+        onToggleBasicHideMeaning: () => {
+          appState.basicHideMeaning = !appState.basicHideMeaning;
+          appState.basicRevealedIds = {};
+          renderVocab();
+        },
+        onToggleBasicReveal: (id) => {
+          appState.basicRevealedIds[id] = !appState.basicRevealedIds[id];
+          renderVocab();
+        },
+        onToggleBasicUnmastered: () => {
+          appState.basicOnlyUnmastered = !appState.basicOnlyUnmastered;
+          renderVocab();
+        },
+        onLifeCategory: (cat) => {
+          appState.lifeSentenceCategory = cat;
+          appState.lifeRevealedIds = {};
+          renderVocab();
+        },
+        onLifeSearch: (val) => {
+          appState.lifeSentenceSearch = val;
+          renderVocab();
+          const inp = container.querySelector('.life-sentence-search');
+          if (inp) {
+            inp.focus();
+            inp.setSelectionRange(val.length, val.length);
+          }
+        },
+        onToggleLifeHideReading: () => {
+          appState.lifeHideReading = !appState.lifeHideReading;
+          appState.lifeRevealedIds = {};
+          renderVocab();
+        },
+        onToggleLifeHideMeaning: () => {
+          appState.lifeHideMeaning = !appState.lifeHideMeaning;
+          appState.lifeRevealedIds = {};
+          renderVocab();
+        },
+        onToggleLifeReveal: (id) => {
+          appState.lifeRevealedIds[id] = !appState.lifeRevealedIds[id];
+          renderVocab();
+        },
+        onToggleLifeUnmastered: () => {
+          appState.lifeOnlyUnmastered = !appState.lifeOnlyUnmastered;
+          renderVocab();
+        },
+        onJumpToStarterQuiz: (ds, cat) => {
+          appState.quizDataset = ds;
+          appState.quizStarterCategory = cat || '전체';
+          switchTab('quiz');
+          startNewQuestionSet();
+          ui.showToast(`${cat === '전체' ? '' : cat + ' '}퀴즈를 바로 시작했어요!`);
+        },
+        onJumpToStarterFlashcard: (ds, cat) => {
+          appState.flashcardDeck = ds;
+          appState.flashcardCategory = cat || '전체';
+          appState.flashcardIndex = 0;
+          appState.flashcardFlipped = false;
+          appState.vocabSubTab = 'flashcard';
+          renderVocab();
+        },
+        onChangeFlashcardDeck: (deckType) => {
+          appState.flashcardDeck = deckType;
+          appState.flashcardCategory = '전체';
+          appState.flashcardIndex = 0;
+          appState.flashcardFlipped = false;
+          renderVocab();
+        },
+        onChangeFlashcardCategory: (cat) => {
+          appState.flashcardCategory = cat || '전체';
+          appState.flashcardIndex = 0;
           appState.flashcardFlipped = false;
           renderVocab();
         },
@@ -1530,7 +1702,7 @@
           return;
         }
         e.preventDefault();
-        handleSpeak(currentQ.item.jp, e.shiftKey ? 0.7 : 1.0);
+        handleSpeak(currentQ.item.ttsText || currentQ.item.jp, e.shiftKey ? 0.7 : 1.0);
       }
     });
   }

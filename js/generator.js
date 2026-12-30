@@ -7,6 +7,9 @@
   const corpusMod =
     (root.KanaApp && root.KanaApp.corpus) ||
     (typeof require === 'function' ? require('./corpus.js') : null);
+  const starterDataMod =
+    (root.KanaApp && root.KanaApp.starterData) ||
+    (typeof require === 'function' ? require('./starterData.js') : null);
 
   const CODE_LEAK_RE = /```|<\/?[a-z][^>]*>|\{\s*"|\bfunction\b|\bconst\b|\blet\b|\breturn\b/i;
 
@@ -315,6 +318,7 @@
           usedJp.add(compact);
           distractors.push({
             text: cand.jp,
+            kana: cand.kana || '',
             readingKo: cand.readingKo || '',
             meaningKo: cand.meaningKo || '',
           });
@@ -324,11 +328,13 @@
 
       const answerObj = {
         text: answerText,
+        kana: item.kana || '',
         readingKo: item.readingKo || '',
         meaningKo: item.meaningKo || '',
       };
       const options = fisherYatesShuffle([answerObj].concat(distractors.slice(0, 3))).map((opt) => ({
         text: opt.text,
+        kana: opt.kana,
         readingKo: opt.readingKo,
         meaningKo: opt.meaningKo,
         isCorrect: opt.text === answerText,
@@ -652,7 +658,91 @@
       return pool.filter((item) => getItemUnlockedChars(item, unlockedExtraSet).length > 0);
     }
 
-    function getDeckProgress(level) {
+    function getStarterPoolEntries(dataset, category) {
+      if (!starterDataMod) return { entries: [], allEntries: [] };
+      const isLife = dataset === 'life_sentences';
+      const allEntries = isLife ? starterDataMod.LIFE_SENTENCES : starterDataMod.BASIC_VOCAB;
+      const entries = isLife
+        ? starterDataMod.filterLifeSentences(category)
+        : starterDataMod.filterBasicVocab(category);
+      return { entries, allEntries };
+    }
+
+    function buildStarterQuestionSet(options) {
+      const dataset = options.dataset;
+      const category = options.category || '전체';
+      const mode = options.mode || 'reading';
+      const count = options.count || 10;
+
+      const { entries, allEntries } = getStarterPoolEntries(dataset, category);
+      if (entries.length === 0) return [];
+
+      const items = entries.map((e) => starterDataMod.toQuizItem(e, dataset, allEntries));
+      const allItems = allEntries.map((e) => starterDataMod.toQuizItem(e, dataset, allEntries));
+
+      const recentList = storage.getRecentIds(dataset);
+      const recentSet = new Set(recentList);
+      const lastSet = new Set(typeof storage.getLastSetIds === 'function' ? storage.getLastSetIds(dataset) : []);
+
+      let unseen = fisherYatesShuffle(items.filter((it) => !recentSet.has(it.id) && !lastSet.has(it.id)));
+      let picked = unseen.slice(0, count);
+      if (picked.length < count) {
+        const pickedIds = new Set(picked.map((x) => x.id));
+        const poolRest = fisherYatesShuffle(items.filter((it) => !pickedIds.has(it.id) && !lastSet.has(it.id)));
+        picked = picked.concat(poolRest.slice(0, count - picked.length));
+      }
+      if (picked.length < count) {
+        if (items.length >= count && typeof storage.resetRecentIds === 'function') {
+          storage.resetRecentIds(dataset);
+        }
+        const pickedIds = new Set(picked.map((x) => x.id));
+        const finalRest = fisherYatesShuffle(items.filter((it) => !pickedIds.has(it.id)));
+        picked = picked.concat(finalRest.slice(0, count - picked.length));
+      }
+
+      const selectedIds = picked.map((x) => x.id);
+      if (selectedIds.length > 0) {
+        storage.pushRecentIds(dataset, selectedIds, allEntries.length);
+        if (typeof storage.setLastSetIds === 'function') {
+          storage.setLastSetIds(dataset, selectedIds);
+        }
+      }
+
+      const assignedModes = assignQuestionModes(picked, mode).map((qm) =>
+        dataset === 'basic_vocab' && qm === 'ko2jp_build' ? 'ko2jp_choice' : qm
+      );
+
+      return picked.map((item, idx) => {
+        const qMode = assignedModes[idx];
+        const base = {
+          index: idx,
+          questionMode: qMode,
+          item,
+          unlockedChars: [],
+        };
+        if (qMode === 'reading' || qMode === 'meaning' || qMode === 'ko2jp_choice') {
+          const { options: choices, answerText } = buildChoices(item, qMode, allItems);
+          base.choices = choices;
+          base.answerText = answerText;
+        } else if (qMode === 'ko2jp_build') {
+          base.choices = [];
+          base.answerText = item.kana || item.jp;
+          base.tileChallenge = buildTileChallenge(item, allItems);
+        } else {
+          base.choices = [];
+          base.answerText = item.jp;
+        }
+        return base;
+      });
+    }
+
+    function getDeckProgress(level, dataset, category) {
+      if (dataset === 'basic_vocab' || dataset === 'life_sentences') {
+        const { entries } = getStarterPoolEntries(dataset, category);
+        const recentSet = new Set(storage.getRecentIds(dataset));
+        const remaining = entries.filter((e) => !recentSet.has(e.id)).length;
+        return { total: entries.length, remaining };
+      }
       const lv = level || 'beginner';
       const activeCharset = storage.getActiveCharset();
       const strict = storage.isStrict33Mode();
@@ -669,6 +759,9 @@
     }
 
     function buildQuestionSet(options) {
+      if (options && (options.dataset === 'basic_vocab' || options.dataset === 'life_sentences') && !Array.isArray(options.customItems)) {
+        return buildStarterQuestionSet(options);
+      }
       const level = options.level || 'beginner';
       const mode = options.mode || 'reading';
       const count = options.count || 10;
