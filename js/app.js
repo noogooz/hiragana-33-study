@@ -31,7 +31,17 @@
           if (hasAlreadySeen) {
             startNewQuestionSet({ silentToast: true });
           } else {
-            renderAll();
+            const active = document.activeElement;
+            const isTypingInSearch = Boolean(
+              active &&
+              typeof active.matches === 'function' &&
+              active.matches('.basic-vocab-search, .life-sentence-search, .vocab-search, .verb-search-input')
+            );
+            if (isTypingInSearch) {
+              renderHeaderAndSummary();
+            } else {
+              renderAll();
+            }
           }
         }
       )

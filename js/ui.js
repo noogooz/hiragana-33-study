@@ -2037,10 +2037,23 @@
         clearAndAppend(resultsHost, grid);
       }
 
+      let basicRafId = 0;
+      function scheduleBasicResults(val) {
+        if (typeof requestAnimationFrame !== 'function') {
+          renderBasicResults(val);
+          return;
+        }
+        if (basicRafId) cancelAnimationFrame(basicRafId);
+        basicRafId = requestAnimationFrame(() => {
+          basicRafId = 0;
+          renderBasicResults(val);
+        });
+      }
+
       const handleBasicSearchInput = (e) => {
         const val = e.target.value;
         handlers.onBasicSearch(val);
-        renderBasicResults(val);
+        scheduleBasicResults(val);
       };
 
       nodes.push(
@@ -2238,10 +2251,23 @@
         clearAndAppend(resultsHost, list);
       }
 
+      let lifeRafId = 0;
+      function scheduleLifeResults(val) {
+        if (typeof requestAnimationFrame !== 'function') {
+          renderLifeResults(val);
+          return;
+        }
+        if (lifeRafId) cancelAnimationFrame(lifeRafId);
+        lifeRafId = requestAnimationFrame(() => {
+          lifeRafId = 0;
+          renderLifeResults(val);
+        });
+      }
+
       const handleLifeSearchInput = (e) => {
         const val = e.target.value;
         handlers.onLifeSearch(val);
-        renderLifeResults(val);
+        scheduleLifeResults(val);
       };
 
       nodes.push(
@@ -2374,10 +2400,23 @@
         clearAndAppend(resultsHost, grid);
       }
 
+      let vocabListRafId = 0;
+      function scheduleVocabListResults(val) {
+        if (typeof requestAnimationFrame !== 'function') {
+          renderVocabListResults(val);
+          return;
+        }
+        if (vocabListRafId) cancelAnimationFrame(vocabListRafId);
+        vocabListRafId = requestAnimationFrame(() => {
+          vocabListRafId = 0;
+          renderVocabListResults(val);
+        });
+      }
+
       const handleVocabSearchInput = (e) => {
         const val = e.target.value;
         handlers.onSearch(val);
-        renderVocabListResults(val);
+        scheduleVocabListResults(val);
       };
 
       const toolbar = el('div', { className: 'vocab-toolbar' });
@@ -3338,10 +3377,23 @@
         clearAndAppend(resultsHost, list);
       }
 
+      let verbRafId = 0;
+      function scheduleVerbTableResults(val) {
+        if (typeof requestAnimationFrame !== 'function') {
+          renderVerbTableResults(val);
+          return;
+        }
+        if (verbRafId) cancelAnimationFrame(verbRafId);
+        verbRafId = requestAnimationFrame(() => {
+          verbRafId = 0;
+          renderVerbTableResults(val);
+        });
+      }
+
       const handleVerbSearchInput = (e) => {
         const val = e.target.value;
         handlers.onSearch(val);
-        renderVerbTableResults(val);
+        scheduleVerbTableResults(val);
       };
 
       nodes.push(
