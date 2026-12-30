@@ -785,12 +785,6 @@
         },
         onSearch: (val) => {
           appState.verbSearch = val;
-          renderVerbs();
-          const inp = container.querySelector('.verb-search-input');
-          if (inp) {
-            inp.focus();
-            inp.setSelectionRange(val.length, val.length);
-          }
         },
         onChangeTableMode: (mode) => {
           appState.verbTableMode = mode;
@@ -1081,12 +1075,6 @@
         },
         onBasicSearch: (val) => {
           appState.basicVocabSearch = val;
-          renderVocab();
-          const inp = container.querySelector('.basic-vocab-search');
-          if (inp) {
-            inp.focus();
-            inp.setSelectionRange(val.length, val.length);
-          }
         },
         onToggleBasicHideReading: () => {
           appState.basicHideReading = !appState.basicHideReading;
@@ -1113,12 +1101,6 @@
         },
         onLifeSearch: (val) => {
           appState.lifeSentenceSearch = val;
-          renderVocab();
-          const inp = container.querySelector('.life-sentence-search');
-          if (inp) {
-            inp.focus();
-            inp.setSelectionRange(val.length, val.length);
-          }
         },
         onToggleLifeHideReading: () => {
           appState.lifeHideReading = !appState.lifeHideReading;
@@ -1168,12 +1150,6 @@
         },
         onSearch: (val) => {
           appState.vocabSearch = val;
-          renderVocab();
-          const inp = container.querySelector('.vocab-search');
-          if (inp) {
-            inp.focus();
-            inp.setSelectionRange(val.length, val.length);
-          }
         },
         onPosFilter: (pos) => {
           appState.vocabPosFilter = pos;

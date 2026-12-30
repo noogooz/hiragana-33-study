@@ -418,7 +418,18 @@ for (const file of ['js/charset.js', 'js/corpus.js', 'js/grammar.js', 'js/verbs.
   const src = fs.readFileSync(path.resolve(process.cwd(), file), 'utf8');
   assert.equal(/\binnerHTML\b|\bouterHTML\b|document\.write/.test(src), false, `${file}에 안전하지 않은 HTML 삽입이 있음`);
 }
-console.log('✅ 6. 전체 11개 JS 파일 DOM 렌더링 안전성(innerHTML 미사용) 검증 통과');
+// 6-1. 한글 IME 자모 분리 방지 회귀 검증 (검색 입력 시 전체 리렌더·setSelectionRange 금지)
+{
+  const appSrc = fs.readFileSync(path.resolve(process.cwd(), 'js/app.js'), 'utf8');
+  const uiSrc = fs.readFileSync(path.resolve(process.cwd(), 'js/ui.js'), 'utf8');
+  assert.equal(appSrc.includes('setSelectionRange('), false, 'js/app.js에 IME를 깨뜨리는 setSelectionRange 호출이 남아 있음');
+  const compEndCount = (uiSrc.match(/onCompositionEnd:/g) || []).length;
+  assert.ok(compEndCount >= 4, `js/ui.js의 onCompositionEnd 바인딩이 부족함 (${compEndCount} < 4)`);
+  for (const host of ['basic_vocab', 'life_sentences', 'vocab_list', 'verb_table']) {
+    assert.ok(uiSrc.includes(`searchHost: '${host}'`), `js/ui.js에 searchHost '${host}'가 없음`);
+  }
+}
+console.log('✅ 6. 전체 11개 JS 파일 DOM 렌더링 안전성(innerHTML 미사용) 및 한글 IME 검색 보호 검증 통과');
 
 // 7. 문법 10강 & 실전 회화 6편 33자 엄격 검증
 assert.equal(grammarMod.GRAMMAR_LESSONS.length, 10, '문법 강좌는 10개여야 함');
