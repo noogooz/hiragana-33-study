@@ -770,13 +770,19 @@
             (item) => !pickedIds.has(item.id) && getItemUnlockedChars(item, unlockedExtraSet).length > 0
           );
           if (unseenUnlocked.length > 0) {
-            // 10자 이상 다문자 해금 시 해금 글자 2개 이상 포함된 풍부한 문장을 우선 선발 (최대 70%)
+            // 10자 이상 다문자 해금 시 풍부한 일상 회화 문장(ext-r-*)을 최우선 선발 (최대 80%)
             const isRichUnlock = unlockedExtraSet.size >= 10;
             const richCandidates = isRichUnlock
               ? unseenUnlocked.filter((item) => getItemUnlockedChars(item, unlockedExtraSet).length >= 2)
               : [];
-            const sourceUnlocked = richCandidates.length >= 3 ? richCandidates : unseenUnlocked;
-            const quotaRatio = isRichUnlock ? 0.7 : 0.5;
+            const extRCandidates = richCandidates.filter((item) => String(item.id || '').startsWith('ext-r-'));
+            const sourceUnlocked =
+              extRCandidates.length >= 5
+                ? extRCandidates
+                : richCandidates.length >= 3
+                  ? richCandidates
+                  : unseenUnlocked;
+            const quotaRatio = isRichUnlock ? 0.8 : 0.5;
             const maxUnlockedQuota = Math.max(0, Math.min(Math.ceil(count * quotaRatio), count - picked.length));
             const unlockedPicked = pickDiverseItems(sourceUnlocked, maxUnlockedQuota, picked, avoidSimilarItems);
             for (const item of unlockedPicked) {
@@ -1008,6 +1014,7 @@
         'NO kanji, NO katakana, NO small kana (NO っ, ゃ, ゅ, ょ — e.g. NEVER write ちょっと/いっしょ/きょう/でんしゃ/おちゃ/りょこう), NO p-row (ぱぴぷぺぽ), NO English in jp.',
         'GRAMMAR RULE: Progressive actions ("~하고 있어요 / ~하는 중이에요") MUST use "〜て います" / "〜て います か" (e.g. "いま ごはん を たべて います か"). NEVER write ungrammatical て-form + です (NEVER "たべて です か").',
         'TRANSLATION RULE: meaningKo MUST faithfully match the exact words and structure of jp so Korean->Japanese quizzes are fair and natural (e.g. NEVER translate noun-only "いま ごはん です か" as "지금 밥 먹는 중이에요?" — use "지금 식사 시간이에요?").',
+        'KOREAN NATURALNESS: Write meaningKo in natural spoken Korean (real daily conversation/KakaoTalk). NEVER use awkward robotic phrasing like "점심 식사로 할게요" or "뜨거운 물은 아직 괜찮나요?". Focus on high-frequency phrases Japanese natives actually use every day.',
         `Focus theme for this batch: ${theme}.`,
         usedLine,
         examplesLine,

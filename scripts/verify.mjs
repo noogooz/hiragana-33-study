@@ -591,9 +591,28 @@ console.log('✅ 8. 한→일 3종 모드 · 단어장 · 일일목표 · AI 안
 }
 console.log('✅ 9. AI 선생님 바로 질문하기(파싱·history·키없음·타임아웃) 검증 통과');
 
-// 10. 확장 128문장(총 230개) & 유사도 강화 & 62자 다문자 해금 다양성 & removeRecentIds 검증
-assert.equal(corpus.CORPUS_UNLOCKABLE.length, 230, `CORPUS_UNLOCKABLE 개수는 230개여야 함 (현재 ${corpus.CORPUS_UNLOCKABLE.length})`);
+// 10. 확장 298문장(총 400개) & 유사도 강화 & 62자 다문자 해금 다양성 & removeRecentIds 검증
+assert.equal(corpus.CORPUS_UNLOCKABLE.length, 400, `CORPUS_UNLOCKABLE 개수는 400개여야 함 (현재 ${corpus.CORPUS_UNLOCKABLE.length})`);
 {
+  const allCorpus = corpus.CORPUS_33.concat(corpus.CORPUS_UNLOCKABLE);
+  const compactSet = new Set();
+  for (const it of allCorpus) {
+    assert.equal(compactSet.has(it.jpCompact), false, `전체 코퍼스 중복 문장(jpCompact): ${it.id} (${it.jpCompact})`);
+    compactSet.add(it.jpCompact);
+    assert.notEqual(it.meaningKo, '점심 식사로 할게요', `어색한 문구 잔존: ${it.id}`);
+    assert.notEqual(it.meaningKo, '뜨거운 물은 아직 괜찮나요?', `어색한 문구 잔존: ${it.id}`);
+  }
+  const mustExistPhrases = [
+    'ふくろ は いりません',
+    'おかいけい おねがい します',
+    'はじめまして',
+    'かんこく から きました',
+    'にほん に いきたい です',
+  ];
+  for (const phrase of mustExistPhrases) {
+    assert.ok(allCorpus.some((x) => x.jp === phrase), `핵심 일상 문장 누락: ${phrase}`);
+  }
+
   const adv11 = corpus.CORPUS_33.find((x) => x.id === 'adv-11');
   assert.equal(adv11.meaningKo, '안녕하세요, 지금 식사 시간이에요?', 'adv-11 자연스러운 직역 일치 필요');
   const extR105 = corpus.CORPUS_UNLOCKABLE.find((x) => x.id === 'ext-r-105');
@@ -652,7 +671,7 @@ assert.equal(corpus.CORPUS_UNLOCKABLE.length, 230, `CORPUS_UNLOCKABLE 개수는 
     }
   }
   assert.ok(richCount >= 10, `62자 50문제 중 풍부한 ext-r-* 문장이 충분히 포함되어야 함 (현재 ${richCount}개)`);
-  console.log(`✅ 10. 다양성 대개편 검증 통과 (확장 230개, 62자 50문제 중복 0건, 유사 0쌍, ext-r-* ${richCount}개 포함)`);
+  console.log(`✅ 10. 다양성 대개편 검증 통과 (확장 400개, 62자 50문제 중복 0건, 유사 0쌍, ext-r-* ${richCount}개 포함)`);
 }
 
 // 11. 동사 그룹별·활용형 마스터(verbs.js + storage.verbProgress) 검증

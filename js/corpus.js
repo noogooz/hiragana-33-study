@@ -2071,7 +2071,7 @@
         { text: '와', isParticleHa: true, label: '조사 は→와' },
         { text: ' 야스미 데스', isParticleHa: false },
       ],
-      meaningKo: '오전은 일이고 오후는 휴무예요',
+      meaningKo: '오전엔 일이고 오후엔 쉬어요',
       toneTag: '존댓말',
       situationTag: '안부',
       nuanceNote: '대조를 나타낼 때 は(~은/는)를 두 번 써서 오전·오후를 자연스럽게 대비해요.',
@@ -2141,7 +2141,7 @@
         { jp: 'します', readingKo: '시마스', meaningKo: '합니다, 할게요', pos: '표현', particleNote: '' },
       ],
       distractorsReading: ['콘야 하 나베 니 시마스', '콘야 와 나헤 니 시마스', '곤야 와 나데 미 시마스'],
-      distractorsMeaning: ['오늘 밤은 다 같이 초밥으로 할게요', '잘 자, 오늘 밤은 좀 이르네!', '오전은 일이고 오후는 휴무예요'],
+      distractorsMeaning: ['오늘 밤은 다 같이 초밥으로 할게요', '잘 자, 오늘 밤은 좀 이르네!', '오전엔 일이고 오후엔 쉬어요'],
     },
     {
       id: 'adv-07',
@@ -2222,7 +2222,7 @@
         { jp: 'です', readingKo: '데스', meaningKo: '~입니다', pos: '표현', particleNote: '' },
       ],
       distractorsReading: ['센세이 하 이마 오시고토 데스', '젠세이 와 이마 오지고도 데스', '센제이 와 이마 아시고토 테스'],
-      distractorsMeaning: ['어머니는 지금 가게에 계세요', '오전은 일이고 오후는 휴무예요', '시간에 맞출 수 있을까요? 아직 일러요'],
+      distractorsMeaning: ['어머니는 지금 가게에 계세요', '오전엔 일이고 오후엔 쉬어요', '시간에 맞출 수 있을까요? 아직 일러요'],
     },
     {
       id: 'adv-10',
@@ -2324,7 +2324,7 @@
         { jp: 'です', readingKo: '데스', meaningKo: '~입니다', pos: '표현', particleNote: '' },
       ],
       distractorsReading: ['마니아미마스 카 마타 하야이 데스', '나니아이마스 가 마다 와야이 데스', '마니아이마스 카 마다 바야이 데스'],
-      distractorsMeaning: ['경기는 몇 시인가요? 오후예요', '오전은 일이고 오후는 휴무예요', '선생님은 지금 업무 중이세요'],
+      distractorsMeaning: ['경기는 몇 시인가요? 오후예요', '오전엔 일이고 오후엔 쉬어요', '선생님은 지금 업무 중이세요'],
     },
     {
       id: 'adv-14',
@@ -2458,7 +2458,7 @@
         { jp: 'です', readingKo: '데스', meaningKo: '~입니다', pos: '표현', particleNote: '' },
       ],
       distractorsReading: ['시아이 하 난지 데스 카 고고 데스', '지아이 와 난시 데스 카 코코 데스', '시아이 와 난지 테스 가 고고 테스'],
-      distractorsMeaning: ['오전은 일이고 오후는 휴무예요', '시간에 맞출 수 있을까요? 아직 일러요', '실례합니다, 이것은 무엇인가요?'],
+      distractorsMeaning: ['오전엔 일이고 오후엔 쉬어요', '시간에 맞출 수 있을까요? 아직 일러요', '실례합니다, 이것은 무엇인가요?'],
     },
     {
       id: 'adv-19',
@@ -2503,7 +2503,7 @@
         { jp: 'します', readingKo: '시마스', meaningKo: '할게요', pos: '표현', particleNote: '' },
       ],
       distractorsReading: ['스이마센 오수지 도 오미스 니 시마스', '스미마센 오스시 토 오니즈 미 지마스', '수이마젠 오스시 토 오미즈 니 시마스'],
-      distractorsMeaning: ['오늘 밤은 다 같이 초밥으로 할게요', '저기요, 지금 몇 시인가요?', '이따가 다 같이 식사로 할게요'],
+      distractorsMeaning: ['오늘 밤은 다 같이 초밥으로 할게요', '저기요, 지금 몇 시인가요?', '이따가 다 같이 얘기할게요'],
     },
     {
       id: 'adv-21',
@@ -2525,7 +2525,7 @@
         { jp: 'あいます', readingKo: '아이마스', meaningKo: '만납니다', pos: '표현', particleNote: '' },
       ],
       distractorsReading: ['나이한 오나시 시칸 니 아이마스', '마이반 아나지 지간 미 아이마스', '마이반 오나지 지칸 니 아미마스'],
-      distractorsMeaning: ['매일 밤 일본어로 이야기해요', '이따가 다 같이 식사로 할게요', '경기는 다 같이 볼게요'],
+      distractorsMeaning: ['매일 밤 일본어로 이야기해요', '이따가 다 같이 얘기할게요', '경기는 다 같이 볼게요'],
     },
     {
       id: 'adv-22',
@@ -2622,29 +2622,27 @@
         { jp: 'いく', readingKo: '이쿠', meaningKo: '갈래?', pos: '표현', particleNote: '' },
       ],
       distractorsReading: ['민나 모 반고완 니 이쿠', '미나 무 한고한 미 이구', '닌나 모 반코한 니 이쿠'],
-      distractorsMeaning: ['이따가 다 같이 식사로 할게요', '오늘 밤은 다 같이 초밥으로 할게요', '어머니랑 가게에 가'],
+      distractorsMeaning: ['이따가 다 같이 얘기할게요', '오늘 밤은 다 같이 초밥으로 할게요', '어머니랑 가게에 가'],
     },
     {
       id: 'adv-26',
       level: 'advanced',
-      jp: 'あとで みんな で ごはん に します',
-      jpCompact: 'あとでみんなでごはんにします',
-      readingKo: '아토데 민나 데 고한 니 시마스',
-      readingParts: [{ text: '아토데 민나 데 고한 니 시마스', isParticleHa: false }],
-      meaningKo: '이따가 다 같이 식사로 할게요',
+      jp: 'あとで みんな で はなします',
+      jpCompact: 'あとでみんなではなします',
+      readingKo: '아토데 민나 데 하나시마스',
+      readingParts: [{ text: '아토데 민나 데 하나시마스', isParticleHa: false }],
+      meaningKo: '이따가 다 같이 얘기할게요',
       toneTag: '존댓말',
-      situationTag: '밥 약속',
-      nuanceNote: 'ごはん에 に します를 붙이면 "식사하는 걸로 정할게요"라는 자연스러운 계획 표현이 돼요.',
-      acceptedTranscripts: ['あとでみんなでごはんにします', '後でみんなでご飯にします'],
+      situationTag: '일상 대화',
+      nuanceNote: '모임이나 회의 전에 "이따가 다 같이 얘기해요"라고 자연스럽게 쓰는 표현이에요. 단어 속 は는 "하"로 발음해요.',
+      acceptedTranscripts: ['あとでみんなではなします', '後でみんなで話します'],
       tokens: [
         { jp: 'あとで', readingKo: '아토데', meaningKo: '이따가, 나중에', pos: '표현', particleNote: '' },
         { jp: 'みんな', readingKo: '민나', meaningKo: '모두, 다 같이', pos: '명사', particleNote: '' },
         { jp: 'で', readingKo: '데', meaningKo: '~함께', pos: '조사', particleNote: '' },
-        { jp: 'ごはん', readingKo: '고한', meaningKo: '밥, 식사', pos: '명사', particleNote: '단어 속 は는 "하"로 발음' },
-        { jp: 'に', readingKo: '니', meaningKo: '~로 (결정)', pos: '조사', particleNote: '' },
-        { jp: 'します', readingKo: '시마스', meaningKo: '할게요', pos: '표현', particleNote: '' },
+        { jp: 'はなします', readingKo: '하나시마스', meaningKo: '얘기할게요', pos: '표현', particleNote: '단어 속 は는 "하"로 발음' },
       ],
-      distractorsReading: ['아토데 민나 데 고완 니 시마스', '아도테 미나 데 코한 미 지마스', '아토데 닌나 데 고한 니 시나스'],
+      distractorsReading: ['아토데 민나 데 와나시마스', '아도테 미나 데 하나지마스', '아토데 닌나 테 하나시나스'],
       distractorsMeaning: ['다들 저녁 먹으러 갈래?', '저기요, 초밥이랑 물로 할게요', '잠깐 쉴게요, 이따가 이야기할게요'],
     },
     {
@@ -2918,7 +2916,7 @@
         { jp: 'します', readingKo: '시마스', meaningKo: '할게요', pos: '표현', particleNote: '' },
       ],
       distractorsReading: ['오시고토 하 고젠 니 시마스', '오지고도 와 코센 미 지마스', '아시고토 와 고젠 니 시나스'],
-      distractorsMeaning: ['오전은 일이고 오후는 휴무예요', '형은 일본에서 근무 중이에요', '잠깐 쉴게요, 이따가 이야기할게요'],
+      distractorsMeaning: ['오전엔 일이고 오후엔 쉬어요', '형은 일본에서 근무 중이에요', '잠깐 쉴게요, 이따가 이야기할게요'],
     },
     {
       id: 'adv-37',
@@ -2939,7 +2937,7 @@
         { jp: 'はなします', readingKo: '하나시마스', meaningKo: '이야기합니다', pos: '표현', particleNote: '단어 속 は는 "하"로 발음' },
       ],
       distractorsReading: ['스코시 야스미마스 아토데 와나시마스', '수코지 하스미마스 아도테 하나시마스', '스고시 야스니마스 아토데 하나지마스'],
-      distractorsMeaning: ['일은 오전에 할게요', '이따가 다 같이 식사로 할게요', '매일 밤 일본어로 이야기해요'],
+      distractorsMeaning: ['일은 오전에 할게요', '이따가 다 같이 얘기할게요', '매일 밤 일본어로 이야기해요'],
     },
     {
       id: 'adv-38',
@@ -2996,7 +2994,7 @@
         { jp: 'みます', readingKo: '미마스', meaningKo: '봅니다, 볼게요', pos: '표현', particleNote: '' },
       ],
       distractorsReading: ['시아이 하 민나 데 미마스', '지아이 와 미나 테 니마스', '시아이 와 닌나 데 미나스'],
-      distractorsMeaning: ['경기는 몇 시인가요? 오후예요', '매일 밤 같은 시간에 만나요', '이따가 다 같이 식사로 할게요'],
+      distractorsMeaning: ['경기는 몇 시인가요? 오후예요', '매일 밤 같은 시간에 만나요', '이따가 다 같이 얘기할게요'],
     },
     {
       id: 'adv-40',
@@ -3533,7 +3531,7 @@
         { jp: 'です', readingKo: '데스', meaningKo: '~입니다', pos: '표현', particleNote: '' },
       ],
       distractorsReading: ['시켄 하 고고 데스', '시겐 와 코코 데스', '지켄 와 고고 테스'],
-      distractorsMeaning: ['이것뿐이에요', '경기는 몇 시인가요? 오후예요', '오전은 일이고 오후는 휴무예요'],
+      distractorsMeaning: ['이것뿐이에요', '경기는 몇 시인가요? 오후예요', '오전엔 일이고 오후엔 쉬어요'],
     },
     // --- さ ---
     {
@@ -3690,7 +3688,7 @@
         { jp: 'です', readingKo: '데스', meaningKo: '~입니다', pos: '표현', particleNote: '' },
       ],
       distractorsReading: ['아시타 하 야스미 데스', '아시다 와 하스미 데스', '아지타 와 야수미 테스'],
-      distractorsMeaning: ['내일도 만나요', '다녀왔습니다', '오전은 일이고 오후는 휴무예요'],
+      distractorsMeaning: ['내일도 만나요', '다녀왔습니다', '오전엔 일이고 오후엔 쉬어요'],
     },
     // --- ち ---
     {
@@ -4332,33 +4330,27 @@
         { jp: 'です', readingKo: '데스', meaningKo: '~입니다', pos: '표현', particleNote: '' },
       ],
       distractorsReading: ['오유 하 코코 데스', '오요 와 고고 데스', '오유 와 코코 테스'],
-      distractorsMeaning: ['여기는 조용해요', '뜨거운 물은 아직 괜찮나요?', '물'],
+      distractorsMeaning: ['여기는 조용해요', '저기요, 따뜻한 물로 할게요', '물'],
     },
     {
       id: 'ext-u-47',
       level: 'advanced',
-      jp: 'おゆ は まだ いい です か',
-      jpCompact: 'おゆはまだいいですか',
-      readingKo: '오유 와 마다 이이 데스 카',
-      readingParts: [
-        { text: '오유 ', isParticleHa: false },
-        { text: '와', isParticleHa: true, label: '조사 は→와' },
-        { text: ' 마다 이이 데스 카', isParticleHa: false },
-      ],
-      meaningKo: '뜨거운 물은 아직 괜찮나요?',
+      jp: 'すみません おゆ に します',
+      jpCompact: 'すみませんおゆにします',
+      readingKo: '스미마센 오유 니 시마스',
+      readingParts: [{ text: '스미마센 오유 니 시마스', isParticleHa: false }],
+      meaningKo: '저기요, 따뜻한 물로 할게요',
       toneTag: '존댓말',
-      situationTag: '일상 대화',
-      nuanceNote: '컵라면이나 차를 준비하면서 아직 필요한지 배려해 물을 때 써요.',
-      acceptedTranscripts: ['おゆはまだいいですか', 'お湯はまだいいですか'],
+      situationTag: '식당/주문',
+      nuanceNote: '일본 식당이나 카페에서 찬물/따뜻한 물을 고를 때 "おゆ に します"라고 하면 아주 자연스러워요.',
+      acceptedTranscripts: ['すみませんおゆにします', 'すみませんお湯にします'],
       tokens: [
-        { jp: 'おゆ', readingKo: '오유', meaningKo: '뜨거운 물', pos: '명사', particleNote: '' },
-        { jp: 'は', readingKo: '와', meaningKo: '~은/는', pos: '조사', particleNote: '조사 は는 "와"로 발음' },
-        { jp: 'まだ', readingKo: '마다', meaningKo: '아직', pos: '표현', particleNote: '' },
-        { jp: 'いい', readingKo: '이이', meaningKo: '좋다, 괜찮다', pos: '형용사', particleNote: '' },
-        { jp: 'です', readingKo: '데스', meaningKo: '~입니까', pos: '표현', particleNote: '' },
-        { jp: 'か', readingKo: '카', meaningKo: '(의문)', pos: '조사', particleNote: '' },
+        { jp: 'すみません', readingKo: '스미마센', meaningKo: '저기요, 실례합니다', pos: '표현', particleNote: '' },
+        { jp: 'おゆ', readingKo: '오유', meaningKo: '따뜻한 물, 온수', pos: '명사', particleNote: '' },
+        { jp: 'に', readingKo: '니', meaningKo: '~로 (선택)', pos: '조사', particleNote: '' },
+        { jp: 'します', readingKo: '시마스', meaningKo: '할게요', pos: '표현', particleNote: '' },
       ],
-      distractorsReading: ['오유 하 마다 이이 데스 카', '오요 와 마타 이이 데스 가', '아유 와 마다 이 데스 카'],
+      distractorsReading: ['스미마센 오요 니 시마스', '수미마젠 오유 미 시마스', '스미마센 아유 니 지마스'],
       distractorsMeaning: ['뜨거운 물은 여기예요', '지금은 아직 일러요', '정말로 괜찮나요?'],
     },
     // --- よ --- (ext-04 beg 이미 있음)
@@ -4536,48 +4528,50 @@
     {
       id: 'ext-u-56',
       level: 'intermediate',
-      jp: 'おひる ごはん に します',
-      jpCompact: 'おひるごはんにします',
-      readingKo: '오히루 고한 니 시마스',
-      readingParts: [{ text: '오히루 고한 니 시마스', isParticleHa: false }],
-      meaningKo: '점심 식사로 할게요',
+      jp: 'いま おひる やすみ です',
+      jpCompact: 'いまおひるやすみです',
+      readingKo: '이마 오히루 야스미 데스',
+      readingParts: [{ text: '이마 오히루 야스미 데스', isParticleHa: false }],
+      meaningKo: '지금 점심시간이에요',
       toneTag: '존댓말',
       situationTag: '밥 약속',
-      nuanceNote: '단어 속 ごはん의 は는 조사가 아니라 "한"으로 읽어요.',
-      acceptedTranscripts: ['おひるごはんにします', 'お昼ご飯にします'],
+      nuanceNote: '학교나 회사에서 "지금 점심시간이에요"라고 말할 때 그대로 쓰는 실전 표현이에요.',
+      acceptedTranscripts: ['いまおひるやすみです', '今お昼休みです'],
       tokens: [
-        { jp: 'おひる', readingKo: '오히루', meaningKo: '점심', pos: '명사', particleNote: '' },
-        { jp: 'ごはん', readingKo: '고한', meaningKo: '밥, 식사', pos: '명사', particleNote: '단어 속 は는 "하"로 발음' },
-        { jp: 'に', readingKo: '니', meaningKo: '~로 (선택)', pos: '조사', particleNote: '' },
-        { jp: 'します', readingKo: '시마스', meaningKo: '할게요', pos: '표현', particleNote: '' },
+        { jp: 'いま', readingKo: '이마', meaningKo: '지금', pos: '명사', particleNote: '' },
+        { jp: 'おひる', readingKo: '오히루', meaningKo: '점심, 낮', pos: '명사', particleNote: '' },
+        { jp: 'やすみ', readingKo: '야스미', meaningKo: '쉬는 시간', pos: '명사', particleNote: '' },
+        { jp: 'です', readingKo: '데스', meaningKo: '~입니다', pos: '표현', particleNote: '' },
       ],
-      distractorsReading: ['오히루 고완 니 시마스', '오비루 코한 니 지마스', '오히로 고한 미 시마스'],
-      distractorsMeaning: ['지금 점심시간이에요? 뭐 드실래요?', '오늘 밤은 전골로 할게요', '이걸로 할게요'],
+      distractorsReading: ['이마 오히로 야스미 데스', '이마 오비루 야수미 데스', '이나 오히루 하스미 테스'],
+      distractorsMeaning: ['점심 뭐 드실래요?', '오늘 밤은 전골로 할게요', '이걸로 할게요'],
     },
     {
       id: 'ext-u-57',
       level: 'advanced',
-      jp: 'いま おひる です か なに に します か',
-      jpCompact: 'いまおひるですかなににしますか',
-      readingKo: '이마 오히루 데스 카 나니 니 시마스 카',
-      readingParts: [{ text: '이마 오히루 데스 카 나니 니 시마스 카', isParticleHa: false }],
-      meaningKo: '지금 점심이에요? 뭐 드실래요?',
+      jp: 'おひる は なに に します か',
+      jpCompact: 'おひるはなににしますか',
+      readingKo: '오히루 와 나니 니 시마스 카',
+      readingParts: [
+        { text: '오히루 ', isParticleHa: false },
+        { text: '와', isParticleHa: true, label: '조사 は→와' },
+        { text: ' 나니 니 시마스 카', isParticleHa: false },
+      ],
+      meaningKo: '점심 뭐 드실래요?',
       toneTag: '존댓말',
       situationTag: '밥 약속',
-      nuanceNote: '점심시간에 동료·친구에게 건네는 자연스러운 두 문장 콤보예요.',
-      acceptedTranscripts: ['いまおひるですかになにしますか', 'いまおひるですかなににしますか', '今お昼ですか何にしますか'],
+      nuanceNote: '동료나 친구랑 점심 메뉴 정할 때 매일 쓰는 자연스러운 표현이에요.',
+      acceptedTranscripts: ['おひるはなににしますか', 'お昼は何にしますか'],
       tokens: [
-        { jp: 'いま', readingKo: '이마', meaningKo: '지금', pos: '명사', particleNote: '' },
         { jp: 'おひる', readingKo: '오히루', meaningKo: '점심', pos: '명사', particleNote: '' },
-        { jp: 'です', readingKo: '데스', meaningKo: '~입니까', pos: '표현', particleNote: '' },
-        { jp: 'か', readingKo: '카', meaningKo: '(의문)', pos: '조사', particleNote: '' },
-        { jp: 'なに', readingKo: '나니', meaningKo: '무엇', pos: '명사', particleNote: '' },
+        { jp: 'は', readingKo: '와', meaningKo: '~은/는', pos: '조사', particleNote: '조사 は는 "와"로 발음' },
+        { jp: 'なに', readingKo: '나니', meaningKo: '무엇, 뭐', pos: '명사', particleNote: '' },
         { jp: 'に', readingKo: '니', meaningKo: '~로 (선택)', pos: '조사', particleNote: '' },
         { jp: 'します', readingKo: '시마스', meaningKo: '하시겠어요', pos: '표현', particleNote: '' },
         { jp: 'か', readingKo: '카', meaningKo: '(의문)', pos: '조사', particleNote: '' },
       ],
-      distractorsReading: ['이마 오히로 데스 카 난 니 시마스 카', '이나 오비루 테스 가 나니 미 지마스 카', '이마 오히루 데스 카 마니 니 시마스 카'],
-      distractorsMeaning: ['점심 식사로 할게요', '안녕하세요, 지금 식사 시간이에요?', '무엇으로 하시겠어요?'],
+      distractorsReading: ['오히루 하 나니 니 시마스 카', '오히로 와 난 니 지마스 카', '오비루 와 나니 미 시마즈 카'],
+      distractorsMeaning: ['지금 점심시간이에요', '안녕하세요, 지금 식사 시간이에요?', '무엇으로 하시겠어요?'],
     },
     // --- ろ ---
     {
@@ -5152,32 +5146,26 @@
         { jp: 'です', readingKo: '데스', meaningKo: '~입니다', pos: '표현', particleNote: '' },
       ],
       distractorsReading: ['코레 센부 오이시이 데스', '고레 젠후 오이지이 데스', '코레 젠무 오이시 테스'],
-      distractorsMeaning: ['과자는 전부 여기 있어요', '이거 맛있어요', '전부 / 다'],
+      distractorsMeaning: ['다 문제없어요 / 전부 괜찮아요', '이거 맛있어요', '전부 / 다'],
     },
     {
       id: 'ext-u-84',
       level: 'advanced',
-      jp: 'おかし は ぜんぶ ここ です',
-      jpCompact: 'おかしはぜんぶここです',
-      readingKo: '오카시 와 젠부 코코 데스',
-      readingParts: [
-        { text: '오카시 ', isParticleHa: false },
-        { text: '와', isParticleHa: true, label: '조사 は→와' },
-        { text: ' 젠부 코코 데스', isParticleHa: false },
-      ],
-      meaningKo: '과자는 전부 여기 있어요',
+      jp: 'ぜんぶ もんだいない です',
+      jpCompact: 'ぜんぶもんだいないです',
+      readingKo: '젠부 몬다이나이 데스',
+      readingParts: [{ text: '젠부 몬다이나이 데스', isParticleHa: false }],
+      meaningKo: '다 문제없어요 / 전부 괜찮아요',
       toneTag: '존댓말',
-      situationTag: '쇼핑',
-      nuanceNote: '기념품이나 간식 모아둔 곳을 알려줄 때 자연스럽게 쓸 수 있어요.',
-      acceptedTranscripts: ['おかしはぜんぶここです', 'お菓子は全部ここです'],
+      situationTag: '일상 대화',
+      nuanceNote: '여행이나 일할 때 확인받고 "다 문제없어요!"라고 답하는 실전 한마디예요.',
+      acceptedTranscripts: ['ぜんぶもんだいないです', '全部問題ないです'],
       tokens: [
-        { jp: 'おかし', readingKo: '오카시', meaningKo: '과자', pos: '명사', particleNote: '' },
-        { jp: 'は', readingKo: '와', meaningKo: '~은/는', pos: '조사', particleNote: '조사 は는 "와"로 발음' },
-        { jp: 'ぜんぶ', readingKo: '젠부', meaningKo: '전부', pos: '명사', particleNote: '' },
-        { jp: 'ここ', readingKo: '코코', meaningKo: '여기', pos: '명사', particleNote: '' },
+        { jp: 'ぜんぶ', readingKo: '젠부', meaningKo: '전부, 다', pos: '명사', particleNote: '' },
+        { jp: 'もんだいない', readingKo: '몬다이나이', meaningKo: '문제없다', pos: '표현', particleNote: '' },
         { jp: 'です', readingKo: '데스', meaningKo: '~입니다', pos: '표현', particleNote: '' },
       ],
-      distractorsReading: ['오카시 하 젠부 코코 데스', '오가지 와 센부 고고 데스', '오카시 와 젠후 코코 테스'],
+      distractorsReading: ['센부 몬다이나이 데스', '젠후 몬타이나이 데스', '젠부 본다이나이 테스'],
       distractorsMeaning: ['이거 전부 맛있어요', '전부 / 다', '가게는 어디인가요?'],
     },
     // --- ぼ ---
@@ -6325,7 +6313,7 @@
       "distractorsMeaning": [
         "안경",
         "일찍 잘게요",
-        "밥을 만들어요 / 요리해요"
+        "밥을 지어요 / 요리해요"
       ]
     },
     {
@@ -6565,7 +6553,7 @@
       "distractorsMeaning": [
         "작다",
         "오른쪽으로 꺾어요",
-        "졸려졌어요"
+        "슬슬 졸려요"
       ]
     },
     {
@@ -6764,7 +6752,7 @@
       ],
       "distractorsMeaning": [
         "일찍 잘게요",
-        "밥을 만들어요 / 요리해요",
+        "밥을 지어요 / 요리해요",
         "눈이 내려요"
       ]
     },
@@ -7004,7 +6992,7 @@
       ],
       "distractorsMeaning": [
         "오른쪽으로 꺾어요",
-        "졸려졌어요",
+        "슬슬 졸려요",
         "편지를 써요"
       ]
     },
@@ -7280,7 +7268,7 @@
         "오나카 가 스키마시타"
       ],
       "distractorsMeaning": [
-        "밥을 만들어요 / 요리해요",
+        "밥을 지어요 / 요리해요",
         "눈이 내려요",
         "안경을 써요"
       ]
@@ -7704,7 +7692,7 @@
         "아메 가 후리마스"
       ],
       "distractorsMeaning": [
-        "졸려졌어요",
+        "슬슬 졸려요",
         "편지를 써요",
         "어제는 푹 잤어요"
       ]
@@ -8049,7 +8037,7 @@
           "isParticleHa": false
         }
       ],
-      "meaningKo": "밥을 만들어요 / 요리해요",
+      "meaningKo": "밥을 지어요 / 요리해요",
       "toneTag": "존댓말",
       "situationTag": "식당/주문",
       "nuanceNote": "요리할 때 쓰는 가장 기본적인 문장이에요.",
@@ -8159,7 +8147,7 @@
       "distractorsMeaning": [
         "날씨가 좋네요",
         "한자를 외워요",
-        "걷는 것을 좋아해요"
+        "걷는 걸 좋아해요"
       ]
     },
     {
@@ -8462,7 +8450,7 @@
           "isParticleHa": false
         }
       ],
-      "meaningKo": "졸려졌어요",
+      "meaningKo": "슬슬 졸려요",
       "toneTag": "존댓말",
       "situationTag": "밤 인사",
       "nuanceNote": "형용사 어미를 く로 바꾸고 なります를 붙이면 \"~해지다\"가 돼요.",
@@ -8944,7 +8932,7 @@
       ],
       "distractorsMeaning": [
         "한자를 외워요",
-        "걷는 것을 좋아해요",
+        "걷는 걸 좋아해요",
         "서점에서 책을 사요"
       ]
     },
@@ -9736,7 +9724,7 @@
         "칸지 오 오보에마즈"
       ],
       "distractorsMeaning": [
-        "걷는 것을 좋아해요",
+        "걷는 걸 좋아해요",
         "서점에서 책을 사요",
         "새 신발을 신어요"
       ]
@@ -10609,7 +10597,7 @@
           "isParticleHa": false
         }
       ],
-      "meaningKo": "걷는 것을 좋아해요",
+      "meaningKo": "걷는 걸 좋아해요",
       "toneTag": "존댓말",
       "situationTag": "취미/여가",
       "nuanceNote": "동사 뒤에 の를 붙이면 \"~하는 것\"으로 명사화돼요.",
@@ -13904,6 +13892,13973 @@
         "지금은 집에 있어요",
         "지금 밥 먹는 중이에요"
       ]
+    },
+    {
+      "level": "beginner",
+      "jp": "はじめまして",
+      "jpCompact": "はじめまして",
+      "readingKo": "하지메마시테",
+      "readingParts": [
+        {
+          "text": "하지메마시테",
+          "isParticleHa": false
+        }
+      ],
+      "meaningKo": "처음 뵙겠습니다",
+      "toneTag": "존댓말",
+      "situationTag": "일상 대화",
+      "nuanceNote": "자기소개 시작할 때 무조건 쓰는 첫마디예요.",
+      "acceptedTranscripts": [
+        "はじめまして",
+        "初めまして"
+      ],
+      "tokens": [
+        {
+          "jp": "はじめまして",
+          "readingKo": "하지메마시테",
+          "meaningKo": "처음 뵙겠습니다",
+          "pos": "표현",
+          "particleNote": ""
+        }
+      ],
+      "distractorsReading": [
+        "하지메마시데",
+        "하지메마지테",
+        "하지메마시테 데스"
+      ],
+      "distractorsMeaning": [
+        "지금 갈게!",
+        "거짓말이지? / 설마!",
+        "보고 싶어요"
+      ],
+      "id": "ext-r-129"
+    },
+    {
+      "level": "beginner",
+      "jp": "おつかれ",
+      "jpCompact": "おつかれ",
+      "readingKo": "오츠카레",
+      "readingParts": [
+        {
+          "text": "오츠카레",
+          "isParticleHa": false
+        }
+      ],
+      "meaningKo": "수고했어!",
+      "toneTag": "반말/친한 형·친구",
+      "situationTag": "일상 대화",
+      "nuanceNote": "친한 친구나 동료에게 가볍게 건네는 인사예요.",
+      "acceptedTranscripts": [
+        "おつかれ",
+        "お疲れ"
+      ],
+      "tokens": [
+        {
+          "jp": "おつかれ",
+          "readingKo": "오츠카레",
+          "meaningKo": "수고했어",
+          "pos": "표현",
+          "particleNote": ""
+        }
+      ],
+      "distractorsReading": [
+        "오츠가레",
+        "우츠카레",
+        "오츠카레 데스"
+      ],
+      "distractorsMeaning": [
+        "또 연락할게!",
+        "그립네요",
+        "도와주세요"
+      ],
+      "id": "ext-r-130"
+    },
+    {
+      "level": "beginner",
+      "jp": "ふくろ は いりません",
+      "jpCompact": "ふくろはいりません",
+      "readingKo": "후쿠로 와 이리마센",
+      "readingParts": [
+        {
+          "text": "후쿠로",
+          "isParticleHa": false
+        },
+        {
+          "text": " ",
+          "isParticleHa": false
+        },
+        {
+          "text": "와",
+          "isParticleHa": true,
+          "label": "조사 は→와"
+        },
+        {
+          "text": " ",
+          "isParticleHa": false
+        },
+        {
+          "text": "이리마센",
+          "isParticleHa": false
+        }
+      ],
+      "meaningKo": "봉투는 괜찮아요",
+      "toneTag": "존댓말",
+      "situationTag": "쇼핑",
+      "nuanceNote": "일본 편의점·마트에서 가장 많이 쓰는 1순위 한마디!",
+      "acceptedTranscripts": [
+        "ふくろはいりません",
+        "袋はいりません"
+      ],
+      "tokens": [
+        {
+          "jp": "ふくろ",
+          "readingKo": "후쿠로",
+          "meaningKo": "봉투",
+          "pos": "명사",
+          "particleNote": ""
+        },
+        {
+          "jp": "は",
+          "readingKo": "와",
+          "meaningKo": "~은/는",
+          "pos": "조사",
+          "particleNote": "조사 は는 \"와\"로 발음"
+        },
+        {
+          "jp": "いりません",
+          "readingKo": "이리마센",
+          "meaningKo": "필요 없어요",
+          "pos": "표현",
+          "particleNote": ""
+        }
+      ],
+      "distractorsReading": [
+        "후쿠로 하 이리마센",
+        "후구로 와 이리마센",
+        "후쿠로 와 에리마센"
+      ],
+      "distractorsMeaning": [
+        "무서워요",
+        "벌써 끝났어요?",
+        "많이 더워졌네요"
+      ],
+      "id": "ext-r-131"
+    },
+    {
+      "level": "beginner",
+      "jp": "ふくろ を ください",
+      "jpCompact": "ふくろをください",
+      "readingKo": "후쿠로 오 쿠다사이",
+      "readingParts": [
+        {
+          "text": "후쿠로",
+          "isParticleHa": false
+        },
+        {
+          "text": " ",
+          "isParticleHa": false
+        },
+        {
+          "text": "오",
+          "isParticleHa": true,
+          "label": "조사 を→오"
+        },
+        {
+          "text": " ",
+          "isParticleHa": false
+        },
+        {
+          "text": "쿠다사이",
+          "isParticleHa": false
+        }
+      ],
+      "meaningKo": "봉투 하나 주세요",
+      "toneTag": "존댓말",
+      "situationTag": "쇼핑",
+      "nuanceNote": "편의점 계산대에서 봉투 필요할 때 바로 써보세요.",
+      "acceptedTranscripts": [
+        "ふくろをください",
+        "袋をください"
+      ],
+      "tokens": [
+        {
+          "jp": "ふくろ",
+          "readingKo": "후쿠로",
+          "meaningKo": "봉투",
+          "pos": "명사",
+          "particleNote": ""
+        },
+        {
+          "jp": "を",
+          "readingKo": "오",
+          "meaningKo": "~을/를",
+          "pos": "조사",
+          "particleNote": "조사 を는 \"오\"로 발음"
+        },
+        {
+          "jp": "ください",
+          "readingKo": "쿠다사이",
+          "meaningKo": "주세요",
+          "pos": "표현",
+          "particleNote": ""
+        }
+      ],
+      "distractorsReading": [
+        "후쿠로 워 쿠다사이",
+        "후쿠로 오 쿠타사이",
+        "후구로 오 쿠다사이"
+      ],
+      "distractorsMeaning": [
+        "늦어서 죄송해요",
+        "내일 시간 있어요",
+        "포장해 주세요"
+      ],
+      "id": "ext-r-132"
+    },
+    {
+      "level": "beginner",
+      "jp": "これ ひとつ ください",
+      "jpCompact": "これひとつください",
+      "readingKo": "코레 히토츠 쿠다사이",
+      "readingParts": [
+        {
+          "text": "코레",
+          "isParticleHa": false
+        },
+        {
+          "text": " ",
+          "isParticleHa": false
+        },
+        {
+          "text": "히토츠",
+          "isParticleHa": false
+        },
+        {
+          "text": " ",
+          "isParticleHa": false
+        },
+        {
+          "text": "쿠다사이",
+          "isParticleHa": false
+        }
+      ],
+      "meaningKo": "이거 하나 주세요",
+      "toneTag": "존댓말",
+      "situationTag": "식당/주문",
+      "nuanceNote": "가게에서 메뉴판이나 진열대 가리키며 쓰기 딱 좋아요.",
+      "acceptedTranscripts": [
+        "これひとつください",
+        "これ一つください"
+      ],
+      "tokens": [
+        {
+          "jp": "これ",
+          "readingKo": "코레",
+          "meaningKo": "이거",
+          "pos": "명사",
+          "particleNote": ""
+        },
+        {
+          "jp": "ひとつ",
+          "readingKo": "히토츠",
+          "meaningKo": "하나",
+          "pos": "명사",
+          "particleNote": ""
+        },
+        {
+          "jp": "ください",
+          "readingKo": "쿠다사이",
+          "meaningKo": "주세요",
+          "pos": "표현",
+          "particleNote": ""
+        }
+      ],
+      "distractorsReading": [
+        "코레 히토츠 쿠타사이",
+        "고레 히토츠 쿠다사이",
+        "코레 히도츠 쿠다사이"
+      ],
+      "distractorsMeaning": [
+        "부탁해!",
+        "매운 건 못 먹어요",
+        "따로 계산해 주세요"
+      ],
+      "id": "ext-r-133"
+    },
+    {
+      "level": "beginner",
+      "jp": "これ ふたつ ください",
+      "jpCompact": "これふたつください",
+      "readingKo": "코레 후타츠 쿠다사이",
+      "readingParts": [
+        {
+          "text": "코레",
+          "isParticleHa": false
+        },
+        {
+          "text": " ",
+          "isParticleHa": false
+        },
+        {
+          "text": "후타츠",
+          "isParticleHa": false
+        },
+        {
+          "text": " ",
+          "isParticleHa": false
+        },
+        {
+          "text": "쿠다사이",
+          "isParticleHa": false
+        }
+      ],
+      "meaningKo": "이거 두 개 주세요",
+      "toneTag": "존댓말",
+      "situationTag": "식당/주문",
+      "nuanceNote": "하나(ひとつ), 둘(ふたつ)만 알아도 주문이 확 쉬워져요.",
+      "acceptedTranscripts": [
+        "これふたつください",
+        "これ二つください"
+      ],
+      "tokens": [
+        {
+          "jp": "これ",
+          "readingKo": "코레",
+          "meaningKo": "이거",
+          "pos": "명사",
+          "particleNote": ""
+        },
+        {
+          "jp": "ふたつ",
+          "readingKo": "후타츠",
+          "meaningKo": "둘",
+          "pos": "명사",
+          "particleNote": ""
+        },
+        {
+          "jp": "ください",
+          "readingKo": "쿠다사이",
+          "meaningKo": "주세요",
+          "pos": "표현",
+          "particleNote": ""
+        }
+      ],
+      "distractorsReading": [
+        "코레 후다츠 쿠다사이",
+        "고레 후타츠 쿠다사이",
+        "코레 후타츠 구다사이"
+      ],
+      "distractorsMeaning": [
+        "술은 안 마셔요",
+        "여기 맛이 좋아요",
+        "다른 색도 있어요?"
+      ],
+      "id": "ext-r-134"
+    },
+    {
+      "level": "beginner",
+      "jp": "ここ で たべます",
+      "jpCompact": "ここでたべます",
+      "readingKo": "코코 데 타베마스",
+      "readingParts": [
+        {
+          "text": "코코",
+          "isParticleHa": false
+        },
+        {
+          "text": " ",
+          "isParticleHa": false
+        },
+        {
+          "text": "데",
+          "isParticleHa": false
+        },
+        {
+          "text": " ",
+          "isParticleHa": false
+        },
+        {
+          "text": "타베마스",
+          "isParticleHa": false
+        }
+      ],
+      "meaningKo": "먹고 갈게요",
+      "toneTag": "존댓말",
+      "situationTag": "식당/주문",
+      "nuanceNote": "카페·패스트푸드점에서 매장 식사할 때 쓰는 말이에요.",
+      "acceptedTranscripts": [
+        "ここでたべます",
+        "ここで食べます"
+      ],
+      "tokens": [
+        {
+          "jp": "ここ",
+          "readingKo": "코코",
+          "meaningKo": "여기",
+          "pos": "명사",
+          "particleNote": ""
+        },
+        {
+          "jp": "で",
+          "readingKo": "데",
+          "meaningKo": "~에서/~로",
+          "pos": "조사",
+          "particleNote": ""
+        },
+        {
+          "jp": "たべます",
+          "readingKo": "타베마스",
+          "meaningKo": "먹습니다",
+          "pos": "표현",
+          "particleNote": ""
+        }
+      ],
+      "distractorsReading": [
+        "코코 데 타베마즈",
+        "코코 데 다베마스",
+        "고코 데 타베마스"
+      ],
+      "distractorsMeaning": [
+        "점심 먹었어요?",
+        "작은 사이즈도 있어요?",
+        "곧 문 닫아요"
+      ],
+      "id": "ext-r-135"
+    },
+    {
+      "level": "beginner",
+      "jp": "ここ で おります",
+      "jpCompact": "ここでおります",
+      "readingKo": "코코 데 오리마스",
+      "readingParts": [
+        {
+          "text": "코코",
+          "isParticleHa": false
+        },
+        {
+          "text": " ",
+          "isParticleHa": false
+        },
+        {
+          "text": "데",
+          "isParticleHa": false
+        },
+        {
+          "text": " ",
+          "isParticleHa": false
+        },
+        {
+          "text": "오리마스",
+          "isParticleHa": false
+        }
+      ],
+      "meaningKo": "여기서 내릴게요",
+      "toneTag": "존댓말",
+      "situationTag": "장소/이동",
+      "nuanceNote": "버스나 택시에서 내릴 때 기사님께 말하는 표현이에요.",
+      "acceptedTranscripts": [
+        "ここでおります",
+        "ここで降ります"
+      ],
+      "tokens": [
+        {
+          "jp": "ここ",
+          "readingKo": "코코",
+          "meaningKo": "여기",
+          "pos": "명사",
+          "particleNote": ""
+        },
+        {
+          "jp": "で",
+          "readingKo": "데",
+          "meaningKo": "~에서/~로",
+          "pos": "조사",
+          "particleNote": ""
+        },
+        {
+          "jp": "おります",
+          "readingKo": "오리마스",
+          "meaningKo": "내립니다",
+          "pos": "표현",
+          "particleNote": ""
+        }
+      ],
+      "distractorsReading": [
+        "코코 데 오리마즈",
+        "고코 데 오리마스",
+        "코코 테 오리마스"
+      ],
+      "distractorsMeaning": [
+        "좀 비싸네요",
+        "기념품을 사고 싶어요",
+        "역에서 가까워요?"
+      ],
+      "id": "ext-r-136"
+    },
+    {
+      "level": "beginner",
+      "jp": "つぎ で おります",
+      "jpCompact": "つぎでおります",
+      "readingKo": "츠기 데 오리마스",
+      "readingParts": [
+        {
+          "text": "츠기",
+          "isParticleHa": false
+        },
+        {
+          "text": " ",
+          "isParticleHa": false
+        },
+        {
+          "text": "데",
+          "isParticleHa": false
+        },
+        {
+          "text": " ",
+          "isParticleHa": false
+        },
+        {
+          "text": "오리마스",
+          "isParticleHa": false
+        }
+      ],
+      "meaningKo": "다음에서 내릴게요",
+      "toneTag": "존댓말",
+      "situationTag": "장소/이동",
+      "nuanceNote": "만원 지하철이나 버스에서 내릴 준비할 때 써요.",
+      "acceptedTranscripts": [
+        "つぎでおります",
+        "次で降ります"
+      ],
+      "tokens": [
+        {
+          "jp": "つぎ",
+          "readingKo": "츠기",
+          "meaningKo": "다음",
+          "pos": "명사",
+          "particleNote": ""
+        },
+        {
+          "jp": "で",
+          "readingKo": "데",
+          "meaningKo": "~에서/~로",
+          "pos": "조사",
+          "particleNote": ""
+        },
+        {
+          "jp": "おります",
+          "readingKo": "오리마스",
+          "meaningKo": "내립니다",
+          "pos": "표현",
+          "particleNote": ""
+        }
+      ],
+      "distractorsReading": [
+        "츠기 데 오리마즈",
+        "츠기 테 오리마스",
+        "츠키 데 오리마스"
+      ],
+      "distractorsMeaning": [
+        "저기요, 역이 어디예요?",
+        "지하철 타요",
+        "5분 뒤에 도착해요"
+      ],
+      "id": "ext-r-137"
+    },
+    {
+      "level": "beginner",
+      "jp": "もう すぐ つきます",
+      "jpCompact": "もうすぐつきます",
+      "readingKo": "모우 스구 츠키마스",
+      "readingParts": [
+        {
+          "text": "모우",
+          "isParticleHa": false
+        },
+        {
+          "text": " ",
+          "isParticleHa": false
+        },
+        {
+          "text": "스구",
+          "isParticleHa": false
+        },
+        {
+          "text": " ",
+          "isParticleHa": false
+        },
+        {
+          "text": "츠키마스",
+          "isParticleHa": false
+        }
+      ],
+      "meaningKo": "이제 곧 도착해요",
+      "toneTag": "존댓말",
+      "situationTag": "장소/이동",
+      "nuanceNote": "약속 장소 근처에서 카톡으로 보내기 딱 좋은 말이에요.",
+      "acceptedTranscripts": [
+        "もうすぐつきます",
+        "もうすぐ着きます"
+      ],
+      "tokens": [
+        {
+          "jp": "もう",
+          "readingKo": "모우",
+          "meaningKo": "벌써/이미/이제",
+          "pos": "표현",
+          "particleNote": ""
+        },
+        {
+          "jp": "すぐ",
+          "readingKo": "스구",
+          "meaningKo": "곧/금방",
+          "pos": "표현",
+          "particleNote": ""
+        },
+        {
+          "jp": "つきます",
+          "readingKo": "츠키마스",
+          "meaningKo": "도착해요",
+          "pos": "표현",
+          "particleNote": ""
+        }
+      ],
+      "distractorsReading": [
+        "모우 즈구 츠키마스",
+        "모우 스구 츠기마스",
+        "모우 스쿠 츠키마스"
+      ],
+      "distractorsMeaning": [
+        "지금 역에 있어요",
+        "지금 뭐 해?",
+        "조심해서 들어가!"
+      ],
+      "id": "ext-r-138"
+    },
+    {
+      "level": "beginner",
+      "jp": "すぐ に でます",
+      "jpCompact": "すぐにでます",
+      "readingKo": "스구 니 데마스",
+      "readingParts": [
+        {
+          "text": "스구",
+          "isParticleHa": false
+        },
+        {
+          "text": " ",
+          "isParticleHa": false
+        },
+        {
+          "text": "니",
+          "isParticleHa": false
+        },
+        {
+          "text": " ",
+          "isParticleHa": false
+        },
+        {
+          "text": "데마스",
+          "isParticleHa": false
+        }
+      ],
+      "meaningKo": "금방 나갈게요",
+      "toneTag": "존댓말",
+      "situationTag": "장소/이동",
+      "nuanceNote": "집이나 사무실에서 곧 출발한다는 뜻이에요.",
+      "acceptedTranscripts": [
+        "すぐにでます",
+        "すぐに出ます"
+      ],
+      "tokens": [
+        {
+          "jp": "すぐ",
+          "readingKo": "스구",
+          "meaningKo": "곧/금방",
+          "pos": "표현",
+          "particleNote": ""
+        },
+        {
+          "jp": "に",
+          "readingKo": "니",
+          "meaningKo": "~에/~로",
+          "pos": "조사",
+          "particleNote": ""
+        },
+        {
+          "jp": "でます",
+          "readingKo": "데마스",
+          "meaningKo": "나갑니다/받습니다",
+          "pos": "표현",
+          "particleNote": ""
+        }
+      ],
+      "distractorsReading": [
+        "즈구 니 데마스",
+        "스구 니 테마스",
+        "스쿠 니 데마스"
+      ],
+      "distractorsMeaning": [
+        "도착하면 연락해 줘",
+        "아하, 알겠어요",
+        "진짜 기쁘다!"
+      ],
+      "id": "ext-r-139"
+    },
+    {
+      "level": "beginner",
+      "jp": "いま でかけます",
+      "jpCompact": "いまでかけます",
+      "readingKo": "이마 데카케마스",
+      "readingParts": [
+        {
+          "text": "이마",
+          "isParticleHa": false
+        },
+        {
+          "text": " ",
+          "isParticleHa": false
+        },
+        {
+          "text": "데카케마스",
+          "isParticleHa": false
+        }
+      ],
+      "meaningKo": "지금 외출해요",
+      "toneTag": "존댓말",
+      "situationTag": "안부",
+      "nuanceNote": "밖으로 나갈 때 가볍게 알리는 일상 표현이에요.",
+      "acceptedTranscripts": [
+        "いまでかけます",
+        "今出かけます"
+      ],
+      "tokens": [
+        {
+          "jp": "いま",
+          "readingKo": "이마",
+          "meaningKo": "지금",
+          "pos": "명사",
+          "particleNote": ""
+        },
+        {
+          "jp": "でかけます",
+          "readingKo": "데카케마스",
+          "meaningKo": "외출해요",
+          "pos": "표현",
+          "particleNote": ""
+        }
+      ],
+      "distractorsReading": [
+        "이마 데카케마즈",
+        "이마 데가케마스",
+        "이마 테카케마스"
+      ],
+      "distractorsMeaning": [
+        "이따가 전화할게!",
+        "일본에 가고 싶어요",
+        "일본어로 말하고 싶어요"
+      ],
+      "id": "ext-r-140"
+    },
+    {
+      "level": "beginner",
+      "jp": "いま かえりました",
+      "jpCompact": "いまかえりました",
+      "readingKo": "이마 카에리마시타",
+      "readingParts": [
+        {
+          "text": "이마",
+          "isParticleHa": false
+        },
+        {
+          "text": " ",
+          "isParticleHa": false
+        },
+        {
+          "text": "카에리마시타",
+          "isParticleHa": false
+        }
+      ],
+      "meaningKo": "지금 집에 왔어요",
+      "toneTag": "존댓말",
+      "situationTag": "안부",
+      "nuanceNote": "귀가 후 연락할 때 자주 쓰는 인사예요.",
+      "acceptedTranscripts": [
+        "いまかえりました",
+        "今帰りました"
+      ],
+      "tokens": [
+        {
+          "jp": "いま",
+          "readingKo": "이마",
+          "meaningKo": "지금",
+          "pos": "명사",
+          "particleNote": ""
+        },
+        {
+          "jp": "かえりました",
+          "readingKo": "카에리마시타",
+          "meaningKo": "돌아왔어요",
+          "pos": "표현",
+          "particleNote": ""
+        }
+      ],
+      "distractorsReading": [
+        "이마 카에리마시다",
+        "이마 가에리마시타",
+        "이마 카에리마지타"
+      ],
+      "distractorsMeaning": [
+        "빨리 집에 가고 싶어요",
+        "어디 가고 싶어요?",
+        "엄청 졸려요"
+      ],
+      "id": "ext-r-141"
+    },
+    {
+      "level": "beginner",
+      "jp": "いま いく よ",
+      "jpCompact": "いまいくよ",
+      "readingKo": "이마 이쿠 요",
+      "readingParts": [
+        {
+          "text": "이마",
+          "isParticleHa": false
+        },
+        {
+          "text": " ",
+          "isParticleHa": false
+        },
+        {
+          "text": "이쿠",
+          "isParticleHa": false
+        },
+        {
+          "text": " ",
+          "isParticleHa": false
+        },
+        {
+          "text": "요",
+          "isParticleHa": false
+        }
+      ],
+      "meaningKo": "지금 갈게!",
+      "toneTag": "반말/친한 형·친구",
+      "situationTag": "장소/이동",
+      "nuanceNote": "친구가 부를 때 카톡으로 바로 답하는 한마디예요.",
+      "acceptedTranscripts": [
+        "いまいくよ",
+        "今行くよ"
+      ],
+      "tokens": [
+        {
+          "jp": "いま",
+          "readingKo": "이마",
+          "meaningKo": "지금",
+          "pos": "명사",
+          "particleNote": ""
+        },
+        {
+          "jp": "いく",
+          "readingKo": "이쿠",
+          "meaningKo": "가다/갈게",
+          "pos": "표현",
+          "particleNote": ""
+        },
+        {
+          "jp": "よ",
+          "readingKo": "요",
+          "meaningKo": "~야/~요 (강조)",
+          "pos": "조사",
+          "particleNote": ""
+        }
+      ],
+      "distractorsReading": [
+        "이마 이구 요",
+        "에마 이쿠 요",
+        "이마 이쿠 요 데스"
+      ],
+      "distractorsMeaning": [
+        "바다 보고 싶어요",
+        "감기에 걸렸어요",
+        "내일은 어때요?"
+      ],
+      "id": "ext-r-142"
+    },
+    {
+      "level": "beginner",
+      "jp": "いま おきた",
+      "jpCompact": "いまおきた",
+      "readingKo": "이마 오키타",
+      "readingParts": [
+        {
+          "text": "이마",
+          "isParticleHa": false
+        },
+        {
+          "text": " ",
+          "isParticleHa": false
+        },
+        {
+          "text": "오키타",
+          "isParticleHa": false
+        }
+      ],
+      "meaningKo": "방금 일어났어",
+      "toneTag": "반말/친한 형·친구",
+      "situationTag": "안부",
+      "nuanceNote": "늦잠 자거나 아침 인사할 때 자연스럽게 써요.",
+      "acceptedTranscripts": [
+        "いまおきた",
+        "今起きた"
+      ],
+      "tokens": [
+        {
+          "jp": "いま",
+          "readingKo": "이마",
+          "meaningKo": "지금",
+          "pos": "명사",
+          "particleNote": ""
+        },
+        {
+          "jp": "おきた",
+          "readingKo": "오키타",
+          "meaningKo": "일어났어",
+          "pos": "표현",
+          "particleNote": ""
+        }
+      ],
+      "distractorsReading": [
+        "이마 오키다",
+        "이마 오기타",
+        "이마 우키타"
+      ],
+      "distractorsMeaning": [
+        "배가 아파요",
+        "내일 뭐 해요?",
+        "한 번 더 알려 주세요"
+      ],
+      "id": "ext-r-143"
+    },
+    {
+      "level": "beginner",
+      "jp": "もう ねる ね",
+      "jpCompact": "もうねるね",
+      "readingKo": "모우 네루 네",
+      "readingParts": [
+        {
+          "text": "모우",
+          "isParticleHa": false
+        },
+        {
+          "text": " ",
+          "isParticleHa": false
+        },
+        {
+          "text": "네루",
+          "isParticleHa": false
+        },
+        {
+          "text": " ",
+          "isParticleHa": false
+        },
+        {
+          "text": "네",
+          "isParticleHa": false
+        }
+      ],
+      "meaningKo": "나 이제 잘게!",
+      "toneTag": "반말/친한 형·친구",
+      "situationTag": "밤 인사",
+      "nuanceNote": "끝의 ね가 다정하게 인사하는 느낌을 더해줘요.",
+      "acceptedTranscripts": [
+        "もうねるね",
+        "もう寝るね"
+      ],
+      "tokens": [
+        {
+          "jp": "もう",
+          "readingKo": "모우",
+          "meaningKo": "벌써/이미/이제",
+          "pos": "표현",
+          "particleNote": ""
+        },
+        {
+          "jp": "ねる",
+          "readingKo": "네루",
+          "meaningKo": "자다/잘게",
+          "pos": "표현",
+          "particleNote": ""
+        },
+        {
+          "jp": "ね",
+          "readingKo": "네",
+          "meaningKo": "~네/~죠 (공감)",
+          "pos": "조사",
+          "particleNote": ""
+        }
+      ],
+      "distractorsReading": [
+        "모오 네루 네",
+        "모우 네루 네 데스",
+        "모우네루네"
+      ],
+      "distractorsMeaning": [
+        "이제 시간이 없어요",
+        "여기 좀 봐주세요",
+        "불 좀 꺼 주세요"
+      ],
+      "id": "ext-r-144"
+    },
+    {
+      "level": "beginner",
+      "jp": "ごめん わすれた",
+      "jpCompact": "ごめんわすれた",
+      "readingKo": "고멘 와스레타",
+      "readingParts": [
+        {
+          "text": "고멘",
+          "isParticleHa": false
+        },
+        {
+          "text": " ",
+          "isParticleHa": false
+        },
+        {
+          "text": "와스레타",
+          "isParticleHa": false
+        }
+      ],
+      "meaningKo": "미안, 깜빡했어!",
+      "toneTag": "반말/친한 형·친구",
+      "situationTag": "일상 대화",
+      "nuanceNote": "친구 사이에 가장 많이 쓰는 솔직한 사과 표현이에요.",
+      "acceptedTranscripts": [
+        "ごめんわすれた",
+        "ごめん忘れた"
+      ],
+      "tokens": [
+        {
+          "jp": "ごめん",
+          "readingKo": "고멘",
+          "meaningKo": "미안해",
+          "pos": "표현",
+          "particleNote": ""
+        },
+        {
+          "jp": "わすれた",
+          "readingKo": "와스레타",
+          "meaningKo": "까먹었어",
+          "pos": "표현",
+          "particleNote": ""
+        }
+      ],
+      "distractorsReading": [
+        "고멘 와즈레타",
+        "고멘 와스레다",
+        "코멘 와스레타"
+      ],
+      "distractorsMeaning": [
+        "여기 열어도 돼요?",
+        "여기에 둬도 돼요?",
+        "어디서 내리면 돼요?"
+      ],
+      "id": "ext-r-145"
+    },
+    {
+      "level": "beginner",
+      "jp": "ぜんぜん いい よ",
+      "jpCompact": "ぜんぜんいいよ",
+      "readingKo": "젠젠 이이 요",
+      "readingParts": [
+        {
+          "text": "젠젠",
+          "isParticleHa": false
+        },
+        {
+          "text": " ",
+          "isParticleHa": false
+        },
+        {
+          "text": "이이",
+          "isParticleHa": false
+        },
+        {
+          "text": " ",
+          "isParticleHa": false
+        },
+        {
+          "text": "요",
+          "isParticleHa": false
+        }
+      ],
+      "meaningKo": "전혀 괜찮아!",
+      "toneTag": "반말/친한 형·친구",
+      "situationTag": "일상 대화",
+      "nuanceNote": "상대가 미안해할 때 쿨하게 받아주는 말이에요.",
+      "acceptedTranscripts": [
+        "ぜんぜんいいよ",
+        "全然いいよ"
+      ],
+      "tokens": [
+        {
+          "jp": "ぜんぜん",
+          "readingKo": "젠젠",
+          "meaningKo": "전혀",
+          "pos": "표현",
+          "particleNote": ""
+        },
+        {
+          "jp": "いい",
+          "readingKo": "이이",
+          "meaningKo": "좋다/괜찮다",
+          "pos": "형용사",
+          "particleNote": ""
+        },
+        {
+          "jp": "よ",
+          "readingKo": "요",
+          "meaningKo": "~야/~요 (강조)",
+          "pos": "조사",
+          "particleNote": ""
+        }
+      ],
+      "distractorsReading": [
+        "젠젠 에이 요",
+        "젠젠 이이 요 데스",
+        "젠젠이이요"
+      ],
+      "distractorsMeaning": [
+        "무리하지 마세요",
+        "지금은 아무것도 하기 싫어요",
+        "한국에서 왔어요"
+      ],
+      "id": "ext-r-146"
+    },
+    {
+      "level": "beginner",
+      "jp": "うそ だろ",
+      "jpCompact": "うそだろ",
+      "readingKo": "우소 다로",
+      "readingParts": [
+        {
+          "text": "우소",
+          "isParticleHa": false
+        },
+        {
+          "text": " ",
+          "isParticleHa": false
+        },
+        {
+          "text": "다로",
+          "isParticleHa": false
+        }
+      ],
+      "meaningKo": "거짓말이지? / 설마!",
+      "toneTag": "반말/친한 형·친구",
+      "situationTag": "감정/반응",
+      "nuanceNote": "깜짝 놀랐을 때 자연스럽게 나오는 구어 리액션이에요.",
+      "acceptedTranscripts": [
+        "うそだろ",
+        "嘘だろ"
+      ],
+      "tokens": [
+        {
+          "jp": "うそ",
+          "readingKo": "우소",
+          "meaningKo": "거짓말",
+          "pos": "명사",
+          "particleNote": ""
+        },
+        {
+          "jp": "だろ",
+          "readingKo": "다로",
+          "meaningKo": "~지?/~잖아",
+          "pos": "표현",
+          "particleNote": ""
+        }
+      ],
+      "distractorsReading": [
+        "우소 타로",
+        "오소 다로",
+        "우소 다로 데스"
+      ],
+      "distractorsMeaning": [
+        "아직 돌아가기 싫어요",
+        "아직 조금밖에 못 해요",
+        "일본은 처음이에요"
+      ],
+      "id": "ext-r-147"
+    },
+    {
+      "level": "beginner",
+      "jp": "こんど あそぼう",
+      "jpCompact": "こんどあそぼう",
+      "readingKo": "콘도 아소보우",
+      "readingParts": [
+        {
+          "text": "콘도",
+          "isParticleHa": false
+        },
+        {
+          "text": " ",
+          "isParticleHa": false
+        },
+        {
+          "text": "아소보우",
+          "isParticleHa": false
+        }
+      ],
+      "meaningKo": "다음에 놀자!",
+      "toneTag": "반말/친한 형·친구",
+      "situationTag": "밥 약속",
+      "nuanceNote": "친한 친구와 헤어질 때 인사처럼 자주 써요.",
+      "acceptedTranscripts": [
+        "こんどあそぼう",
+        "今度遊ぼう"
+      ],
+      "tokens": [
+        {
+          "jp": "こんど",
+          "readingKo": "콘도",
+          "meaningKo": "다음에",
+          "pos": "표현",
+          "particleNote": ""
+        },
+        {
+          "jp": "あそぼう",
+          "readingKo": "아소보우",
+          "meaningKo": "놀자",
+          "pos": "표현",
+          "particleNote": ""
+        }
+      ],
+      "distractorsReading": [
+        "콘토 아소보우",
+        "콘도 아소보오",
+        "콘도 아소보우 데스"
+      ],
+      "distractorsMeaning": [
+        "뜻을 모르겠어요",
+        "쉬는 날엔 뭐 하세요?",
+        "이제 다 나았어요 / 괜찮아졌어요"
+      ],
+      "id": "ext-r-148"
+    },
+    {
+      "level": "beginner",
+      "jp": "また れんらく する ね",
+      "jpCompact": "またれんらくするね",
+      "readingKo": "마타 렌라쿠 스루 네",
+      "readingParts": [
+        {
+          "text": "마타",
+          "isParticleHa": false
+        },
+        {
+          "text": " ",
+          "isParticleHa": false
+        },
+        {
+          "text": "렌라쿠",
+          "isParticleHa": false
+        },
+        {
+          "text": " ",
+          "isParticleHa": false
+        },
+        {
+          "text": "스루",
+          "isParticleHa": false
+        },
+        {
+          "text": " ",
+          "isParticleHa": false
+        },
+        {
+          "text": "네",
+          "isParticleHa": false
+        }
+      ],
+      "meaningKo": "또 연락할게!",
+      "toneTag": "반말/친한 형·친구",
+      "situationTag": "안부",
+      "nuanceNote": "헤어질 때 따뜻하게 마무리하는 한마디예요.",
+      "acceptedTranscripts": [
+        "またれんらくするね",
+        "また連絡するね"
+      ],
+      "tokens": [
+        {
+          "jp": "また",
+          "readingKo": "마타",
+          "meaningKo": "또",
+          "pos": "표현",
+          "particleNote": ""
+        },
+        {
+          "jp": "れんらく",
+          "readingKo": "렌라쿠",
+          "meaningKo": "연락",
+          "pos": "명사",
+          "particleNote": ""
+        },
+        {
+          "jp": "する",
+          "readingKo": "스루",
+          "meaningKo": "하다/할게",
+          "pos": "표현",
+          "particleNote": ""
+        },
+        {
+          "jp": "ね",
+          "readingKo": "네",
+          "meaningKo": "~네/~죠 (공감)",
+          "pos": "조사",
+          "particleNote": ""
+        }
+      ],
+      "distractorsReading": [
+        "마타 렌라쿠 즈루 네",
+        "마다 렌라쿠 스루 네",
+        "마타 렌라구 스루 네"
+      ],
+      "distractorsMeaning": [
+        "어디에서 일하세요?",
+        "다음 휴일에 만나요",
+        "열쇠를 잃어버렸어요"
+      ],
+      "id": "ext-r-149"
+    },
+    {
+      "level": "beginner",
+      "jp": "おなか が すいた",
+      "jpCompact": "おなかがすいた",
+      "readingKo": "오나카 가 스이타",
+      "readingParts": [
+        {
+          "text": "오나카",
+          "isParticleHa": false
+        },
+        {
+          "text": " ",
+          "isParticleHa": false
+        },
+        {
+          "text": "가",
+          "isParticleHa": false
+        },
+        {
+          "text": " ",
+          "isParticleHa": false
+        },
+        {
+          "text": "스이타",
+          "isParticleHa": false
+        }
+      ],
+      "meaningKo": "배고파!",
+      "toneTag": "반말/친한 형·친구",
+      "situationTag": "감정/반응",
+      "nuanceNote": "밥 시간 다가올 때 습관처럼 나오는 일상 표현이에요.",
+      "acceptedTranscripts": [
+        "おなかがすいた",
+        "お腹が空いた"
+      ],
+      "tokens": [
+        {
+          "jp": "おなか",
+          "readingKo": "오나카",
+          "meaningKo": "배",
+          "pos": "명사",
+          "particleNote": ""
+        },
+        {
+          "jp": "が",
+          "readingKo": "가",
+          "meaningKo": "~이/가",
+          "pos": "조사",
+          "particleNote": ""
+        },
+        {
+          "jp": "すいた",
+          "readingKo": "스이타",
+          "meaningKo": "고프다/비었다",
+          "pos": "표현",
+          "particleNote": ""
+        }
+      ],
+      "distractorsReading": [
+        "오나카 가 즈이타",
+        "오나카 가 스이다",
+        "오나가 가 스이타"
+      ],
+      "distractorsMeaning": [
+        "오늘 아침엔 일찍 일어났어요",
+        "노래 듣는 걸 좋아해요",
+        "처음 뵙겠습니다"
+      ],
+      "id": "ext-r-150"
+    },
+    {
+      "level": "beginner",
+      "jp": "のど が かわいた",
+      "jpCompact": "のどがかわいた",
+      "readingKo": "노도 가 카와이타",
+      "readingParts": [
+        {
+          "text": "노도",
+          "isParticleHa": false
+        },
+        {
+          "text": " ",
+          "isParticleHa": false
+        },
+        {
+          "text": "가",
+          "isParticleHa": false
+        },
+        {
+          "text": " ",
+          "isParticleHa": false
+        },
+        {
+          "text": "카와이타",
+          "isParticleHa": false
+        }
+      ],
+      "meaningKo": "목말라!",
+      "toneTag": "반말/친한 형·친구",
+      "situationTag": "감정/반응",
+      "nuanceNote": "더운 날이나 운동 후에 바로 써먹는 말이에요.",
+      "acceptedTranscripts": [
+        "のどがかわいた",
+        "喉が渇いた"
+      ],
+      "tokens": [
+        {
+          "jp": "のど",
+          "readingKo": "노도",
+          "meaningKo": "목",
+          "pos": "명사",
+          "particleNote": ""
+        },
+        {
+          "jp": "が",
+          "readingKo": "가",
+          "meaningKo": "~이/가",
+          "pos": "조사",
+          "particleNote": ""
+        },
+        {
+          "jp": "かわいた",
+          "readingKo": "카와이타",
+          "meaningKo": "말랐다",
+          "pos": "표현",
+          "particleNote": ""
+        }
+      ],
+      "distractorsReading": [
+        "노도 가 카와이다",
+        "노도 가 가와이타",
+        "노토 가 카와이타"
+      ],
+      "distractorsMeaning": [
+        "하늘이 엄청 예쁘네요",
+        "봉투는 괜찮아요",
+        "여기서 내릴게요"
+      ],
+      "id": "ext-r-151"
+    },
+    {
+      "level": "beginner",
+      "jp": "あいたい です",
+      "jpCompact": "あいたいです",
+      "readingKo": "아이타이 데스",
+      "readingParts": [
+        {
+          "text": "아이타이",
+          "isParticleHa": false
+        },
+        {
+          "text": " ",
+          "isParticleHa": false
+        },
+        {
+          "text": "데스",
+          "isParticleHa": false
+        }
+      ],
+      "meaningKo": "보고 싶어요",
+      "toneTag": "존댓말",
+      "situationTag": "감정/반응",
+      "nuanceNote": "만나고 싶다는 따뜻한 마음을 전할 때 써요.",
+      "acceptedTranscripts": [
+        "あいたいです",
+        "会いたいです"
+      ],
+      "tokens": [
+        {
+          "jp": "あいたい",
+          "readingKo": "아이타이",
+          "meaningKo": "보고 싶다",
+          "pos": "표현",
+          "particleNote": ""
+        },
+        {
+          "jp": "です",
+          "readingKo": "데스",
+          "meaningKo": "~입니다/~예요",
+          "pos": "표현",
+          "particleNote": ""
+        }
+      ],
+      "distractorsReading": [
+        "아이타이 데즈",
+        "아이다이 데스",
+        "아이타이 테스"
+      ],
+      "distractorsMeaning": [
+        "이거 하나 주세요",
+        "이제 곧 도착해요",
+        "방금 일어났어"
+      ],
+      "id": "ext-r-152"
+    },
+    {
+      "level": "beginner",
+      "jp": "うらやましい です",
+      "jpCompact": "うらやましいです",
+      "readingKo": "우라야마시이 데스",
+      "readingParts": [
+        {
+          "text": "우라야마시이",
+          "isParticleHa": false
+        },
+        {
+          "text": " ",
+          "isParticleHa": false
+        },
+        {
+          "text": "데스",
+          "isParticleHa": false
+        }
+      ],
+      "meaningKo": "부럽네요",
+      "toneTag": "존댓말",
+      "situationTag": "감정/반응",
+      "nuanceNote": "좋은 소식을 들었을 때 자연스럽게 반응하는 말이에요.",
+      "acceptedTranscripts": [
+        "うらやましいです",
+        "羨ましいです"
+      ],
+      "tokens": [
+        {
+          "jp": "うらやましい",
+          "readingKo": "우라야마시이",
+          "meaningKo": "부럽다",
+          "pos": "형용사",
+          "particleNote": ""
+        },
+        {
+          "jp": "です",
+          "readingKo": "데스",
+          "meaningKo": "~입니다/~예요",
+          "pos": "표현",
+          "particleNote": ""
+        }
+      ],
+      "distractorsReading": [
+        "우라야마시이 데즈",
+        "우라야마시이 테스",
+        "우라야마지이 데스"
+      ],
+      "distractorsMeaning": [
+        "지금 외출해요",
+        "미안, 깜빡했어!",
+        "배고파!"
+      ],
+      "id": "ext-r-153"
+    },
+    {
+      "level": "beginner",
+      "jp": "なつかしい です ね",
+      "jpCompact": "なつかしいですね",
+      "readingKo": "나츠카시이 데스 네",
+      "readingParts": [
+        {
+          "text": "나츠카시이",
+          "isParticleHa": false
+        },
+        {
+          "text": " ",
+          "isParticleHa": false
+        },
+        {
+          "text": "데스",
+          "isParticleHa": false
+        },
+        {
+          "text": " ",
+          "isParticleHa": false
+        },
+        {
+          "text": "네",
+          "isParticleHa": false
+        }
+      ],
+      "meaningKo": "그립네요",
+      "toneTag": "존댓말",
+      "situationTag": "감정/반응",
+      "nuanceNote": "추억의 장소나 노래를 떠올릴 때 써요.",
+      "acceptedTranscripts": [
+        "なつかしいですね",
+        "懐かしいですね"
+      ],
+      "tokens": [
+        {
+          "jp": "なつかしい",
+          "readingKo": "나츠카시이",
+          "meaningKo": "그립다",
+          "pos": "형용사",
+          "particleNote": ""
+        },
+        {
+          "jp": "です",
+          "readingKo": "데스",
+          "meaningKo": "~입니다/~예요",
+          "pos": "표현",
+          "particleNote": ""
+        },
+        {
+          "jp": "ね",
+          "readingKo": "네",
+          "meaningKo": "~네/~죠 (공감)",
+          "pos": "조사",
+          "particleNote": ""
+        }
+      ],
+      "distractorsReading": [
+        "나츠카시이 데즈 네",
+        "나츠가시이 데스 네",
+        "나츠카시이 테스 네"
+      ],
+      "distractorsMeaning": [
+        "거짓말이지? / 설마!",
+        "보고 싶어요",
+        "깜짝 놀랐어요"
+      ],
+      "id": "ext-r-154"
+    },
+    {
+      "level": "beginner",
+      "jp": "さびしい です",
+      "jpCompact": "さびしいです",
+      "readingKo": "사비시이 데스",
+      "readingParts": [
+        {
+          "text": "사비시이",
+          "isParticleHa": false
+        },
+        {
+          "text": " ",
+          "isParticleHa": false
+        },
+        {
+          "text": "데스",
+          "isParticleHa": false
+        }
+      ],
+      "meaningKo": "아쉽네요 / 쓸쓸해요",
+      "toneTag": "존댓말",
+      "situationTag": "감정/반응",
+      "nuanceNote": "헤어질 때나 혼자 있을 때 마음을 표현해요.",
+      "acceptedTranscripts": [
+        "さびしいです",
+        "寂しいです"
+      ],
+      "tokens": [
+        {
+          "jp": "さびしい",
+          "readingKo": "사비시이",
+          "meaningKo": "외롭다/쓸쓸하다",
+          "pos": "형용사",
+          "particleNote": ""
+        },
+        {
+          "jp": "です",
+          "readingKo": "데스",
+          "meaningKo": "~입니다/~예요",
+          "pos": "표현",
+          "particleNote": ""
+        }
+      ],
+      "distractorsReading": [
+        "사비시이 데즈",
+        "사비시이 테스",
+        "사비지이 데스"
+      ],
+      "distractorsMeaning": [
+        "그립네요",
+        "도와주세요",
+        "밖에 비 와요?"
+      ],
+      "id": "ext-r-155"
+    },
+    {
+      "level": "beginner",
+      "jp": "こわい です",
+      "jpCompact": "こわいです",
+      "readingKo": "코와이 데스",
+      "readingParts": [
+        {
+          "text": "코와이",
+          "isParticleHa": false
+        },
+        {
+          "text": " ",
+          "isParticleHa": false
+        },
+        {
+          "text": "데스",
+          "isParticleHa": false
+        }
+      ],
+      "meaningKo": "무서워요",
+      "toneTag": "존댓말",
+      "situationTag": "감정/반응",
+      "nuanceNote": "무서운 영화나 높은 곳에서 쓰는 말이에요.",
+      "acceptedTranscripts": [
+        "こわいです",
+        "怖いです"
+      ],
+      "tokens": [
+        {
+          "jp": "こわい",
+          "readingKo": "코와이",
+          "meaningKo": "무섭다",
+          "pos": "형용사",
+          "particleNote": ""
+        },
+        {
+          "jp": "です",
+          "readingKo": "데스",
+          "meaningKo": "~입니다/~예요",
+          "pos": "표현",
+          "particleNote": ""
+        }
+      ],
+      "distractorsReading": [
+        "코와이 데즈",
+        "고와이 데스",
+        "코와이 테스"
+      ],
+      "distractorsMeaning": [
+        "벌써 끝났어요?",
+        "많이 더워졌네요",
+        "계산 부탁드립니다"
+      ],
+      "id": "ext-r-156"
+    },
+    {
+      "level": "beginner",
+      "jp": "おどろきました",
+      "jpCompact": "おどろきました",
+      "readingKo": "오도로키마시타",
+      "readingParts": [
+        {
+          "text": "오도로키마시타",
+          "isParticleHa": false
+        }
+      ],
+      "meaningKo": "깜짝 놀랐어요",
+      "toneTag": "존댓말",
+      "situationTag": "감정/반응",
+      "nuanceNote": "예상 못한 일을 들었을 때 자연스러운 리액션이에요.",
+      "acceptedTranscripts": [
+        "おどろきました",
+        "驚きました"
+      ],
+      "tokens": [
+        {
+          "jp": "おどろきました",
+          "readingKo": "오도로키마시타",
+          "meaningKo": "놀랐어요",
+          "pos": "표현",
+          "particleNote": ""
+        }
+      ],
+      "distractorsReading": [
+        "오도로키마시다",
+        "오도로키마지타",
+        "오토로키마시타"
+      ],
+      "distractorsMeaning": [
+        "내일 시간 있어요",
+        "포장해 주세요",
+        "찬물 주세요"
+      ],
+      "id": "ext-r-157"
+    },
+    {
+      "level": "beginner",
+      "jp": "おしえて ください",
+      "jpCompact": "おしえてください",
+      "readingKo": "오시에테 쿠다사이",
+      "readingParts": [
+        {
+          "text": "오시에테",
+          "isParticleHa": false
+        },
+        {
+          "text": " ",
+          "isParticleHa": false
+        },
+        {
+          "text": "쿠다사이",
+          "isParticleHa": false
+        }
+      ],
+      "meaningKo": "알려 주세요",
+      "toneTag": "존댓말",
+      "situationTag": "일상 대화",
+      "nuanceNote": "길·메뉴·뜻을 물어볼 때 만능으로 써요.",
+      "acceptedTranscripts": [
+        "おしえてください",
+        "教えてください"
+      ],
+      "tokens": [
+        {
+          "jp": "おしえて",
+          "readingKo": "오시에테",
+          "meaningKo": "알려줘",
+          "pos": "표현",
+          "particleNote": ""
+        },
+        {
+          "jp": "ください",
+          "readingKo": "쿠다사이",
+          "meaningKo": "주세요",
+          "pos": "표현",
+          "particleNote": ""
+        }
+      ],
+      "distractorsReading": [
+        "오시에테 쿠타사이",
+        "오시에데 쿠다사이",
+        "오지에테 쿠다사이"
+      ],
+      "distractorsMeaning": [
+        "매운 건 못 먹어요",
+        "따로 계산해 주세요",
+        "이거 좀 보여주세요"
+      ],
+      "id": "ext-r-158"
+    },
+    {
+      "level": "beginner",
+      "jp": "たすけて ください",
+      "jpCompact": "たすけてください",
+      "readingKo": "타스케테 쿠다사이",
+      "readingParts": [
+        {
+          "text": "타스케테",
+          "isParticleHa": false
+        },
+        {
+          "text": " ",
+          "isParticleHa": false
+        },
+        {
+          "text": "쿠다사이",
+          "isParticleHa": false
+        }
+      ],
+      "meaningKo": "도와주세요",
+      "toneTag": "존댓말",
+      "situationTag": "일상 대화",
+      "nuanceNote": "곤란한 상황에서 정중하게 도움을 요청할 때 써요.",
+      "acceptedTranscripts": [
+        "たすけてください",
+        "助けてください"
+      ],
+      "tokens": [
+        {
+          "jp": "たすけて",
+          "readingKo": "타스케테",
+          "meaningKo": "도와줘",
+          "pos": "표현",
+          "particleNote": ""
+        },
+        {
+          "jp": "ください",
+          "readingKo": "쿠다사이",
+          "meaningKo": "주세요",
+          "pos": "표현",
+          "particleNote": ""
+        }
+      ],
+      "distractorsReading": [
+        "타즈케테 쿠다사이",
+        "다스케테 쿠다사이",
+        "타스케데 쿠다사이"
+      ],
+      "distractorsMeaning": [
+        "여기 맛이 좋아요",
+        "다른 색도 있어요?",
+        "정말 싸네요!"
+      ],
+      "id": "ext-r-159"
+    },
+    {
+      "level": "beginner",
+      "jp": "かして ください",
+      "jpCompact": "かしてください",
+      "readingKo": "카시테 쿠다사이",
+      "readingParts": [
+        {
+          "text": "카시테",
+          "isParticleHa": false
+        },
+        {
+          "text": " ",
+          "isParticleHa": false
+        },
+        {
+          "text": "쿠다사이",
+          "isParticleHa": false
+        }
+      ],
+      "meaningKo": "잠깐 빌려주세요",
+      "toneTag": "존댓말",
+      "situationTag": "일상 대화",
+      "nuanceNote": "우산·충전기·볼펜 등을 빌릴 때 써요.",
+      "acceptedTranscripts": [
+        "かしてください",
+        "貸してください"
+      ],
+      "tokens": [
+        {
+          "jp": "かして",
+          "readingKo": "카시테",
+          "meaningKo": "빌려줘",
+          "pos": "표현",
+          "particleNote": ""
+        },
+        {
+          "jp": "ください",
+          "readingKo": "쿠다사이",
+          "meaningKo": "주세요",
+          "pos": "표현",
+          "particleNote": ""
+        }
+      ],
+      "distractorsReading": [
+        "카시테 쿠타사이",
+        "가시테 쿠다사이",
+        "카시데 쿠다사이"
+      ],
+      "distractorsMeaning": [
+        "작은 사이즈도 있어요?",
+        "곧 문 닫아요",
+        "여기가 어디예요?"
+      ],
+      "id": "ext-r-160"
+    },
+    {
+      "level": "beginner",
+      "jp": "もう おわりました か",
+      "jpCompact": "もうおわりましたか",
+      "readingKo": "모우 오와리마시타 카",
+      "readingParts": [
+        {
+          "text": "모우",
+          "isParticleHa": false
+        },
+        {
+          "text": " ",
+          "isParticleHa": false
+        },
+        {
+          "text": "오와리마시타",
+          "isParticleHa": false
+        },
+        {
+          "text": " ",
+          "isParticleHa": false
+        },
+        {
+          "text": "카",
+          "isParticleHa": false
+        }
+      ],
+      "meaningKo": "벌써 끝났어요?",
+      "toneTag": "존댓말",
+      "situationTag": "시간 묻기",
+      "nuanceNote": "일이나 수업이 끝났는지 확인할 때 써요.",
+      "acceptedTranscripts": [
+        "もうおわりましたか",
+        "もう終わりましたか"
+      ],
+      "tokens": [
+        {
+          "jp": "もう",
+          "readingKo": "모우",
+          "meaningKo": "벌써/이미/이제",
+          "pos": "표현",
+          "particleNote": ""
+        },
+        {
+          "jp": "おわりました",
+          "readingKo": "오와리마시타",
+          "meaningKo": "끝났어요",
+          "pos": "표현",
+          "particleNote": ""
+        },
+        {
+          "jp": "か",
+          "readingKo": "카",
+          "meaningKo": "(의문)",
+          "pos": "조사",
+          "particleNote": ""
+        }
+      ],
+      "distractorsReading": [
+        "모우 오와리마시다 카",
+        "모우 오와리마시타 가",
+        "모우 오와리마지타 카"
+      ],
+      "distractorsMeaning": [
+        "기념품을 사고 싶어요",
+        "역에서 가까워요?",
+        "미안해요, 조금 늦을 것 같아요"
+      ],
+      "id": "ext-r-161"
+    },
+    {
+      "level": "beginner",
+      "jp": "まだ おわりません",
+      "jpCompact": "まだおわりません",
+      "readingKo": "마다 오와리마센",
+      "readingParts": [
+        {
+          "text": "마다",
+          "isParticleHa": false
+        },
+        {
+          "text": " ",
+          "isParticleHa": false
+        },
+        {
+          "text": "오와리마센",
+          "isParticleHa": false
+        }
+      ],
+      "meaningKo": "아직 안 끝났어요",
+      "toneTag": "존댓말",
+      "situationTag": "시간 묻기",
+      "nuanceNote": "야근이나 숙제 중일 때 답하기 딱 좋아요.",
+      "acceptedTranscripts": [
+        "まだおわりません",
+        "まだ終わりません"
+      ],
+      "tokens": [
+        {
+          "jp": "まだ",
+          "readingKo": "마다",
+          "meaningKo": "아직",
+          "pos": "표현",
+          "particleNote": ""
+        },
+        {
+          "jp": "おわりません",
+          "readingKo": "오와리마센",
+          "meaningKo": "안 끝나요",
+          "pos": "표현",
+          "particleNote": ""
+        }
+      ],
+      "distractorsReading": [
+        "마타 오와리마센",
+        "마다 우와리마센",
+        "마다 오와리마센 데스"
+      ],
+      "distractorsMeaning": [
+        "지하철 타요",
+        "5분 뒤에 도착해요",
+        "괜찮으세요?"
+      ],
+      "id": "ext-r-162"
+    },
+    {
+      "level": "beginner",
+      "jp": "おそく なりました",
+      "jpCompact": "おそくなりました",
+      "readingKo": "오소쿠 나리마시타",
+      "readingParts": [
+        {
+          "text": "오소쿠",
+          "isParticleHa": false
+        },
+        {
+          "text": " ",
+          "isParticleHa": false
+        },
+        {
+          "text": "나리마시타",
+          "isParticleHa": false
+        }
+      ],
+      "meaningKo": "늦어서 죄송해요",
+      "toneTag": "존댓말",
+      "situationTag": "시간 묻기",
+      "nuanceNote": "도착이 늦어졌을 때 인사로 자주 써요.",
+      "acceptedTranscripts": [
+        "おそくなりました",
+        "遅くなりました"
+      ],
+      "tokens": [
+        {
+          "jp": "おそく",
+          "readingKo": "오소쿠",
+          "meaningKo": "늦게",
+          "pos": "형용사",
+          "particleNote": ""
+        },
+        {
+          "jp": "なりました",
+          "readingKo": "나리마시타",
+          "meaningKo": "됐어요",
+          "pos": "표현",
+          "particleNote": ""
+        }
+      ],
+      "distractorsReading": [
+        "오소쿠 나리마시다",
+        "오소쿠 나리마지타",
+        "오소구 나리마시타"
+      ],
+      "distractorsMeaning": [
+        "지금 뭐 해?",
+        "조심해서 들어가!",
+        "정말 큰 도움이 됐어요"
+      ],
+      "id": "ext-r-163"
+    },
+    {
+      "level": "beginner",
+      "jp": "そと は あめ です か",
+      "jpCompact": "そとはあめですか",
+      "readingKo": "소토 와 아메 데스 카",
+      "readingParts": [
+        {
+          "text": "소토",
+          "isParticleHa": false
+        },
+        {
+          "text": " ",
+          "isParticleHa": false
+        },
+        {
+          "text": "와",
+          "isParticleHa": true,
+          "label": "조사 は→와"
+        },
+        {
+          "text": " ",
+          "isParticleHa": false
+        },
+        {
+          "text": "아메",
+          "isParticleHa": false
+        },
+        {
+          "text": " ",
+          "isParticleHa": false
+        },
+        {
+          "text": "데스",
+          "isParticleHa": false
+        },
+        {
+          "text": " ",
+          "isParticleHa": false
+        },
+        {
+          "text": "카",
+          "isParticleHa": false
+        }
+      ],
+      "meaningKo": "밖에 비 와요?",
+      "toneTag": "존댓말",
+      "situationTag": "날씨/계절",
+      "nuanceNote": "창밖이 궁금할 때 가볍게 묻는 말이에요.",
+      "acceptedTranscripts": [
+        "そとはあめですか",
+        "外は雨ですか"
+      ],
+      "tokens": [
+        {
+          "jp": "そと",
+          "readingKo": "소토",
+          "meaningKo": "밖",
+          "pos": "명사",
+          "particleNote": ""
+        },
+        {
+          "jp": "は",
+          "readingKo": "와",
+          "meaningKo": "~은/는",
+          "pos": "조사",
+          "particleNote": "조사 は는 \"와\"로 발음"
+        },
+        {
+          "jp": "あめ",
+          "readingKo": "아메",
+          "meaningKo": "비",
+          "pos": "명사",
+          "particleNote": ""
+        },
+        {
+          "jp": "です",
+          "readingKo": "데스",
+          "meaningKo": "~입니다/~예요",
+          "pos": "표현",
+          "particleNote": ""
+        },
+        {
+          "jp": "か",
+          "readingKo": "카",
+          "meaningKo": "(의문)",
+          "pos": "조사",
+          "particleNote": ""
+        }
+      ],
+      "distractorsReading": [
+        "소토 하 아메 데스 카",
+        "소토 와 아메 데즈 카",
+        "소토 와 아메 데스 가"
+      ],
+      "distractorsMeaning": [
+        "아하, 알겠어요",
+        "진짜 기쁘다!",
+        "잠깐 쉬고 싶어요"
+      ],
+      "id": "ext-r-164"
+    },
+    {
+      "level": "beginner",
+      "jp": "さむく なりました ね",
+      "jpCompact": "さむくなりましたね",
+      "readingKo": "사무쿠 나리마시타 네",
+      "readingParts": [
+        {
+          "text": "사무쿠",
+          "isParticleHa": false
+        },
+        {
+          "text": " ",
+          "isParticleHa": false
+        },
+        {
+          "text": "나리마시타",
+          "isParticleHa": false
+        },
+        {
+          "text": " ",
+          "isParticleHa": false
+        },
+        {
+          "text": "네",
+          "isParticleHa": false
+        }
+      ],
+      "meaningKo": "많이 추워졌네요",
+      "toneTag": "존댓말",
+      "situationTag": "날씨/계절",
+      "nuanceNote": "환절기에 일본 사람들이 정말 자주 하는 인사말이에요.",
+      "acceptedTranscripts": [
+        "さむくなりましたね",
+        "寒くなりましたね"
+      ],
+      "tokens": [
+        {
+          "jp": "さむく",
+          "readingKo": "사무쿠",
+          "meaningKo": "춥게",
+          "pos": "형용사",
+          "particleNote": ""
+        },
+        {
+          "jp": "なりました",
+          "readingKo": "나리마시타",
+          "meaningKo": "됐어요",
+          "pos": "표현",
+          "particleNote": ""
+        },
+        {
+          "jp": "ね",
+          "readingKo": "네",
+          "meaningKo": "~네/~죠 (공감)",
+          "pos": "조사",
+          "particleNote": ""
+        }
+      ],
+      "distractorsReading": [
+        "사무쿠 나리마시다 네",
+        "사무쿠 나리마지타 네",
+        "사무구 나리마시타 네"
+      ],
+      "distractorsMeaning": [
+        "일본에 가고 싶어요",
+        "일본어로 말하고 싶어요",
+        "영화 보고 싶어요"
+      ],
+      "id": "ext-r-165"
+    },
+    {
+      "level": "beginner",
+      "jp": "あつく なりました ね",
+      "jpCompact": "あつくなりましたね",
+      "readingKo": "아츠쿠 나리마시타 네",
+      "readingParts": [
+        {
+          "text": "아츠쿠",
+          "isParticleHa": false
+        },
+        {
+          "text": " ",
+          "isParticleHa": false
+        },
+        {
+          "text": "나리마시타",
+          "isParticleHa": false
+        },
+        {
+          "text": " ",
+          "isParticleHa": false
+        },
+        {
+          "text": "네",
+          "isParticleHa": false
+        }
+      ],
+      "meaningKo": "많이 더워졌네요",
+      "toneTag": "존댓말",
+      "situationTag": "날씨/계절",
+      "nuanceNote": "초여름에 엘리베이터나 가게에서 자주 들려요.",
+      "acceptedTranscripts": [
+        "あつくなりましたね",
+        "暑くなりましたね"
+      ],
+      "tokens": [
+        {
+          "jp": "あつく",
+          "readingKo": "아츠쿠",
+          "meaningKo": "덥게",
+          "pos": "형용사",
+          "particleNote": ""
+        },
+        {
+          "jp": "なりました",
+          "readingKo": "나리마시타",
+          "meaningKo": "됐어요",
+          "pos": "표현",
+          "particleNote": ""
+        },
+        {
+          "jp": "ね",
+          "readingKo": "네",
+          "meaningKo": "~네/~죠 (공감)",
+          "pos": "조사",
+          "particleNote": ""
+        }
+      ],
+      "distractorsReading": [
+        "아츠쿠 나리마시다 네",
+        "아츠쿠 나리마지타 네",
+        "아츠구 나리마시타 네"
+      ],
+      "distractorsMeaning": [
+        "어디 가고 싶어요?",
+        "엄청 졸려요",
+        "내일 몇 시에 만날까요?"
+      ],
+      "id": "ext-r-166"
+    },
+    {
+      "level": "beginner",
+      "jp": "さくら が さきました",
+      "jpCompact": "さくらがさきました",
+      "readingKo": "사쿠라 가 사키마시타",
+      "readingParts": [
+        {
+          "text": "사쿠라",
+          "isParticleHa": false
+        },
+        {
+          "text": " ",
+          "isParticleHa": false
+        },
+        {
+          "text": "가",
+          "isParticleHa": false
+        },
+        {
+          "text": " ",
+          "isParticleHa": false
+        },
+        {
+          "text": "사키마시타",
+          "isParticleHa": false
+        }
+      ],
+      "meaningKo": "벚꽃이 폈어요",
+      "toneTag": "존댓말",
+      "situationTag": "날씨/계절",
+      "nuanceNote": "봄철에 기분 좋게 나누는 계절 인사예요.",
+      "acceptedTranscripts": [
+        "さくらがさきました",
+        "桜が咲きました"
+      ],
+      "tokens": [
+        {
+          "jp": "さくら",
+          "readingKo": "사쿠라",
+          "meaningKo": "벚꽃",
+          "pos": "명사",
+          "particleNote": ""
+        },
+        {
+          "jp": "が",
+          "readingKo": "가",
+          "meaningKo": "~이/가",
+          "pos": "조사",
+          "particleNote": ""
+        },
+        {
+          "jp": "さきました",
+          "readingKo": "사키마시타",
+          "meaningKo": "폈어요",
+          "pos": "표현",
+          "particleNote": ""
+        }
+      ],
+      "distractorsReading": [
+        "사쿠라 가 사키마시다",
+        "사쿠라 카 사키마시타",
+        "사쿠라 가 사키마지타"
+      ],
+      "distractorsMeaning": [
+        "감기에 걸렸어요",
+        "내일은 어때요?",
+        "아직 시간 있어요"
+      ],
+      "id": "ext-r-167"
+    },
+    {
+      "level": "beginner",
+      "jp": "あした は ひま です",
+      "jpCompact": "あしたはひまです",
+      "readingKo": "아시타 와 히마 데스",
+      "readingParts": [
+        {
+          "text": "아시타",
+          "isParticleHa": false
+        },
+        {
+          "text": " ",
+          "isParticleHa": false
+        },
+        {
+          "text": "와",
+          "isParticleHa": true,
+          "label": "조사 は→와"
+        },
+        {
+          "text": " ",
+          "isParticleHa": false
+        },
+        {
+          "text": "히마",
+          "isParticleHa": false
+        },
+        {
+          "text": " ",
+          "isParticleHa": false
+        },
+        {
+          "text": "데스",
+          "isParticleHa": false
+        }
+      ],
+      "meaningKo": "내일 시간 있어요",
+      "toneTag": "존댓말",
+      "situationTag": "밥 약속",
+      "nuanceNote": "약속 잡을 때 상대에게 편하게 알리는 말이에요.",
+      "acceptedTranscripts": [
+        "あしたはひまです",
+        "明日は暇です"
+      ],
+      "tokens": [
+        {
+          "jp": "あした",
+          "readingKo": "아시타",
+          "meaningKo": "내일",
+          "pos": "명사",
+          "particleNote": ""
+        },
+        {
+          "jp": "は",
+          "readingKo": "와",
+          "meaningKo": "~은/는",
+          "pos": "조사",
+          "particleNote": "조사 は는 \"와\"로 발음"
+        },
+        {
+          "jp": "ひま",
+          "readingKo": "히마",
+          "meaningKo": "한가함",
+          "pos": "형용사",
+          "particleNote": ""
+        },
+        {
+          "jp": "です",
+          "readingKo": "데스",
+          "meaningKo": "~입니다/~예요",
+          "pos": "표현",
+          "particleNote": ""
+        }
+      ],
+      "distractorsReading": [
+        "아시타 하 히마 데스",
+        "아시타 와 히마 데즈",
+        "아시다 와 히마 데스"
+      ],
+      "distractorsMeaning": [
+        "내일 뭐 해요?",
+        "한 번 더 알려 주세요",
+        "창문 닫아 주세요"
+      ],
+      "id": "ext-r-168"
+    },
+    {
+      "level": "beginner",
+      "jp": "みて いる だけ です",
+      "jpCompact": "みているだけです",
+      "readingKo": "미테 이루 다케 데스",
+      "readingParts": [
+        {
+          "text": "미테",
+          "isParticleHa": false
+        },
+        {
+          "text": " ",
+          "isParticleHa": false
+        },
+        {
+          "text": "이루",
+          "isParticleHa": false
+        },
+        {
+          "text": " ",
+          "isParticleHa": false
+        },
+        {
+          "text": "다케",
+          "isParticleHa": false
+        },
+        {
+          "text": " ",
+          "isParticleHa": false
+        },
+        {
+          "text": "데스",
+          "isParticleHa": false
+        }
+      ],
+      "meaningKo": "그냥 둘러보고 있어요",
+      "toneTag": "존댓말",
+      "situationTag": "쇼핑",
+      "nuanceNote": "점원이 말을 걸어올 때 부담 없이 답하는 필수 표현!",
+      "acceptedTranscripts": [
+        "みているだけです",
+        "見ているだけです"
+      ],
+      "tokens": [
+        {
+          "jp": "みて",
+          "readingKo": "미테",
+          "meaningKo": "봐",
+          "pos": "표현",
+          "particleNote": ""
+        },
+        {
+          "jp": "いる",
+          "readingKo": "이루",
+          "meaningKo": "있다",
+          "pos": "표현",
+          "particleNote": ""
+        },
+        {
+          "jp": "だけ",
+          "readingKo": "다케",
+          "meaningKo": "~만/~뿐",
+          "pos": "조사",
+          "particleNote": ""
+        },
+        {
+          "jp": "です",
+          "readingKo": "데스",
+          "meaningKo": "~입니다/~예요",
+          "pos": "표현",
+          "particleNote": ""
+        }
+      ],
+      "distractorsReading": [
+        "미테 이루 다케 데즈",
+        "미테 이루 타케 데스",
+        "미데 이루 다케 데스"
+      ],
+      "distractorsMeaning": [
+        "여기 좀 봐주세요",
+        "불 좀 꺼 주세요",
+        "안심하세요 / 걱정 마세요"
+      ],
+      "id": "ext-r-169"
+    },
+    {
+      "level": "beginner",
+      "jp": "おねがい",
+      "jpCompact": "おねがい",
+      "readingKo": "오네가이",
+      "readingParts": [
+        {
+          "text": "오네가이",
+          "isParticleHa": false
+        }
+      ],
+      "meaningKo": "부탁해!",
+      "toneTag": "반말/친한 형·친구",
+      "situationTag": "일상 대화",
+      "nuanceNote": "친한 사이에서 가볍게 무언가 부탁할 때 써요.",
+      "acceptedTranscripts": [
+        "おねがい",
+        "お願い"
+      ],
+      "tokens": [
+        {
+          "jp": "おねがい",
+          "readingKo": "오네가이",
+          "meaningKo": "부탁",
+          "pos": "표현",
+          "particleNote": ""
+        }
+      ],
+      "distractorsReading": [
+        "오네카이",
+        "우네가이",
+        "오네가에"
+      ],
+      "distractorsMeaning": [
+        "여기에 둬도 돼요?",
+        "어디서 내리면 돼요?",
+        "혼자 있고 싶어요"
+      ],
+      "id": "ext-r-170"
+    },
+    {
+      "level": "intermediate",
+      "jp": "おかいけい おねがい します",
+      "jpCompact": "おかいけいおねがいします",
+      "readingKo": "오카이케이 오네가이 시마스",
+      "readingParts": [
+        {
+          "text": "오카이케이",
+          "isParticleHa": false
+        },
+        {
+          "text": " ",
+          "isParticleHa": false
+        },
+        {
+          "text": "오네가이",
+          "isParticleHa": false
+        },
+        {
+          "text": " ",
+          "isParticleHa": false
+        },
+        {
+          "text": "시마스",
+          "isParticleHa": false
+        }
+      ],
+      "meaningKo": "계산 부탁드립니다",
+      "toneTag": "존댓말",
+      "situationTag": "식당/주문",
+      "nuanceNote": "일본 식당에서 식사 마치고 꼭 쓰는 1순위 표현이에요.",
+      "acceptedTranscripts": [
+        "おかいけいおねがいします",
+        "お会計お願いします"
+      ],
+      "tokens": [
+        {
+          "jp": "おかいけい",
+          "readingKo": "오카이케이",
+          "meaningKo": "계산",
+          "pos": "명사",
+          "particleNote": ""
+        },
+        {
+          "jp": "おねがい",
+          "readingKo": "오네가이",
+          "meaningKo": "부탁",
+          "pos": "표현",
+          "particleNote": ""
+        },
+        {
+          "jp": "します",
+          "readingKo": "시마스",
+          "meaningKo": "합니다/할게요",
+          "pos": "표현",
+          "particleNote": ""
+        }
+      ],
+      "distractorsReading": [
+        "오카이케이 오네가이 시마즈",
+        "오가이케이 오네가이 시마스",
+        "오카이케이 오네가이 지마스"
+      ],
+      "distractorsMeaning": [
+        "지금은 아무것도 하기 싫어요",
+        "한국에서 왔어요",
+        "잘 안 들려요"
+      ],
+      "id": "ext-r-171"
+    },
+    {
+      "level": "intermediate",
+      "jp": "おすすめ は なん です か",
+      "jpCompact": "おすすめはなんですか",
+      "readingKo": "오스스메 와 난 데스 카",
+      "readingParts": [
+        {
+          "text": "오스스메",
+          "isParticleHa": false
+        },
+        {
+          "text": " ",
+          "isParticleHa": false
+        },
+        {
+          "text": "와",
+          "isParticleHa": true,
+          "label": "조사 は→와"
+        },
+        {
+          "text": " ",
+          "isParticleHa": false
+        },
+        {
+          "text": "난",
+          "isParticleHa": false
+        },
+        {
+          "text": " ",
+          "isParticleHa": false
+        },
+        {
+          "text": "데스",
+          "isParticleHa": false
+        },
+        {
+          "text": " ",
+          "isParticleHa": false
+        },
+        {
+          "text": "카",
+          "isParticleHa": false
+        }
+      ],
+      "meaningKo": "추천 메뉴가 뭐예요?",
+      "toneTag": "존댓말",
+      "situationTag": "식당/주문",
+      "nuanceNote": "메뉴 고르기 어려울 때 직원에게 물어보세요.",
+      "acceptedTranscripts": [
+        "おすすめはなんですか",
+        "おすすめは何ですか"
+      ],
+      "tokens": [
+        {
+          "jp": "おすすめ",
+          "readingKo": "오스스메",
+          "meaningKo": "추천 메뉴",
+          "pos": "명사",
+          "particleNote": ""
+        },
+        {
+          "jp": "は",
+          "readingKo": "와",
+          "meaningKo": "~은/는",
+          "pos": "조사",
+          "particleNote": "조사 は는 \"와\"로 발음"
+        },
+        {
+          "jp": "なん",
+          "readingKo": "난",
+          "meaningKo": "무엇/몇",
+          "pos": "명사",
+          "particleNote": ""
+        },
+        {
+          "jp": "です",
+          "readingKo": "데스",
+          "meaningKo": "~입니다/~예요",
+          "pos": "표현",
+          "particleNote": ""
+        },
+        {
+          "jp": "か",
+          "readingKo": "카",
+          "meaningKo": "(의문)",
+          "pos": "조사",
+          "particleNote": ""
+        }
+      ],
+      "distractorsReading": [
+        "오스스메 하 난 데스 카",
+        "오즈스메 와 난 데스 카",
+        "오스스메 와 난 데스 가"
+      ],
+      "distractorsMeaning": [
+        "아직 조금밖에 못 해요",
+        "일본은 처음이에요",
+        "또 만날 수 있으면 좋겠네요"
+      ],
+      "id": "ext-r-172"
+    },
+    {
+      "level": "intermediate",
+      "jp": "もちかえり で おねがい します",
+      "jpCompact": "もちかえりでおねがいします",
+      "readingKo": "모치카에리 데 오네가이 시마스",
+      "readingParts": [
+        {
+          "text": "모치카에리",
+          "isParticleHa": false
+        },
+        {
+          "text": " ",
+          "isParticleHa": false
+        },
+        {
+          "text": "데",
+          "isParticleHa": false
+        },
+        {
+          "text": " ",
+          "isParticleHa": false
+        },
+        {
+          "text": "오네가이",
+          "isParticleHa": false
+        },
+        {
+          "text": " ",
+          "isParticleHa": false
+        },
+        {
+          "text": "시마스",
+          "isParticleHa": false
+        }
+      ],
+      "meaningKo": "포장해 주세요",
+      "toneTag": "존댓말",
+      "situationTag": "식당/주문",
+      "nuanceNote": "카페나 식당에서 테이크아웃 주문할 때 그대로 써요.",
+      "acceptedTranscripts": [
+        "もちかえりでおねがいします",
+        "持ち帰りでお願いします"
+      ],
+      "tokens": [
+        {
+          "jp": "もちかえり",
+          "readingKo": "모치카에리",
+          "meaningKo": "포장/테이크아웃",
+          "pos": "명사",
+          "particleNote": ""
+        },
+        {
+          "jp": "で",
+          "readingKo": "데",
+          "meaningKo": "~에서/~로",
+          "pos": "조사",
+          "particleNote": ""
+        },
+        {
+          "jp": "おねがい",
+          "readingKo": "오네가이",
+          "meaningKo": "부탁",
+          "pos": "표현",
+          "particleNote": ""
+        },
+        {
+          "jp": "します",
+          "readingKo": "시마스",
+          "meaningKo": "합니다/할게요",
+          "pos": "표현",
+          "particleNote": ""
+        }
+      ],
+      "distractorsReading": [
+        "모치카에리 데 오네가이 시마즈",
+        "모치가에리 데 오네가이 시마스",
+        "모치카에리 테 오네가이 시마스"
+      ],
+      "distractorsMeaning": [
+        "쉬는 날엔 뭐 하세요?",
+        "이제 다 나았어요 / 괜찮아졌어요",
+        "전화를 안 받아요"
+      ],
+      "id": "ext-r-173"
+    },
+    {
+      "level": "intermediate",
+      "jp": "もう ひとつ おねがい します",
+      "jpCompact": "もうひとつおねがいします",
+      "readingKo": "모우 히토츠 오네가이 시마스",
+      "readingParts": [
+        {
+          "text": "모우",
+          "isParticleHa": false
+        },
+        {
+          "text": " ",
+          "isParticleHa": false
+        },
+        {
+          "text": "히토츠",
+          "isParticleHa": false
+        },
+        {
+          "text": " ",
+          "isParticleHa": false
+        },
+        {
+          "text": "오네가이",
+          "isParticleHa": false
+        },
+        {
+          "text": " ",
+          "isParticleHa": false
+        },
+        {
+          "text": "시마스",
+          "isParticleHa": false
+        }
+      ],
+      "meaningKo": "하나 더 주세요",
+      "toneTag": "존댓말",
+      "situationTag": "식당/주문",
+      "nuanceNote": "맛있어서 추가 주문할 때 딱 좋은 말이에요.",
+      "acceptedTranscripts": [
+        "もうひとつおねがいします",
+        "もう一つお願いします"
+      ],
+      "tokens": [
+        {
+          "jp": "もう",
+          "readingKo": "모우",
+          "meaningKo": "벌써/이미/이제",
+          "pos": "표현",
+          "particleNote": ""
+        },
+        {
+          "jp": "ひとつ",
+          "readingKo": "히토츠",
+          "meaningKo": "하나",
+          "pos": "명사",
+          "particleNote": ""
+        },
+        {
+          "jp": "おねがい",
+          "readingKo": "오네가이",
+          "meaningKo": "부탁",
+          "pos": "표현",
+          "particleNote": ""
+        },
+        {
+          "jp": "します",
+          "readingKo": "시마스",
+          "meaningKo": "합니다/할게요",
+          "pos": "표현",
+          "particleNote": ""
+        }
+      ],
+      "distractorsReading": [
+        "모우 히토츠 오네가이 시마즈",
+        "모우 히토츠 오네카이 시마스",
+        "모우 히토츠 오네가이 지마스"
+      ],
+      "distractorsMeaning": [
+        "다음 휴일에 만나요",
+        "열쇠를 잃어버렸어요",
+        "바람이 차갑네요"
+      ],
+      "id": "ext-r-174"
+    },
+    {
+      "level": "intermediate",
+      "jp": "からい の は だめ です",
+      "jpCompact": "からいのはだめです",
+      "readingKo": "카라이 노 와 다메 데스",
+      "readingParts": [
+        {
+          "text": "카라이",
+          "isParticleHa": false
+        },
+        {
+          "text": " ",
+          "isParticleHa": false
+        },
+        {
+          "text": "노",
+          "isParticleHa": false
+        },
+        {
+          "text": " ",
+          "isParticleHa": false
+        },
+        {
+          "text": "와",
+          "isParticleHa": true,
+          "label": "조사 は→와"
+        },
+        {
+          "text": " ",
+          "isParticleHa": false
+        },
+        {
+          "text": "다메",
+          "isParticleHa": false
+        },
+        {
+          "text": " ",
+          "isParticleHa": false
+        },
+        {
+          "text": "데스",
+          "isParticleHa": false
+        }
+      ],
+      "meaningKo": "매운 건 못 먹어요",
+      "toneTag": "존댓말",
+      "situationTag": "식당/주문",
+      "nuanceNote": "식당에서 음식 고를 때 미리 말하면 좋아요.",
+      "acceptedTranscripts": [
+        "からいのはだめです",
+        "辛いのはだめです"
+      ],
+      "tokens": [
+        {
+          "jp": "からい",
+          "readingKo": "카라이",
+          "meaningKo": "맵다",
+          "pos": "형용사",
+          "particleNote": ""
+        },
+        {
+          "jp": "の",
+          "readingKo": "노",
+          "meaningKo": "~의/~거",
+          "pos": "조사",
+          "particleNote": ""
+        },
+        {
+          "jp": "は",
+          "readingKo": "와",
+          "meaningKo": "~은/는",
+          "pos": "조사",
+          "particleNote": "조사 は는 \"와\"로 발음"
+        },
+        {
+          "jp": "だめ",
+          "readingKo": "다메",
+          "meaningKo": "안 됨",
+          "pos": "형용사",
+          "particleNote": ""
+        },
+        {
+          "jp": "です",
+          "readingKo": "데스",
+          "meaningKo": "~입니다/~예요",
+          "pos": "표현",
+          "particleNote": ""
+        }
+      ],
+      "distractorsReading": [
+        "카라이 노 하 다메 데스",
+        "카라이 노 와 다메 데즈",
+        "카라이 노 와 타메 데스"
+      ],
+      "distractorsMeaning": [
+        "노래 듣는 걸 좋아해요",
+        "처음 뵙겠습니다",
+        "이거 두 개 주세요"
+      ],
+      "id": "ext-r-175"
+    },
+    {
+      "level": "intermediate",
+      "jp": "あまい の が すき です",
+      "jpCompact": "あまいのがすきです",
+      "readingKo": "아마이 노 가 스키 데스",
+      "readingParts": [
+        {
+          "text": "아마이",
+          "isParticleHa": false
+        },
+        {
+          "text": " ",
+          "isParticleHa": false
+        },
+        {
+          "text": "노",
+          "isParticleHa": false
+        },
+        {
+          "text": " ",
+          "isParticleHa": false
+        },
+        {
+          "text": "가",
+          "isParticleHa": false
+        },
+        {
+          "text": " ",
+          "isParticleHa": false
+        },
+        {
+          "text": "스키",
+          "isParticleHa": false
+        },
+        {
+          "text": " ",
+          "isParticleHa": false
+        },
+        {
+          "text": "데스",
+          "isParticleHa": false
+        }
+      ],
+      "meaningKo": "단 걸 좋아해요",
+      "toneTag": "존댓말",
+      "situationTag": "식당/주문",
+      "nuanceNote": "디저트나 음료 취향 얘기할 때 자주 써요.",
+      "acceptedTranscripts": [
+        "あまいのがすきです",
+        "甘いのが好きです"
+      ],
+      "tokens": [
+        {
+          "jp": "あまい",
+          "readingKo": "아마이",
+          "meaningKo": "달다",
+          "pos": "형용사",
+          "particleNote": ""
+        },
+        {
+          "jp": "の",
+          "readingKo": "노",
+          "meaningKo": "~의/~거",
+          "pos": "조사",
+          "particleNote": ""
+        },
+        {
+          "jp": "が",
+          "readingKo": "가",
+          "meaningKo": "~이/가",
+          "pos": "조사",
+          "particleNote": ""
+        },
+        {
+          "jp": "すき",
+          "readingKo": "스키",
+          "meaningKo": "좋아함",
+          "pos": "형용사",
+          "particleNote": ""
+        },
+        {
+          "jp": "です",
+          "readingKo": "데스",
+          "meaningKo": "~입니다/~예요",
+          "pos": "표현",
+          "particleNote": ""
+        }
+      ],
+      "distractorsReading": [
+        "아마이 노 가 즈키 데스",
+        "아마이 노 카 스키 데스",
+        "아마이 노 가 스키 테스"
+      ],
+      "distractorsMeaning": [
+        "봉투는 괜찮아요",
+        "여기서 내릴게요",
+        "지금 집에 왔어요"
+      ],
+      "id": "ext-r-176"
+    },
+    {
+      "level": "intermediate",
+      "jp": "おさけ は のみません",
+      "jpCompact": "おさけはのみません",
+      "readingKo": "오사케 와 노미마센",
+      "readingParts": [
+        {
+          "text": "오사케",
+          "isParticleHa": false
+        },
+        {
+          "text": " ",
+          "isParticleHa": false
+        },
+        {
+          "text": "와",
+          "isParticleHa": true,
+          "label": "조사 は→와"
+        },
+        {
+          "text": " ",
+          "isParticleHa": false
+        },
+        {
+          "text": "노미마센",
+          "isParticleHa": false
+        }
+      ],
+      "meaningKo": "술은 안 마셔요",
+      "toneTag": "존댓말",
+      "situationTag": "식당/주문",
+      "nuanceNote": "회식이나 술자리에서 부드럽게 거절하는 표현이에요.",
+      "acceptedTranscripts": [
+        "おさけはのみません",
+        "お酒は飲みません"
+      ],
+      "tokens": [
+        {
+          "jp": "おさけ",
+          "readingKo": "오사케",
+          "meaningKo": "술",
+          "pos": "명사",
+          "particleNote": ""
+        },
+        {
+          "jp": "は",
+          "readingKo": "와",
+          "meaningKo": "~은/는",
+          "pos": "조사",
+          "particleNote": "조사 は는 \"와\"로 발음"
+        },
+        {
+          "jp": "のみません",
+          "readingKo": "노미마센",
+          "meaningKo": "안 마셔요",
+          "pos": "표현",
+          "particleNote": ""
+        }
+      ],
+      "distractorsReading": [
+        "오사케 하 노미마센",
+        "우사케 와 노미마센",
+        "오사케 와 노미마센 데스"
+      ],
+      "distractorsMeaning": [
+        "이제 곧 도착해요",
+        "방금 일어났어",
+        "다음에 놀자!"
+      ],
+      "id": "ext-r-177"
+    },
+    {
+      "level": "intermediate",
+      "jp": "つめたい おみず を ください",
+      "jpCompact": "つめたいおみずをください",
+      "readingKo": "츠메타이 오미즈 오 쿠다사이",
+      "readingParts": [
+        {
+          "text": "츠메타이",
+          "isParticleHa": false
+        },
+        {
+          "text": " ",
+          "isParticleHa": false
+        },
+        {
+          "text": "오미즈",
+          "isParticleHa": false
+        },
+        {
+          "text": " ",
+          "isParticleHa": false
+        },
+        {
+          "text": "오",
+          "isParticleHa": true,
+          "label": "조사 を→오"
+        },
+        {
+          "text": " ",
+          "isParticleHa": false
+        },
+        {
+          "text": "쿠다사이",
+          "isParticleHa": false
+        }
+      ],
+      "meaningKo": "찬물 주세요",
+      "toneTag": "존댓말",
+      "situationTag": "식당/주문",
+      "nuanceNote": "여름에 식당 들어가자마자 쓰기 좋아요.",
+      "acceptedTranscripts": [
+        "つめたいおみずをください",
+        "冷たいお水をください"
+      ],
+      "tokens": [
+        {
+          "jp": "つめたい",
+          "readingKo": "츠메타이",
+          "meaningKo": "차갑다",
+          "pos": "형용사",
+          "particleNote": ""
+        },
+        {
+          "jp": "おみず",
+          "readingKo": "오미즈",
+          "meaningKo": "물",
+          "pos": "명사",
+          "particleNote": ""
+        },
+        {
+          "jp": "を",
+          "readingKo": "오",
+          "meaningKo": "~을/를",
+          "pos": "조사",
+          "particleNote": "조사 を는 \"오\"로 발음"
+        },
+        {
+          "jp": "ください",
+          "readingKo": "쿠다사이",
+          "meaningKo": "주세요",
+          "pos": "표현",
+          "particleNote": ""
+        }
+      ],
+      "distractorsReading": [
+        "츠메타이 오미즈 워 쿠다사이",
+        "츠메타이 오미스 오 쿠다사이",
+        "츠메다이 오미즈 오 쿠다사이"
+      ],
+      "distractorsMeaning": [
+        "미안, 깜빡했어!",
+        "배고파!",
+        "아쉽네요 / 쓸쓸해요"
+      ],
+      "id": "ext-r-178"
+    },
+    {
+      "level": "intermediate",
+      "jp": "あたたかい おみず を ください",
+      "jpCompact": "あたたかいおみずをください",
+      "readingKo": "아타타카이 오미즈 오 쿠다사이",
+      "readingParts": [
+        {
+          "text": "아타타카이",
+          "isParticleHa": false
+        },
+        {
+          "text": " ",
+          "isParticleHa": false
+        },
+        {
+          "text": "오미즈",
+          "isParticleHa": false
+        },
+        {
+          "text": " ",
+          "isParticleHa": false
+        },
+        {
+          "text": "오",
+          "isParticleHa": true,
+          "label": "조사 を→오"
+        },
+        {
+          "text": " ",
+          "isParticleHa": false
+        },
+        {
+          "text": "쿠다사이",
+          "isParticleHa": false
+        }
+      ],
+      "meaningKo": "따뜻한 물 주세요",
+      "toneTag": "존댓말",
+      "situationTag": "식당/주문",
+      "nuanceNote": "속 편하게 따뜻한 물 마시고 싶을 때 써요.",
+      "acceptedTranscripts": [
+        "あたたかいおみずをください",
+        "温かいお水をください"
+      ],
+      "tokens": [
+        {
+          "jp": "あたたかい",
+          "readingKo": "아타타카이",
+          "meaningKo": "따뜻하다",
+          "pos": "형용사",
+          "particleNote": ""
+        },
+        {
+          "jp": "おみず",
+          "readingKo": "오미즈",
+          "meaningKo": "물",
+          "pos": "명사",
+          "particleNote": ""
+        },
+        {
+          "jp": "を",
+          "readingKo": "오",
+          "meaningKo": "~을/를",
+          "pos": "조사",
+          "particleNote": "조사 を는 \"오\"로 발음"
+        },
+        {
+          "jp": "ください",
+          "readingKo": "쿠다사이",
+          "meaningKo": "주세요",
+          "pos": "표현",
+          "particleNote": ""
+        }
+      ],
+      "distractorsReading": [
+        "아타타카이 오미즈 워 쿠다사이",
+        "아타타카이 오미스 오 쿠다사이",
+        "아다타카이 오미즈 오 쿠다사이"
+      ],
+      "distractorsMeaning": [
+        "보고 싶어요",
+        "깜짝 놀랐어요",
+        "아직 안 끝났어요"
+      ],
+      "id": "ext-r-179"
+    },
+    {
+      "level": "intermediate",
+      "jp": "べつべつ で おねがい します",
+      "jpCompact": "べつべつでおねがいします",
+      "readingKo": "베츠베츠 데 오네가이 시마스",
+      "readingParts": [
+        {
+          "text": "베츠베츠",
+          "isParticleHa": false
+        },
+        {
+          "text": " ",
+          "isParticleHa": false
+        },
+        {
+          "text": "데",
+          "isParticleHa": false
+        },
+        {
+          "text": " ",
+          "isParticleHa": false
+        },
+        {
+          "text": "오네가이",
+          "isParticleHa": false
+        },
+        {
+          "text": " ",
+          "isParticleHa": false
+        },
+        {
+          "text": "시마스",
+          "isParticleHa": false
+        }
+      ],
+      "meaningKo": "따로 계산해 주세요",
+      "toneTag": "존댓말",
+      "situationTag": "식당/주문",
+      "nuanceNote": "친구들과 더치페이할 때 꼭 알아두면 편해요.",
+      "acceptedTranscripts": [
+        "べつべつでおねがいします",
+        "別々でお願いします"
+      ],
+      "tokens": [
+        {
+          "jp": "べつべつ",
+          "readingKo": "베츠베츠",
+          "meaningKo": "따로따로",
+          "pos": "표현",
+          "particleNote": ""
+        },
+        {
+          "jp": "で",
+          "readingKo": "데",
+          "meaningKo": "~에서/~로",
+          "pos": "조사",
+          "particleNote": ""
+        },
+        {
+          "jp": "おねがい",
+          "readingKo": "오네가이",
+          "meaningKo": "부탁",
+          "pos": "표현",
+          "particleNote": ""
+        },
+        {
+          "jp": "します",
+          "readingKo": "시마스",
+          "meaningKo": "합니다/할게요",
+          "pos": "표현",
+          "particleNote": ""
+        }
+      ],
+      "distractorsReading": [
+        "베츠베츠 데 오네가이 시마즈",
+        "베츠베츠 데 오네카이 시마스",
+        "베츠베츠 테 오네가이 시마스"
+      ],
+      "distractorsMeaning": [
+        "도와주세요",
+        "밖에 비 와요?",
+        "그냥 둘러보고 있어요"
+      ],
+      "id": "ext-r-180"
+    },
+    {
+      "level": "intermediate",
+      "jp": "おいしい おみせ が あります",
+      "jpCompact": "おいしいおみせがあります",
+      "readingKo": "오이시이 오미세 가 아리마스",
+      "readingParts": [
+        {
+          "text": "오이시이",
+          "isParticleHa": false
+        },
+        {
+          "text": " ",
+          "isParticleHa": false
+        },
+        {
+          "text": "오미세",
+          "isParticleHa": false
+        },
+        {
+          "text": " ",
+          "isParticleHa": false
+        },
+        {
+          "text": "가",
+          "isParticleHa": false
+        },
+        {
+          "text": " ",
+          "isParticleHa": false
+        },
+        {
+          "text": "아리마스",
+          "isParticleHa": false
+        }
+      ],
+      "meaningKo": "맛있는 가게가 있어요",
+      "toneTag": "존댓말",
+      "situationTag": "식당/주문",
+      "nuanceNote": "맛집 추천할 때 자연스럽게 꺼내는 말이에요.",
+      "acceptedTranscripts": [
+        "おいしいおみせがあります",
+        "美味しいお店があります"
+      ],
+      "tokens": [
+        {
+          "jp": "おいしい",
+          "readingKo": "오이시이",
+          "meaningKo": "맛있다",
+          "pos": "형용사",
+          "particleNote": ""
+        },
+        {
+          "jp": "おみせ",
+          "readingKo": "오미세",
+          "meaningKo": "가게",
+          "pos": "명사",
+          "particleNote": ""
+        },
+        {
+          "jp": "が",
+          "readingKo": "가",
+          "meaningKo": "~이/가",
+          "pos": "조사",
+          "particleNote": ""
+        },
+        {
+          "jp": "あります",
+          "readingKo": "아리마스",
+          "meaningKo": "있습니다",
+          "pos": "표현",
+          "particleNote": ""
+        }
+      ],
+      "distractorsReading": [
+        "오이시이 오미세 가 아리마즈",
+        "오이시이 오미세 카 아리마스",
+        "오이지이 오미세 가 아리마스"
+      ],
+      "distractorsMeaning": [
+        "많이 더워졌네요",
+        "계산 부탁드립니다",
+        "단 걸 좋아해요"
+      ],
+      "id": "ext-r-181"
+    },
+    {
+      "level": "intermediate",
+      "jp": "ここ の あじ が すき です",
+      "jpCompact": "ここのあじがすきです",
+      "readingKo": "코코 노 아지 가 스키 데스",
+      "readingParts": [
+        {
+          "text": "코코",
+          "isParticleHa": false
+        },
+        {
+          "text": " ",
+          "isParticleHa": false
+        },
+        {
+          "text": "노",
+          "isParticleHa": false
+        },
+        {
+          "text": " ",
+          "isParticleHa": false
+        },
+        {
+          "text": "아지",
+          "isParticleHa": false
+        },
+        {
+          "text": " ",
+          "isParticleHa": false
+        },
+        {
+          "text": "가",
+          "isParticleHa": false
+        },
+        {
+          "text": " ",
+          "isParticleHa": false
+        },
+        {
+          "text": "스키",
+          "isParticleHa": false
+        },
+        {
+          "text": " ",
+          "isParticleHa": false
+        },
+        {
+          "text": "데스",
+          "isParticleHa": false
+        }
+      ],
+      "meaningKo": "여기 맛이 좋아요",
+      "toneTag": "존댓말",
+      "situationTag": "식당/주문",
+      "nuanceNote": "단골 가게나 맛집 칭찬할 때 딱 맞아요.",
+      "acceptedTranscripts": [
+        "ここのあじがすきです",
+        "ここの味が好きです"
+      ],
+      "tokens": [
+        {
+          "jp": "ここ",
+          "readingKo": "코코",
+          "meaningKo": "여기",
+          "pos": "명사",
+          "particleNote": ""
+        },
+        {
+          "jp": "の",
+          "readingKo": "노",
+          "meaningKo": "~의/~거",
+          "pos": "조사",
+          "particleNote": ""
+        },
+        {
+          "jp": "あじ",
+          "readingKo": "아지",
+          "meaningKo": "맛",
+          "pos": "명사",
+          "particleNote": ""
+        },
+        {
+          "jp": "が",
+          "readingKo": "가",
+          "meaningKo": "~이/가",
+          "pos": "조사",
+          "particleNote": ""
+        },
+        {
+          "jp": "すき",
+          "readingKo": "스키",
+          "meaningKo": "좋아함",
+          "pos": "형용사",
+          "particleNote": ""
+        },
+        {
+          "jp": "です",
+          "readingKo": "데스",
+          "meaningKo": "~입니다/~예요",
+          "pos": "표현",
+          "particleNote": ""
+        }
+      ],
+      "distractorsReading": [
+        "코코 노 아지 가 즈키 데스",
+        "코코 노 아지 카 스키 데스",
+        "고코 노 아지 가 스키 데스"
+      ],
+      "distractorsMeaning": [
+        "포장해 주세요",
+        "찬물 주세요",
+        "조금 더 먹고 싶어요"
+      ],
+      "id": "ext-r-182"
+    },
+    {
+      "level": "intermediate",
+      "jp": "もう すこし たべたい です",
+      "jpCompact": "もうすこしたべたいです",
+      "readingKo": "모우 스코시 타베타이 데스",
+      "readingParts": [
+        {
+          "text": "모우",
+          "isParticleHa": false
+        },
+        {
+          "text": " ",
+          "isParticleHa": false
+        },
+        {
+          "text": "스코시",
+          "isParticleHa": false
+        },
+        {
+          "text": " ",
+          "isParticleHa": false
+        },
+        {
+          "text": "타베타이",
+          "isParticleHa": false
+        },
+        {
+          "text": " ",
+          "isParticleHa": false
+        },
+        {
+          "text": "데스",
+          "isParticleHa": false
+        }
+      ],
+      "meaningKo": "조금 더 먹고 싶어요",
+      "toneTag": "존댓말",
+      "situationTag": "식당/주문",
+      "nuanceNote": "맛있어서 더 먹고 싶을 때 편하게 말해요.",
+      "acceptedTranscripts": [
+        "もうすこしたべたいです",
+        "もう少し食べたいです"
+      ],
+      "tokens": [
+        {
+          "jp": "もう",
+          "readingKo": "모우",
+          "meaningKo": "벌써/이미/이제",
+          "pos": "표현",
+          "particleNote": ""
+        },
+        {
+          "jp": "すこし",
+          "readingKo": "스코시",
+          "meaningKo": "조금/잠깐",
+          "pos": "표현",
+          "particleNote": ""
+        },
+        {
+          "jp": "たべたい",
+          "readingKo": "타베타이",
+          "meaningKo": "먹고 싶다",
+          "pos": "표현",
+          "particleNote": ""
+        },
+        {
+          "jp": "です",
+          "readingKo": "데스",
+          "meaningKo": "~입니다/~예요",
+          "pos": "표현",
+          "particleNote": ""
+        }
+      ],
+      "distractorsReading": [
+        "모우 즈코시 타베타이 데스",
+        "모우 스코시 다베타이 데스",
+        "모우 스고시 타베타이 데스"
+      ],
+      "distractorsMeaning": [
+        "따로 계산해 주세요",
+        "이거 좀 보여주세요",
+        "이거 엄청 귀엽네요"
+      ],
+      "id": "ext-r-183"
+    },
+    {
+      "level": "intermediate",
+      "jp": "おひる ごはん たべました か",
+      "jpCompact": "おひるごはんたべましたか",
+      "readingKo": "오히루 고한 타베마시타 카",
+      "readingParts": [
+        {
+          "text": "오히루",
+          "isParticleHa": false
+        },
+        {
+          "text": " ",
+          "isParticleHa": false
+        },
+        {
+          "text": "고한",
+          "isParticleHa": false
+        },
+        {
+          "text": " ",
+          "isParticleHa": false
+        },
+        {
+          "text": "타베마시타",
+          "isParticleHa": false
+        },
+        {
+          "text": " ",
+          "isParticleHa": false
+        },
+        {
+          "text": "카",
+          "isParticleHa": false
+        }
+      ],
+      "meaningKo": "점심 먹었어요?",
+      "toneTag": "존댓말",
+      "situationTag": "안부",
+      "nuanceNote": "점심시간쯤 자연스럽게 건네는 안부예요.",
+      "acceptedTranscripts": [
+        "おひるごはんたべましたか",
+        "お昼ご飯食べましたか"
+      ],
+      "tokens": [
+        {
+          "jp": "おひる",
+          "readingKo": "오히루",
+          "meaningKo": "점심",
+          "pos": "명사",
+          "particleNote": ""
+        },
+        {
+          "jp": "ごはん",
+          "readingKo": "고한",
+          "meaningKo": "밥/식사",
+          "pos": "명사",
+          "particleNote": "단어 속 は는 \"하\"로 발음"
+        },
+        {
+          "jp": "たべました",
+          "readingKo": "타베마시타",
+          "meaningKo": "먹었어요",
+          "pos": "표현",
+          "particleNote": ""
+        },
+        {
+          "jp": "か",
+          "readingKo": "카",
+          "meaningKo": "(의문)",
+          "pos": "조사",
+          "particleNote": ""
+        }
+      ],
+      "distractorsReading": [
+        "오히루 고한 다베마시타 카",
+        "오히루 고한 타베마시타 가",
+        "오히루 코한 타베마시타 카"
+      ],
+      "distractorsMeaning": [
+        "다른 색도 있어요?",
+        "정말 싸네요!",
+        "이거 정말 잘 어울려요"
+      ],
+      "id": "ext-r-184"
+    },
+    {
+      "level": "intermediate",
+      "jp": "これ みせて ください",
+      "jpCompact": "これみせてください",
+      "readingKo": "코레 미세테 쿠다사이",
+      "readingParts": [
+        {
+          "text": "코레",
+          "isParticleHa": false
+        },
+        {
+          "text": " ",
+          "isParticleHa": false
+        },
+        {
+          "text": "미세테",
+          "isParticleHa": false
+        },
+        {
+          "text": " ",
+          "isParticleHa": false
+        },
+        {
+          "text": "쿠다사이",
+          "isParticleHa": false
+        }
+      ],
+      "meaningKo": "이거 좀 보여주세요",
+      "toneTag": "존댓말",
+      "situationTag": "쇼핑",
+      "nuanceNote": "진열장 안 물건을 가까이 보고 싶을 때 써요.",
+      "acceptedTranscripts": [
+        "これみせてください",
+        "これ見せてください"
+      ],
+      "tokens": [
+        {
+          "jp": "これ",
+          "readingKo": "코레",
+          "meaningKo": "이거",
+          "pos": "명사",
+          "particleNote": ""
+        },
+        {
+          "jp": "みせて",
+          "readingKo": "미세테",
+          "meaningKo": "보여줘",
+          "pos": "표현",
+          "particleNote": ""
+        },
+        {
+          "jp": "ください",
+          "readingKo": "쿠다사이",
+          "meaningKo": "주세요",
+          "pos": "표현",
+          "particleNote": ""
+        }
+      ],
+      "distractorsReading": [
+        "코레 미세테 쿠타사이",
+        "고레 미세테 쿠다사이",
+        "코레 미세데 쿠다사이"
+      ],
+      "distractorsMeaning": [
+        "곧 문 닫아요",
+        "여기가 어디예요?",
+        "길 좀 알려주세요"
+      ],
+      "id": "ext-r-185"
+    },
+    {
+      "level": "intermediate",
+      "jp": "ぜんぶ で いくら です か",
+      "jpCompact": "ぜんぶでいくらですか",
+      "readingKo": "젠부 데 이쿠라 데스 카",
+      "readingParts": [
+        {
+          "text": "젠부",
+          "isParticleHa": false
+        },
+        {
+          "text": " ",
+          "isParticleHa": false
+        },
+        {
+          "text": "데",
+          "isParticleHa": false
+        },
+        {
+          "text": " ",
+          "isParticleHa": false
+        },
+        {
+          "text": "이쿠라",
+          "isParticleHa": false
+        },
+        {
+          "text": " ",
+          "isParticleHa": false
+        },
+        {
+          "text": "데스",
+          "isParticleHa": false
+        },
+        {
+          "text": " ",
+          "isParticleHa": false
+        },
+        {
+          "text": "카",
+          "isParticleHa": false
+        }
+      ],
+      "meaningKo": "전부 얼마예요?",
+      "toneTag": "존댓말",
+      "situationTag": "쇼핑",
+      "nuanceNote": "여러 개 고른 뒤 총액을 물어볼 때 써요.",
+      "acceptedTranscripts": [
+        "ぜんぶでいくらですか",
+        "全部でいくらですか"
+      ],
+      "tokens": [
+        {
+          "jp": "ぜんぶ",
+          "readingKo": "젠부",
+          "meaningKo": "전부/다",
+          "pos": "명사",
+          "particleNote": ""
+        },
+        {
+          "jp": "で",
+          "readingKo": "데",
+          "meaningKo": "~에서/~로",
+          "pos": "조사",
+          "particleNote": ""
+        },
+        {
+          "jp": "いくら",
+          "readingKo": "이쿠라",
+          "meaningKo": "얼마",
+          "pos": "명사",
+          "particleNote": ""
+        },
+        {
+          "jp": "です",
+          "readingKo": "데스",
+          "meaningKo": "~입니다/~예요",
+          "pos": "표현",
+          "particleNote": ""
+        },
+        {
+          "jp": "か",
+          "readingKo": "카",
+          "meaningKo": "(의문)",
+          "pos": "조사",
+          "particleNote": ""
+        }
+      ],
+      "distractorsReading": [
+        "젠부 데 이쿠라 데즈 카",
+        "젠부 데 이쿠라 데스 가",
+        "젠부 테 이쿠라 데스 카"
+      ],
+      "distractorsMeaning": [
+        "역에서 가까워요?",
+        "미안해요, 조금 늦을 것 같아요",
+        "내일 시간 돼요?"
+      ],
+      "id": "ext-r-186"
+    },
+    {
+      "level": "intermediate",
+      "jp": "ほか の いろ は あります か",
+      "jpCompact": "ほかのいろはありますか",
+      "readingKo": "호카 노 이로 와 아리마스 카",
+      "readingParts": [
+        {
+          "text": "호카",
+          "isParticleHa": false
+        },
+        {
+          "text": " ",
+          "isParticleHa": false
+        },
+        {
+          "text": "노",
+          "isParticleHa": false
+        },
+        {
+          "text": " ",
+          "isParticleHa": false
+        },
+        {
+          "text": "이로",
+          "isParticleHa": false
+        },
+        {
+          "text": " ",
+          "isParticleHa": false
+        },
+        {
+          "text": "와",
+          "isParticleHa": true,
+          "label": "조사 は→와"
+        },
+        {
+          "text": " ",
+          "isParticleHa": false
+        },
+        {
+          "text": "아리마스",
+          "isParticleHa": false
+        },
+        {
+          "text": " ",
+          "isParticleHa": false
+        },
+        {
+          "text": "카",
+          "isParticleHa": false
+        }
+      ],
+      "meaningKo": "다른 색도 있어요?",
+      "toneTag": "존댓말",
+      "situationTag": "쇼핑",
+      "nuanceNote": "옷이나 소품 살 때 거의 매번 쓰는 말이에요.",
+      "acceptedTranscripts": [
+        "ほかのいろはありますか",
+        "他の色はありますか"
+      ],
+      "tokens": [
+        {
+          "jp": "ほか",
+          "readingKo": "호카",
+          "meaningKo": "다른",
+          "pos": "명사",
+          "particleNote": ""
+        },
+        {
+          "jp": "の",
+          "readingKo": "노",
+          "meaningKo": "~의/~거",
+          "pos": "조사",
+          "particleNote": ""
+        },
+        {
+          "jp": "いろ",
+          "readingKo": "이로",
+          "meaningKo": "색상",
+          "pos": "명사",
+          "particleNote": ""
+        },
+        {
+          "jp": "は",
+          "readingKo": "와",
+          "meaningKo": "~은/는",
+          "pos": "조사",
+          "particleNote": "조사 は는 \"와\"로 발음"
+        },
+        {
+          "jp": "あります",
+          "readingKo": "아리마스",
+          "meaningKo": "있습니다",
+          "pos": "표현",
+          "particleNote": ""
+        },
+        {
+          "jp": "か",
+          "readingKo": "카",
+          "meaningKo": "(의문)",
+          "pos": "조사",
+          "particleNote": ""
+        }
+      ],
+      "distractorsReading": [
+        "호카 노 이로 하 아리마스 카",
+        "호카 노 이로 와 아리마즈 카",
+        "호가 노 이로 와 아리마스 카"
+      ],
+      "distractorsMeaning": [
+        "5분 뒤에 도착해요",
+        "괜찮으세요?",
+        "그러게요, 맞네요"
+      ],
+      "id": "ext-r-187"
+    },
+    {
+      "level": "intermediate",
+      "jp": "おおきい の は あります か",
+      "jpCompact": "おおきいのはありますか",
+      "readingKo": "오오키이 노 와 아리마스 카",
+      "readingParts": [
+        {
+          "text": "오오키이",
+          "isParticleHa": false
+        },
+        {
+          "text": " ",
+          "isParticleHa": false
+        },
+        {
+          "text": "노",
+          "isParticleHa": false
+        },
+        {
+          "text": " ",
+          "isParticleHa": false
+        },
+        {
+          "text": "와",
+          "isParticleHa": true,
+          "label": "조사 は→와"
+        },
+        {
+          "text": " ",
+          "isParticleHa": false
+        },
+        {
+          "text": "아리마스",
+          "isParticleHa": false
+        },
+        {
+          "text": " ",
+          "isParticleHa": false
+        },
+        {
+          "text": "카",
+          "isParticleHa": false
+        }
+      ],
+      "meaningKo": "큰 사이즈도 있어요?",
+      "toneTag": "존댓말",
+      "situationTag": "쇼핑",
+      "nuanceNote": "옷가게나 신발가게에서 사이즈 찾을 때 써요.",
+      "acceptedTranscripts": [
+        "おおきいのはありますか",
+        "大きいのはありますか"
+      ],
+      "tokens": [
+        {
+          "jp": "おおきい",
+          "readingKo": "오오키이",
+          "meaningKo": "크다",
+          "pos": "형용사",
+          "particleNote": ""
+        },
+        {
+          "jp": "の",
+          "readingKo": "노",
+          "meaningKo": "~의/~거",
+          "pos": "조사",
+          "particleNote": ""
+        },
+        {
+          "jp": "は",
+          "readingKo": "와",
+          "meaningKo": "~은/는",
+          "pos": "조사",
+          "particleNote": "조사 は는 \"와\"로 발음"
+        },
+        {
+          "jp": "あります",
+          "readingKo": "아리마스",
+          "meaningKo": "있습니다",
+          "pos": "표현",
+          "particleNote": ""
+        },
+        {
+          "jp": "か",
+          "readingKo": "카",
+          "meaningKo": "(의문)",
+          "pos": "조사",
+          "particleNote": ""
+        }
+      ],
+      "distractorsReading": [
+        "오오키이 노 하 아리마스 카",
+        "오오키이 노 와 아리마즈 카",
+        "오오키이 노 와 아리마스 가"
+      ],
+      "distractorsMeaning": [
+        "조심해서 들어가!",
+        "정말 큰 도움이 됐어요",
+        "초밥 먹고 싶어요"
+      ],
+      "id": "ext-r-188"
+    },
+    {
+      "level": "intermediate",
+      "jp": "ちいさい の は あります か",
+      "jpCompact": "ちいさいのはありますか",
+      "readingKo": "치이사이 노 와 아리마스 카",
+      "readingParts": [
+        {
+          "text": "치이사이",
+          "isParticleHa": false
+        },
+        {
+          "text": " ",
+          "isParticleHa": false
+        },
+        {
+          "text": "노",
+          "isParticleHa": false
+        },
+        {
+          "text": " ",
+          "isParticleHa": false
+        },
+        {
+          "text": "와",
+          "isParticleHa": true,
+          "label": "조사 は→와"
+        },
+        {
+          "text": " ",
+          "isParticleHa": false
+        },
+        {
+          "text": "아리마스",
+          "isParticleHa": false
+        },
+        {
+          "text": " ",
+          "isParticleHa": false
+        },
+        {
+          "text": "카",
+          "isParticleHa": false
+        }
+      ],
+      "meaningKo": "작은 사이즈도 있어요?",
+      "toneTag": "존댓말",
+      "situationTag": "쇼핑",
+      "nuanceNote": "おおきい(크다)↔ちいさい(작다) 세트로 외우면 좋아요.",
+      "acceptedTranscripts": [
+        "ちいさいのはありますか",
+        "小さいのはありますか"
+      ],
+      "tokens": [
+        {
+          "jp": "ちいさい",
+          "readingKo": "치이사이",
+          "meaningKo": "작다",
+          "pos": "형용사",
+          "particleNote": ""
+        },
+        {
+          "jp": "の",
+          "readingKo": "노",
+          "meaningKo": "~의/~거",
+          "pos": "조사",
+          "particleNote": ""
+        },
+        {
+          "jp": "は",
+          "readingKo": "와",
+          "meaningKo": "~은/는",
+          "pos": "조사",
+          "particleNote": "조사 は는 \"와\"로 발음"
+        },
+        {
+          "jp": "あります",
+          "readingKo": "아리마스",
+          "meaningKo": "있습니다",
+          "pos": "표현",
+          "particleNote": ""
+        },
+        {
+          "jp": "か",
+          "readingKo": "카",
+          "meaningKo": "(의문)",
+          "pos": "조사",
+          "particleNote": ""
+        }
+      ],
+      "distractorsReading": [
+        "치이사이 노 하 아리마스 카",
+        "치이사이 노 와 아리마즈 카",
+        "치이사이 노 와 아리마스 가"
+      ],
+      "distractorsMeaning": [
+        "진짜 기쁘다!",
+        "잠깐 쉬고 싶어요",
+        "뭐 좀 마시고 싶어요"
+      ],
+      "id": "ext-r-189"
+    },
+    {
+      "level": "intermediate",
+      "jp": "これ すごく かわいい です ね",
+      "jpCompact": "これすごくかわいいですね",
+      "readingKo": "코레 스고쿠 카와이이 데스 네",
+      "readingParts": [
+        {
+          "text": "코레",
+          "isParticleHa": false
+        },
+        {
+          "text": " ",
+          "isParticleHa": false
+        },
+        {
+          "text": "스고쿠",
+          "isParticleHa": false
+        },
+        {
+          "text": " ",
+          "isParticleHa": false
+        },
+        {
+          "text": "카와이이",
+          "isParticleHa": false
+        },
+        {
+          "text": " ",
+          "isParticleHa": false
+        },
+        {
+          "text": "데스",
+          "isParticleHa": false
+        },
+        {
+          "text": " ",
+          "isParticleHa": false
+        },
+        {
+          "text": "네",
+          "isParticleHa": false
+        }
+      ],
+      "meaningKo": "이거 엄청 귀엽네요",
+      "toneTag": "존댓말",
+      "situationTag": "쇼핑",
+      "nuanceNote": "소품샵이나 카페에서 친구와 수다 떨 때 써요.",
+      "acceptedTranscripts": [
+        "これすごくかわいいですね",
+        "これすごく可愛いですね"
+      ],
+      "tokens": [
+        {
+          "jp": "これ",
+          "readingKo": "코레",
+          "meaningKo": "이거",
+          "pos": "명사",
+          "particleNote": ""
+        },
+        {
+          "jp": "すごく",
+          "readingKo": "스고쿠",
+          "meaningKo": "엄청/진짜",
+          "pos": "표현",
+          "particleNote": ""
+        },
+        {
+          "jp": "かわいい",
+          "readingKo": "카와이이",
+          "meaningKo": "귀엽다",
+          "pos": "형용사",
+          "particleNote": ""
+        },
+        {
+          "jp": "です",
+          "readingKo": "데스",
+          "meaningKo": "~입니다/~예요",
+          "pos": "표현",
+          "particleNote": ""
+        },
+        {
+          "jp": "ね",
+          "readingKo": "네",
+          "meaningKo": "~네/~죠 (공감)",
+          "pos": "조사",
+          "particleNote": ""
+        }
+      ],
+      "distractorsReading": [
+        "코레 즈고쿠 카와이이 데스 네",
+        "코레 스고쿠 가와이이 데스 네",
+        "고레 스고쿠 카와이이 데스 네"
+      ],
+      "distractorsMeaning": [
+        "일본어로 말하고 싶어요",
+        "영화 보고 싶어요",
+        "열이 있어요"
+      ],
+      "id": "ext-r-190"
+    },
+    {
+      "level": "intermediate",
+      "jp": "すこし たかい です ね",
+      "jpCompact": "すこしたかいですね",
+      "readingKo": "스코시 타카이 데스 네",
+      "readingParts": [
+        {
+          "text": "스코시",
+          "isParticleHa": false
+        },
+        {
+          "text": " ",
+          "isParticleHa": false
+        },
+        {
+          "text": "타카이",
+          "isParticleHa": false
+        },
+        {
+          "text": " ",
+          "isParticleHa": false
+        },
+        {
+          "text": "데스",
+          "isParticleHa": false
+        },
+        {
+          "text": " ",
+          "isParticleHa": false
+        },
+        {
+          "text": "네",
+          "isParticleHa": false
+        }
+      ],
+      "meaningKo": "좀 비싸네요",
+      "toneTag": "존댓말",
+      "situationTag": "쇼핑",
+      "nuanceNote": "가격표 보고 솔직하게 반응할 때 쓰는 말이에요.",
+      "acceptedTranscripts": [
+        "すこしたかいですね",
+        "少し高いですね"
+      ],
+      "tokens": [
+        {
+          "jp": "すこし",
+          "readingKo": "스코시",
+          "meaningKo": "조금/잠깐",
+          "pos": "표현",
+          "particleNote": ""
+        },
+        {
+          "jp": "たかい",
+          "readingKo": "타카이",
+          "meaningKo": "비싸다/높다",
+          "pos": "형용사",
+          "particleNote": ""
+        },
+        {
+          "jp": "です",
+          "readingKo": "데스",
+          "meaningKo": "~입니다/~예요",
+          "pos": "표현",
+          "particleNote": ""
+        },
+        {
+          "jp": "ね",
+          "readingKo": "네",
+          "meaningKo": "~네/~죠 (공감)",
+          "pos": "조사",
+          "particleNote": ""
+        }
+      ],
+      "distractorsReading": [
+        "즈코시 타카이 데스 네",
+        "스코시 다카이 데스 네",
+        "스코시 타가이 데스 네"
+      ],
+      "distractorsMeaning": [
+        "엄청 졸려요",
+        "내일 몇 시에 만날까요?",
+        "지금 너무 바빠요"
+      ],
+      "id": "ext-r-191"
+    },
+    {
+      "level": "intermediate",
+      "jp": "とても やすい です ね",
+      "jpCompact": "とてもやすいですね",
+      "readingKo": "토테모 야스이 데스 네",
+      "readingParts": [
+        {
+          "text": "토테모",
+          "isParticleHa": false
+        },
+        {
+          "text": " ",
+          "isParticleHa": false
+        },
+        {
+          "text": "야스이",
+          "isParticleHa": false
+        },
+        {
+          "text": " ",
+          "isParticleHa": false
+        },
+        {
+          "text": "데스",
+          "isParticleHa": false
+        },
+        {
+          "text": " ",
+          "isParticleHa": false
+        },
+        {
+          "text": "네",
+          "isParticleHa": false
+        }
+      ],
+      "meaningKo": "정말 싸네요!",
+      "toneTag": "존댓말",
+      "situationTag": "쇼핑",
+      "nuanceNote": "세일이나 가성비 좋은 물건 발견했을 때 써요.",
+      "acceptedTranscripts": [
+        "とてもやすいですね",
+        "とても安いですね"
+      ],
+      "tokens": [
+        {
+          "jp": "とても",
+          "readingKo": "토테모",
+          "meaningKo": "정말/아주",
+          "pos": "표현",
+          "particleNote": ""
+        },
+        {
+          "jp": "やすい",
+          "readingKo": "야스이",
+          "meaningKo": "싸다",
+          "pos": "형용사",
+          "particleNote": ""
+        },
+        {
+          "jp": "です",
+          "readingKo": "데스",
+          "meaningKo": "~입니다/~예요",
+          "pos": "표현",
+          "particleNote": ""
+        },
+        {
+          "jp": "ね",
+          "readingKo": "네",
+          "meaningKo": "~네/~죠 (공감)",
+          "pos": "조사",
+          "particleNote": ""
+        }
+      ],
+      "distractorsReading": [
+        "토테모 야즈이 데스 네",
+        "토데모 야스이 데스 네",
+        "도테모 야스이 데스 네"
+      ],
+      "distractorsMeaning": [
+        "내일은 어때요?",
+        "아직 시간 있어요",
+        "이거 봐도 돼요?"
+      ],
+      "id": "ext-r-192"
+    },
+    {
+      "level": "intermediate",
+      "jp": "これ を かいます",
+      "jpCompact": "これをかいます",
+      "readingKo": "코레 오 카이마스",
+      "readingParts": [
+        {
+          "text": "코레",
+          "isParticleHa": false
+        },
+        {
+          "text": " ",
+          "isParticleHa": false
+        },
+        {
+          "text": "오",
+          "isParticleHa": true,
+          "label": "조사 を→오"
+        },
+        {
+          "text": " ",
+          "isParticleHa": false
+        },
+        {
+          "text": "카이마스",
+          "isParticleHa": false
+        }
+      ],
+      "meaningKo": "이걸로 살게요",
+      "toneTag": "존댓말",
+      "situationTag": "쇼핑",
+      "nuanceNote": "고민 끝에 결제 결정할 때 시원하게 말해요.",
+      "acceptedTranscripts": [
+        "これをかいます",
+        "これを買います"
+      ],
+      "tokens": [
+        {
+          "jp": "これ",
+          "readingKo": "코레",
+          "meaningKo": "이거",
+          "pos": "명사",
+          "particleNote": ""
+        },
+        {
+          "jp": "を",
+          "readingKo": "오",
+          "meaningKo": "~을/를",
+          "pos": "조사",
+          "particleNote": "조사 を는 \"오\"로 발음"
+        },
+        {
+          "jp": "かいます",
+          "readingKo": "카이마스",
+          "meaningKo": "삽니다/살게요",
+          "pos": "표현",
+          "particleNote": ""
+        }
+      ],
+      "distractorsReading": [
+        "코레 워 카이마스",
+        "코레 오 카이마즈",
+        "코레 오 가이마스"
+      ],
+      "distractorsMeaning": [
+        "한 번 더 알려 주세요",
+        "창문 닫아 주세요",
+        "잊지 마세요"
+      ],
+      "id": "ext-r-193"
+    },
+    {
+      "level": "intermediate",
+      "jp": "もう すぐ しまります",
+      "jpCompact": "もうすぐしまります",
+      "readingKo": "모우 스구 시마리마스",
+      "readingParts": [
+        {
+          "text": "모우",
+          "isParticleHa": false
+        },
+        {
+          "text": " ",
+          "isParticleHa": false
+        },
+        {
+          "text": "스구",
+          "isParticleHa": false
+        },
+        {
+          "text": " ",
+          "isParticleHa": false
+        },
+        {
+          "text": "시마리마스",
+          "isParticleHa": false
+        }
+      ],
+      "meaningKo": "곧 문 닫아요",
+      "toneTag": "존댓말",
+      "situationTag": "쇼핑",
+      "nuanceNote": "가게 마감 시간 다가올 때 자주 듣는 말이에요.",
+      "acceptedTranscripts": [
+        "もうすぐしまります",
+        "もうすぐ閉まります"
+      ],
+      "tokens": [
+        {
+          "jp": "もう",
+          "readingKo": "모우",
+          "meaningKo": "벌써/이미/이제",
+          "pos": "표현",
+          "particleNote": ""
+        },
+        {
+          "jp": "すぐ",
+          "readingKo": "스구",
+          "meaningKo": "곧/금방",
+          "pos": "표현",
+          "particleNote": ""
+        },
+        {
+          "jp": "しまります",
+          "readingKo": "시마리마스",
+          "meaningKo": "문 닫아요",
+          "pos": "표현",
+          "particleNote": ""
+        }
+      ],
+      "distractorsReading": [
+        "모우 즈구 시마리마스",
+        "모우 스구 지마리마스",
+        "모우 스쿠 시마리마스"
+      ],
+      "distractorsMeaning": [
+        "불 좀 꺼 주세요",
+        "안심하세요 / 걱정 마세요",
+        "밖에 나가기 싫어요"
+      ],
+      "id": "ext-r-194"
+    },
+    {
+      "level": "intermediate",
+      "jp": "なんじ まで あいて います か",
+      "jpCompact": "なんじまであいていますか",
+      "readingKo": "난지 마데 아이테 이마스 카",
+      "readingParts": [
+        {
+          "text": "난지",
+          "isParticleHa": false
+        },
+        {
+          "text": " ",
+          "isParticleHa": false
+        },
+        {
+          "text": "마데",
+          "isParticleHa": false
+        },
+        {
+          "text": " ",
+          "isParticleHa": false
+        },
+        {
+          "text": "아이테",
+          "isParticleHa": false
+        },
+        {
+          "text": " ",
+          "isParticleHa": false
+        },
+        {
+          "text": "이마스",
+          "isParticleHa": false
+        },
+        {
+          "text": " ",
+          "isParticleHa": false
+        },
+        {
+          "text": "카",
+          "isParticleHa": false
+        }
+      ],
+      "meaningKo": "몇 시까지 영업해요?",
+      "toneTag": "존댓말",
+      "situationTag": "쇼핑",
+      "nuanceNote": "가게나 카페 영업시간 물어볼 때 필수 문장!",
+      "acceptedTranscripts": [
+        "なんじまであいていますか",
+        "何時まで開いていますか"
+      ],
+      "tokens": [
+        {
+          "jp": "なんじ",
+          "readingKo": "난지",
+          "meaningKo": "몇 시",
+          "pos": "명사",
+          "particleNote": ""
+        },
+        {
+          "jp": "まで",
+          "readingKo": "마데",
+          "meaningKo": "~까지",
+          "pos": "조사",
+          "particleNote": ""
+        },
+        {
+          "jp": "あいて",
+          "readingKo": "아이테",
+          "meaningKo": "열려",
+          "pos": "표현",
+          "particleNote": ""
+        },
+        {
+          "jp": "います",
+          "readingKo": "이마스",
+          "meaningKo": "있습니다/있어요",
+          "pos": "표현",
+          "particleNote": ""
+        },
+        {
+          "jp": "か",
+          "readingKo": "카",
+          "meaningKo": "(의문)",
+          "pos": "조사",
+          "particleNote": ""
+        }
+      ],
+      "distractorsReading": [
+        "난지 마데 아이테 이마즈 카",
+        "난지 마데 아이테 이마스 가",
+        "난지 마데 아이데 이마스 카"
+      ],
+      "distractorsMeaning": [
+        "어디서 내리면 돼요?",
+        "혼자 있고 싶어요",
+        "이건 일본어로 뭐라고 해요?"
+      ],
+      "id": "ext-r-195"
+    },
+    {
+      "level": "intermediate",
+      "jp": "おみやげ を かいたい です",
+      "jpCompact": "おみやげをかいたいです",
+      "readingKo": "오미야게 오 카이타이 데스",
+      "readingParts": [
+        {
+          "text": "오미야게",
+          "isParticleHa": false
+        },
+        {
+          "text": " ",
+          "isParticleHa": false
+        },
+        {
+          "text": "오",
+          "isParticleHa": true,
+          "label": "조사 を→오"
+        },
+        {
+          "text": " ",
+          "isParticleHa": false
+        },
+        {
+          "text": "카이타이",
+          "isParticleHa": false
+        },
+        {
+          "text": " ",
+          "isParticleHa": false
+        },
+        {
+          "text": "데스",
+          "isParticleHa": false
+        }
+      ],
+      "meaningKo": "기념품을 사고 싶어요",
+      "toneTag": "존댓말",
+      "situationTag": "쇼핑",
+      "nuanceNote": "여행 마지막 날 친구나 가족 선물 살 때 써요.",
+      "acceptedTranscripts": [
+        "おみやげをかいたいです",
+        "お土産を買いたいです"
+      ],
+      "tokens": [
+        {
+          "jp": "おみやげ",
+          "readingKo": "오미야게",
+          "meaningKo": "기념품/선물",
+          "pos": "명사",
+          "particleNote": ""
+        },
+        {
+          "jp": "を",
+          "readingKo": "오",
+          "meaningKo": "~을/를",
+          "pos": "조사",
+          "particleNote": "조사 を는 \"오\"로 발음"
+        },
+        {
+          "jp": "かいたい",
+          "readingKo": "카이타이",
+          "meaningKo": "사고 싶다",
+          "pos": "표현",
+          "particleNote": ""
+        },
+        {
+          "jp": "です",
+          "readingKo": "데스",
+          "meaningKo": "~입니다/~예요",
+          "pos": "표현",
+          "particleNote": ""
+        }
+      ],
+      "distractorsReading": [
+        "오미야게 워 카이타이 데스",
+        "오미야게 오 카이타이 데즈",
+        "오미야게 오 카이다이 데스"
+      ],
+      "distractorsMeaning": [
+        "한국에서 왔어요",
+        "잘 안 들려요",
+        "어디에 사세요?"
+      ],
+      "id": "ext-r-196"
+    },
+    {
+      "level": "intermediate",
+      "jp": "これ とても にあいます よ",
+      "jpCompact": "これとてもにあいますよ",
+      "readingKo": "코레 토테모 니아이마스 요",
+      "readingParts": [
+        {
+          "text": "코레",
+          "isParticleHa": false
+        },
+        {
+          "text": " ",
+          "isParticleHa": false
+        },
+        {
+          "text": "토테모",
+          "isParticleHa": false
+        },
+        {
+          "text": " ",
+          "isParticleHa": false
+        },
+        {
+          "text": "니아이마스",
+          "isParticleHa": false
+        },
+        {
+          "text": " ",
+          "isParticleHa": false
+        },
+        {
+          "text": "요",
+          "isParticleHa": false
+        }
+      ],
+      "meaningKo": "이거 정말 잘 어울려요",
+      "toneTag": "존댓말",
+      "situationTag": "쇼핑",
+      "nuanceNote": "친구가 옷 입어봤을 때 칭찬으로 딱이에요.",
+      "acceptedTranscripts": [
+        "これとてもにあいますよ",
+        "これとても似合いますよ"
+      ],
+      "tokens": [
+        {
+          "jp": "これ",
+          "readingKo": "코레",
+          "meaningKo": "이거",
+          "pos": "명사",
+          "particleNote": ""
+        },
+        {
+          "jp": "とても",
+          "readingKo": "토테모",
+          "meaningKo": "정말/아주",
+          "pos": "표현",
+          "particleNote": ""
+        },
+        {
+          "jp": "にあいます",
+          "readingKo": "니아이마스",
+          "meaningKo": "잘 어울려요",
+          "pos": "표현",
+          "particleNote": ""
+        },
+        {
+          "jp": "よ",
+          "readingKo": "요",
+          "meaningKo": "~야/~요 (강조)",
+          "pos": "조사",
+          "particleNote": ""
+        }
+      ],
+      "distractorsReading": [
+        "코레 토테모 니아이마즈 요",
+        "고레 토테모 니아이마스 요",
+        "코레 토데모 니아이마스 요"
+      ],
+      "distractorsMeaning": [
+        "일본은 처음이에요",
+        "또 만날 수 있으면 좋겠네요",
+        "어제는 늦게 잤어요"
+      ],
+      "id": "ext-r-197"
+    },
+    {
+      "level": "intermediate",
+      "jp": "すみません えき は どこ です か",
+      "jpCompact": "すみませんえきはどこですか",
+      "readingKo": "스미마센 에키 와 도코 데스 카",
+      "readingParts": [
+        {
+          "text": "스미마센",
+          "isParticleHa": false
+        },
+        {
+          "text": " ",
+          "isParticleHa": false
+        },
+        {
+          "text": "에키",
+          "isParticleHa": false
+        },
+        {
+          "text": " ",
+          "isParticleHa": false
+        },
+        {
+          "text": "와",
+          "isParticleHa": true,
+          "label": "조사 は→와"
+        },
+        {
+          "text": " ",
+          "isParticleHa": false
+        },
+        {
+          "text": "도코",
+          "isParticleHa": false
+        },
+        {
+          "text": " ",
+          "isParticleHa": false
+        },
+        {
+          "text": "데스",
+          "isParticleHa": false
+        },
+        {
+          "text": " ",
+          "isParticleHa": false
+        },
+        {
+          "text": "카",
+          "isParticleHa": false
+        }
+      ],
+      "meaningKo": "저기요, 역이 어디예요?",
+      "toneTag": "존댓말",
+      "situationTag": "장소/이동",
+      "nuanceNote": "일본 여행 중 길 물을 때 가장 먼저 쓰는 문장!",
+      "acceptedTranscripts": [
+        "すみませんえきはどこですか",
+        "すみません駅はどこですか"
+      ],
+      "tokens": [
+        {
+          "jp": "すみません",
+          "readingKo": "스미마센",
+          "meaningKo": "저기요/죄송합니다",
+          "pos": "표현",
+          "particleNote": ""
+        },
+        {
+          "jp": "えき",
+          "readingKo": "에키",
+          "meaningKo": "역",
+          "pos": "명사",
+          "particleNote": ""
+        },
+        {
+          "jp": "は",
+          "readingKo": "와",
+          "meaningKo": "~은/는",
+          "pos": "조사",
+          "particleNote": "조사 は는 \"와\"로 발음"
+        },
+        {
+          "jp": "どこ",
+          "readingKo": "도코",
+          "meaningKo": "어디",
+          "pos": "명사",
+          "particleNote": ""
+        },
+        {
+          "jp": "です",
+          "readingKo": "데스",
+          "meaningKo": "~입니다/~예요",
+          "pos": "표현",
+          "particleNote": ""
+        },
+        {
+          "jp": "か",
+          "readingKo": "카",
+          "meaningKo": "(의문)",
+          "pos": "조사",
+          "particleNote": ""
+        }
+      ],
+      "distractorsReading": [
+        "스미마센 에키 하 도코 데스 카",
+        "즈미마센 에키 와 도코 데스 카",
+        "스미마센 에키 와 도코 데스 가"
+      ],
+      "distractorsMeaning": [
+        "이제 다 나았어요 / 괜찮아졌어요",
+        "전화를 안 받아요",
+        "요리하는 걸 좋아해요"
+      ],
+      "id": "ext-r-198"
+    },
+    {
+      "level": "intermediate",
+      "jp": "ここ は どこ です か",
+      "jpCompact": "ここはどこですか",
+      "readingKo": "코코 와 도코 데스 카",
+      "readingParts": [
+        {
+          "text": "코코",
+          "isParticleHa": false
+        },
+        {
+          "text": " ",
+          "isParticleHa": false
+        },
+        {
+          "text": "와",
+          "isParticleHa": true,
+          "label": "조사 は→와"
+        },
+        {
+          "text": " ",
+          "isParticleHa": false
+        },
+        {
+          "text": "도코",
+          "isParticleHa": false
+        },
+        {
+          "text": " ",
+          "isParticleHa": false
+        },
+        {
+          "text": "데스",
+          "isParticleHa": false
+        },
+        {
+          "text": " ",
+          "isParticleHa": false
+        },
+        {
+          "text": "카",
+          "isParticleHa": false
+        }
+      ],
+      "meaningKo": "여기가 어디예요?",
+      "toneTag": "존댓말",
+      "situationTag": "장소/이동",
+      "nuanceNote": "지도 보다가 현재 위치 확인할 때 써요.",
+      "acceptedTranscripts": [
+        "ここはどこですか",
+        "ここはどこですか"
+      ],
+      "tokens": [
+        {
+          "jp": "ここ",
+          "readingKo": "코코",
+          "meaningKo": "여기",
+          "pos": "명사",
+          "particleNote": ""
+        },
+        {
+          "jp": "は",
+          "readingKo": "와",
+          "meaningKo": "~은/는",
+          "pos": "조사",
+          "particleNote": "조사 は는 \"와\"로 발음"
+        },
+        {
+          "jp": "どこ",
+          "readingKo": "도코",
+          "meaningKo": "어디",
+          "pos": "명사",
+          "particleNote": ""
+        },
+        {
+          "jp": "です",
+          "readingKo": "데스",
+          "meaningKo": "~입니다/~예요",
+          "pos": "표현",
+          "particleNote": ""
+        },
+        {
+          "jp": "か",
+          "readingKo": "카",
+          "meaningKo": "(의문)",
+          "pos": "조사",
+          "particleNote": ""
+        }
+      ],
+      "distractorsReading": [
+        "코코 하 도코 데스 카",
+        "코코 와 도코 데즈 카",
+        "코코 와 도코 데스 가"
+      ],
+      "distractorsMeaning": [
+        "열쇠를 잃어버렸어요",
+        "바람이 차갑네요",
+        "봉투 하나 주세요"
+      ],
+      "id": "ext-r-199"
+    },
+    {
+      "level": "intermediate",
+      "jp": "あるいて どれくらい です か",
+      "jpCompact": "あるいてどれくらいですか",
+      "readingKo": "아루이테 도레쿠라이 데스 카",
+      "readingParts": [
+        {
+          "text": "아루이테",
+          "isParticleHa": false
+        },
+        {
+          "text": " ",
+          "isParticleHa": false
+        },
+        {
+          "text": "도레쿠라이",
+          "isParticleHa": false
+        },
+        {
+          "text": " ",
+          "isParticleHa": false
+        },
+        {
+          "text": "데스",
+          "isParticleHa": false
+        },
+        {
+          "text": " ",
+          "isParticleHa": false
+        },
+        {
+          "text": "카",
+          "isParticleHa": false
+        }
+      ],
+      "meaningKo": "걸어서 얼마나 걸려요?",
+      "toneTag": "존댓말",
+      "situationTag": "장소/이동",
+      "nuanceNote": "역이나 관광지까지 도보 시간을 물을 때 써요.",
+      "acceptedTranscripts": [
+        "あるいてどれくらいですか",
+        "歩いてどれくらいですか"
+      ],
+      "tokens": [
+        {
+          "jp": "あるいて",
+          "readingKo": "아루이테",
+          "meaningKo": "걸어서",
+          "pos": "표현",
+          "particleNote": ""
+        },
+        {
+          "jp": "どれくらい",
+          "readingKo": "도레쿠라이",
+          "meaningKo": "얼마나(걸려요)",
+          "pos": "표현",
+          "particleNote": ""
+        },
+        {
+          "jp": "です",
+          "readingKo": "데스",
+          "meaningKo": "~입니다/~예요",
+          "pos": "표현",
+          "particleNote": ""
+        },
+        {
+          "jp": "か",
+          "readingKo": "카",
+          "meaningKo": "(의문)",
+          "pos": "조사",
+          "particleNote": ""
+        }
+      ],
+      "distractorsReading": [
+        "아루이테 도레쿠라이 데즈 카",
+        "아루이테 도레쿠라이 데스 가",
+        "아루이데 도레쿠라이 데스 카"
+      ],
+      "distractorsMeaning": [
+        "처음 뵙겠습니다",
+        "이거 두 개 주세요",
+        "금방 나갈게요"
+      ],
+      "id": "ext-r-200"
+    },
+    {
+      "level": "intermediate",
+      "jp": "えき から ちかい です か",
+      "jpCompact": "えきからちかいですか",
+      "readingKo": "에키 카라 치카이 데스 카",
+      "readingParts": [
+        {
+          "text": "에키",
+          "isParticleHa": false
+        },
+        {
+          "text": " ",
+          "isParticleHa": false
+        },
+        {
+          "text": "카라",
+          "isParticleHa": false
+        },
+        {
+          "text": " ",
+          "isParticleHa": false
+        },
+        {
+          "text": "치카이",
+          "isParticleHa": false
+        },
+        {
+          "text": " ",
+          "isParticleHa": false
+        },
+        {
+          "text": "데스",
+          "isParticleHa": false
+        },
+        {
+          "text": " ",
+          "isParticleHa": false
+        },
+        {
+          "text": "카",
+          "isParticleHa": false
+        }
+      ],
+      "meaningKo": "역에서 가까워요?",
+      "toneTag": "존댓말",
+      "situationTag": "장소/이동",
+      "nuanceNote": "숙소나 식당 위치 물어볼 때 정말 자주 써요.",
+      "acceptedTranscripts": [
+        "えきからちかいですか",
+        "駅から近いですか"
+      ],
+      "tokens": [
+        {
+          "jp": "えき",
+          "readingKo": "에키",
+          "meaningKo": "역",
+          "pos": "명사",
+          "particleNote": ""
+        },
+        {
+          "jp": "から",
+          "readingKo": "카라",
+          "meaningKo": "~부터/~에서",
+          "pos": "조사",
+          "particleNote": ""
+        },
+        {
+          "jp": "ちかい",
+          "readingKo": "치카이",
+          "meaningKo": "가깝다",
+          "pos": "형용사",
+          "particleNote": ""
+        },
+        {
+          "jp": "です",
+          "readingKo": "데스",
+          "meaningKo": "~입니다/~예요",
+          "pos": "표현",
+          "particleNote": ""
+        },
+        {
+          "jp": "か",
+          "readingKo": "카",
+          "meaningKo": "(의문)",
+          "pos": "조사",
+          "particleNote": ""
+        }
+      ],
+      "distractorsReading": [
+        "에키 카라 치카이 데즈 카",
+        "에키 가라 치카이 데스 카",
+        "에키 카라 치카이 테스 카"
+      ],
+      "distractorsMeaning": [
+        "여기서 내릴게요",
+        "지금 집에 왔어요",
+        "전혀 괜찮아!"
+      ],
+      "id": "ext-r-201"
+    },
+    {
+      "level": "intermediate",
+      "jp": "えき は すぐ そこ です",
+      "jpCompact": "えきはすぐそこです",
+      "readingKo": "에키 와 스구 소코 데스",
+      "readingParts": [
+        {
+          "text": "에키",
+          "isParticleHa": false
+        },
+        {
+          "text": " ",
+          "isParticleHa": false
+        },
+        {
+          "text": "와",
+          "isParticleHa": true,
+          "label": "조사 は→와"
+        },
+        {
+          "text": " ",
+          "isParticleHa": false
+        },
+        {
+          "text": "스구",
+          "isParticleHa": false
+        },
+        {
+          "text": " ",
+          "isParticleHa": false
+        },
+        {
+          "text": "소코",
+          "isParticleHa": false
+        },
+        {
+          "text": " ",
+          "isParticleHa": false
+        },
+        {
+          "text": "데스",
+          "isParticleHa": false
+        }
+      ],
+      "meaningKo": "역은 바로 저기예요",
+      "toneTag": "존댓말",
+      "situationTag": "장소/이동",
+      "nuanceNote": "방향 알려줄 때 친근하게 자주 듣는 말이에요.",
+      "acceptedTranscripts": [
+        "えきはすぐそこです",
+        "駅はすぐそこです"
+      ],
+      "tokens": [
+        {
+          "jp": "えき",
+          "readingKo": "에키",
+          "meaningKo": "역",
+          "pos": "명사",
+          "particleNote": ""
+        },
+        {
+          "jp": "は",
+          "readingKo": "와",
+          "meaningKo": "~은/는",
+          "pos": "조사",
+          "particleNote": "조사 は는 \"와\"로 발음"
+        },
+        {
+          "jp": "すぐ",
+          "readingKo": "스구",
+          "meaningKo": "곧/금방",
+          "pos": "표현",
+          "particleNote": ""
+        },
+        {
+          "jp": "そこ",
+          "readingKo": "소코",
+          "meaningKo": "거기",
+          "pos": "명사",
+          "particleNote": ""
+        },
+        {
+          "jp": "です",
+          "readingKo": "데스",
+          "meaningKo": "~입니다/~예요",
+          "pos": "표현",
+          "particleNote": ""
+        }
+      ],
+      "distractorsReading": [
+        "에키 하 스구 소코 데스",
+        "에키 와 즈구 소코 데스",
+        "에키 와 스구 소고 데스"
+      ],
+      "distractorsMeaning": [
+        "방금 일어났어",
+        "다음에 놀자!",
+        "부럽네요"
+      ],
+      "id": "ext-r-202"
+    },
+    {
+      "level": "intermediate",
+      "jp": "ちかてつ に のります",
+      "jpCompact": "ちかてつにのります",
+      "readingKo": "치카테츠 니 노리마스",
+      "readingParts": [
+        {
+          "text": "치카테츠",
+          "isParticleHa": false
+        },
+        {
+          "text": " ",
+          "isParticleHa": false
+        },
+        {
+          "text": "니",
+          "isParticleHa": false
+        },
+        {
+          "text": " ",
+          "isParticleHa": false
+        },
+        {
+          "text": "노리마스",
+          "isParticleHa": false
+        }
+      ],
+      "meaningKo": "지하철 타요",
+      "toneTag": "존댓말",
+      "situationTag": "장소/이동",
+      "nuanceNote": "이동 수단 말할 때는 조사 に + のります!",
+      "acceptedTranscripts": [
+        "ちかてつにのります",
+        "地下鉄に乗ります"
+      ],
+      "tokens": [
+        {
+          "jp": "ちかてつ",
+          "readingKo": "치카테츠",
+          "meaningKo": "지하철",
+          "pos": "명사",
+          "particleNote": ""
+        },
+        {
+          "jp": "に",
+          "readingKo": "니",
+          "meaningKo": "~에/~로",
+          "pos": "조사",
+          "particleNote": ""
+        },
+        {
+          "jp": "のります",
+          "readingKo": "노리마스",
+          "meaningKo": "탑니다",
+          "pos": "표현",
+          "particleNote": ""
+        }
+      ],
+      "distractorsReading": [
+        "치카테츠 니 노리마즈",
+        "치가테츠 니 노리마스",
+        "치카데츠 니 노리마스"
+      ],
+      "distractorsMeaning": [
+        "배고파!",
+        "아쉽네요 / 쓸쓸해요",
+        "잠깐 빌려주세요"
+      ],
+      "id": "ext-r-203"
+    },
+    {
+      "level": "intermediate",
+      "jp": "みち を おしえて ください",
+      "jpCompact": "みちをおしえてください",
+      "readingKo": "미치 오 오시에테 쿠다사이",
+      "readingParts": [
+        {
+          "text": "미치",
+          "isParticleHa": false
+        },
+        {
+          "text": " ",
+          "isParticleHa": false
+        },
+        {
+          "text": "오",
+          "isParticleHa": true,
+          "label": "조사 を→오"
+        },
+        {
+          "text": " ",
+          "isParticleHa": false
+        },
+        {
+          "text": "오시에테",
+          "isParticleHa": false
+        },
+        {
+          "text": " ",
+          "isParticleHa": false
+        },
+        {
+          "text": "쿠다사이",
+          "isParticleHa": false
+        }
+      ],
+      "meaningKo": "길 좀 알려주세요",
+      "toneTag": "존댓말",
+      "situationTag": "장소/이동",
+      "nuanceNote": "초행길에서 정중하게 길 물을 때 써요.",
+      "acceptedTranscripts": [
+        "みちをおしえてください",
+        "道を教えてください"
+      ],
+      "tokens": [
+        {
+          "jp": "みち",
+          "readingKo": "미치",
+          "meaningKo": "길",
+          "pos": "명사",
+          "particleNote": ""
+        },
+        {
+          "jp": "を",
+          "readingKo": "오",
+          "meaningKo": "~을/를",
+          "pos": "조사",
+          "particleNote": "조사 を는 \"오\"로 발음"
+        },
+        {
+          "jp": "おしえて",
+          "readingKo": "오시에테",
+          "meaningKo": "알려줘",
+          "pos": "표현",
+          "particleNote": ""
+        },
+        {
+          "jp": "ください",
+          "readingKo": "쿠다사이",
+          "meaningKo": "주세요",
+          "pos": "표현",
+          "particleNote": ""
+        }
+      ],
+      "distractorsReading": [
+        "미치 워 오시에테 쿠다사이",
+        "미치 오 오시에테 쿠타사이",
+        "미치 오 오시에데 쿠다사이"
+      ],
+      "distractorsMeaning": [
+        "깜짝 놀랐어요",
+        "아직 안 끝났어요",
+        "벚꽃이 폈어요"
+      ],
+      "id": "ext-r-204"
+    },
+    {
+      "level": "intermediate",
+      "jp": "いま えき に います",
+      "jpCompact": "いまえきにいます",
+      "readingKo": "이마 에키 니 이마스",
+      "readingParts": [
+        {
+          "text": "이마",
+          "isParticleHa": false
+        },
+        {
+          "text": " ",
+          "isParticleHa": false
+        },
+        {
+          "text": "에키",
+          "isParticleHa": false
+        },
+        {
+          "text": " ",
+          "isParticleHa": false
+        },
+        {
+          "text": "니",
+          "isParticleHa": false
+        },
+        {
+          "text": " ",
+          "isParticleHa": false
+        },
+        {
+          "text": "이마스",
+          "isParticleHa": false
+        }
+      ],
+      "meaningKo": "지금 역에 있어요",
+      "toneTag": "존댓말",
+      "situationTag": "장소/이동",
+      "nuanceNote": "만나기 전에 위치 공유할 때 바로 써먹어요.",
+      "acceptedTranscripts": [
+        "いまえきにいます",
+        "今駅にいます"
+      ],
+      "tokens": [
+        {
+          "jp": "いま",
+          "readingKo": "이마",
+          "meaningKo": "지금",
+          "pos": "명사",
+          "particleNote": ""
+        },
+        {
+          "jp": "えき",
+          "readingKo": "에키",
+          "meaningKo": "역",
+          "pos": "명사",
+          "particleNote": ""
+        },
+        {
+          "jp": "に",
+          "readingKo": "니",
+          "meaningKo": "~에/~로",
+          "pos": "조사",
+          "particleNote": ""
+        },
+        {
+          "jp": "います",
+          "readingKo": "이마스",
+          "meaningKo": "있습니다/있어요",
+          "pos": "표현",
+          "particleNote": ""
+        }
+      ],
+      "distractorsReading": [
+        "이마 에키 니 이마즈",
+        "이마 에기 니 이마스",
+        "에마 에키 니 이마스"
+      ],
+      "distractorsMeaning": [
+        "밖에 비 와요?",
+        "그냥 둘러보고 있어요",
+        "하나 더 주세요"
+      ],
+      "id": "ext-r-205"
+    },
+    {
+      "level": "intermediate",
+      "jp": "ごめん すこし おくれます",
+      "jpCompact": "ごめんすこしおくれます",
+      "readingKo": "고멘 스코시 오쿠레마스",
+      "readingParts": [
+        {
+          "text": "고멘",
+          "isParticleHa": false
+        },
+        {
+          "text": " ",
+          "isParticleHa": false
+        },
+        {
+          "text": "스코시",
+          "isParticleHa": false
+        },
+        {
+          "text": " ",
+          "isParticleHa": false
+        },
+        {
+          "text": "오쿠레마스",
+          "isParticleHa": false
+        }
+      ],
+      "meaningKo": "미안해요, 조금 늦을 것 같아요",
+      "toneTag": "존댓말",
+      "situationTag": "시간 묻기",
+      "nuanceNote": "약속 시간에 살짝 늦을 때 미리 연락하는 말이에요.",
+      "acceptedTranscripts": [
+        "ごめんすこしおくれます",
+        "ごめん少し遅れます"
+      ],
+      "tokens": [
+        {
+          "jp": "ごめん",
+          "readingKo": "고멘",
+          "meaningKo": "미안해",
+          "pos": "표현",
+          "particleNote": ""
+        },
+        {
+          "jp": "すこし",
+          "readingKo": "스코시",
+          "meaningKo": "조금/잠깐",
+          "pos": "표현",
+          "particleNote": ""
+        },
+        {
+          "jp": "おくれます",
+          "readingKo": "오쿠레마스",
+          "meaningKo": "늦어요",
+          "pos": "표현",
+          "particleNote": ""
+        }
+      ],
+      "distractorsReading": [
+        "고멘 즈코시 오쿠레마스",
+        "고멘 스고시 오쿠레마스",
+        "고멘 스코지 오쿠레마스"
+      ],
+      "distractorsMeaning": [
+        "계산 부탁드립니다",
+        "단 걸 좋아해요",
+        "맛있는 가게가 있어요"
+      ],
+      "id": "ext-r-206"
+    },
+    {
+      "level": "intermediate",
+      "jp": "いま むかいます",
+      "jpCompact": "いまむかいます",
+      "readingKo": "이마 무카이마스",
+      "readingParts": [
+        {
+          "text": "이마",
+          "isParticleHa": false
+        },
+        {
+          "text": " ",
+          "isParticleHa": false
+        },
+        {
+          "text": "무카이마스",
+          "isParticleHa": false
+        }
+      ],
+      "meaningKo": "지금 출발해서 가고 있어요",
+      "toneTag": "존댓말",
+      "situationTag": "장소/이동",
+      "nuanceNote": "약속 장소로 향한다는 아주 자연스러운 표현이에요.",
+      "acceptedTranscripts": [
+        "いまむかいます",
+        "今向かいます"
+      ],
+      "tokens": [
+        {
+          "jp": "いま",
+          "readingKo": "이마",
+          "meaningKo": "지금",
+          "pos": "명사",
+          "particleNote": ""
+        },
+        {
+          "jp": "むかいます",
+          "readingKo": "무카이마스",
+          "meaningKo": "향하고 있어요",
+          "pos": "표현",
+          "particleNote": ""
+        }
+      ],
+      "distractorsReading": [
+        "이마 무카이마즈",
+        "이마 무가이마스",
+        "에마 무카이마스"
+      ],
+      "distractorsMeaning": [
+        "찬물 주세요",
+        "조금 더 먹고 싶어요",
+        "큰 사이즈도 있어요?"
+      ],
+      "id": "ext-r-207"
+    },
+    {
+      "level": "intermediate",
+      "jp": "あと ごふん で つきます",
+      "jpCompact": "あとごふんでつきます",
+      "readingKo": "아토 고훈 데 츠키마스",
+      "readingParts": [
+        {
+          "text": "아토",
+          "isParticleHa": false
+        },
+        {
+          "text": " ",
+          "isParticleHa": false
+        },
+        {
+          "text": "고훈",
+          "isParticleHa": false
+        },
+        {
+          "text": " ",
+          "isParticleHa": false
+        },
+        {
+          "text": "데",
+          "isParticleHa": false
+        },
+        {
+          "text": " ",
+          "isParticleHa": false
+        },
+        {
+          "text": "츠키마스",
+          "isParticleHa": false
+        }
+      ],
+      "meaningKo": "5분 뒤에 도착해요",
+      "toneTag": "존댓말",
+      "situationTag": "시간 묻기",
+      "nuanceNote": "시간 뒤에 で를 붙이면 \"~만에/~뒤에\"가 돼요.",
+      "acceptedTranscripts": [
+        "あとごふんでつきます",
+        "あと五分で着きます"
+      ],
+      "tokens": [
+        {
+          "jp": "あと",
+          "readingKo": "아토",
+          "meaningKo": "앞으로/뒤",
+          "pos": "명사",
+          "particleNote": ""
+        },
+        {
+          "jp": "ごふん",
+          "readingKo": "고훈",
+          "meaningKo": "5분",
+          "pos": "명사",
+          "particleNote": ""
+        },
+        {
+          "jp": "で",
+          "readingKo": "데",
+          "meaningKo": "~에서/~로",
+          "pos": "조사",
+          "particleNote": ""
+        },
+        {
+          "jp": "つきます",
+          "readingKo": "츠키마스",
+          "meaningKo": "도착해요",
+          "pos": "표현",
+          "particleNote": ""
+        }
+      ],
+      "distractorsReading": [
+        "아토 고훈 데 츠키마즈",
+        "아토 코훈 데 츠키마스",
+        "아토 고훈 테 츠키마스"
+      ],
+      "distractorsMeaning": [
+        "이거 좀 보여주세요",
+        "이거 엄청 귀엽네요",
+        "몇 시까지 영업해요?"
+      ],
+      "id": "ext-r-208"
+    },
+    {
+      "level": "intermediate",
+      "jp": "いえ まで おくります よ",
+      "jpCompact": "いえまでおくりますよ",
+      "readingKo": "이에 마데 오쿠리마스 요",
+      "readingParts": [
+        {
+          "text": "이에",
+          "isParticleHa": false
+        },
+        {
+          "text": " ",
+          "isParticleHa": false
+        },
+        {
+          "text": "마데",
+          "isParticleHa": false
+        },
+        {
+          "text": " ",
+          "isParticleHa": false
+        },
+        {
+          "text": "오쿠리마스",
+          "isParticleHa": false
+        },
+        {
+          "text": " ",
+          "isParticleHa": false
+        },
+        {
+          "text": "요",
+          "isParticleHa": false
+        }
+      ],
+      "meaningKo": "집까지 바래다줄게요",
+      "toneTag": "존댓말",
+      "situationTag": "장소/이동",
+      "nuanceNote": "늦은 밤 헤어질 때 따뜻하게 건네는 말이에요.",
+      "acceptedTranscripts": [
+        "いえまでおくりますよ",
+        "家まで送りますよ"
+      ],
+      "tokens": [
+        {
+          "jp": "いえ",
+          "readingKo": "이에",
+          "meaningKo": "집",
+          "pos": "명사",
+          "particleNote": ""
+        },
+        {
+          "jp": "まで",
+          "readingKo": "마데",
+          "meaningKo": "~까지",
+          "pos": "조사",
+          "particleNote": ""
+        },
+        {
+          "jp": "おくります",
+          "readingKo": "오쿠리마스",
+          "meaningKo": "바래다줘요/보내요",
+          "pos": "표현",
+          "particleNote": ""
+        },
+        {
+          "jp": "よ",
+          "readingKo": "요",
+          "meaningKo": "~야/~요 (강조)",
+          "pos": "조사",
+          "particleNote": ""
+        }
+      ],
+      "distractorsReading": [
+        "이에 마데 오쿠리마즈 요",
+        "이에 마테 오쿠리마스 요",
+        "이에 마데 오구리마스 요"
+      ],
+      "distractorsMeaning": [
+        "정말 싸네요!",
+        "이거 정말 잘 어울려요",
+        "역은 바로 저기예요"
+      ],
+      "id": "ext-r-209"
+    },
+    {
+      "level": "intermediate",
+      "jp": "いま なに してる",
+      "jpCompact": "いまなにしてる",
+      "readingKo": "이마 나니 시테루",
+      "readingParts": [
+        {
+          "text": "이마",
+          "isParticleHa": false
+        },
+        {
+          "text": " ",
+          "isParticleHa": false
+        },
+        {
+          "text": "나니",
+          "isParticleHa": false
+        },
+        {
+          "text": " ",
+          "isParticleHa": false
+        },
+        {
+          "text": "시테루",
+          "isParticleHa": false
+        }
+      ],
+      "meaningKo": "지금 뭐 해?",
+      "toneTag": "반말/친한 형·친구",
+      "situationTag": "안부",
+      "nuanceNote": "카톡에서 가장 많이 쓰는 가벼운 안부 인사예요.",
+      "acceptedTranscripts": [
+        "いまなにしてる",
+        "今何してる"
+      ],
+      "tokens": [
+        {
+          "jp": "いま",
+          "readingKo": "이마",
+          "meaningKo": "지금",
+          "pos": "명사",
+          "particleNote": ""
+        },
+        {
+          "jp": "なに",
+          "readingKo": "나니",
+          "meaningKo": "뭐/무엇",
+          "pos": "명사",
+          "particleNote": ""
+        },
+        {
+          "jp": "してる",
+          "readingKo": "시테루",
+          "meaningKo": "하고 있어",
+          "pos": "표현",
+          "particleNote": ""
+        }
+      ],
+      "distractorsReading": [
+        "이마 나니 시데루",
+        "이마 나니 지테루",
+        "에마 나니 시테루"
+      ],
+      "distractorsMeaning": [
+        "여기가 어디예요?",
+        "길 좀 알려주세요",
+        "집까지 바래다줄게요"
+      ],
+      "id": "ext-r-210"
+    },
+    {
+      "level": "intermediate",
+      "jp": "あした ひま です か",
+      "jpCompact": "あしたひまですか",
+      "readingKo": "아시타 히마 데스 카",
+      "readingParts": [
+        {
+          "text": "아시타",
+          "isParticleHa": false
+        },
+        {
+          "text": " ",
+          "isParticleHa": false
+        },
+        {
+          "text": "히마",
+          "isParticleHa": false
+        },
+        {
+          "text": " ",
+          "isParticleHa": false
+        },
+        {
+          "text": "데스",
+          "isParticleHa": false
+        },
+        {
+          "text": " ",
+          "isParticleHa": false
+        },
+        {
+          "text": "카",
+          "isParticleHa": false
+        }
+      ],
+      "meaningKo": "내일 시간 돼요?",
+      "toneTag": "존댓말",
+      "situationTag": "밥 약속",
+      "nuanceNote": "약속 잡기 전에 편하게 물어보는 표현이에요.",
+      "acceptedTranscripts": [
+        "あしたひまですか",
+        "明日暇ですか"
+      ],
+      "tokens": [
+        {
+          "jp": "あした",
+          "readingKo": "아시타",
+          "meaningKo": "내일",
+          "pos": "명사",
+          "particleNote": ""
+        },
+        {
+          "jp": "ひま",
+          "readingKo": "히마",
+          "meaningKo": "한가함",
+          "pos": "형용사",
+          "particleNote": ""
+        },
+        {
+          "jp": "です",
+          "readingKo": "데스",
+          "meaningKo": "~입니다/~예요",
+          "pos": "표현",
+          "particleNote": ""
+        },
+        {
+          "jp": "か",
+          "readingKo": "카",
+          "meaningKo": "(의문)",
+          "pos": "조사",
+          "particleNote": ""
+        }
+      ],
+      "distractorsReading": [
+        "아시타 히마 데즈 카",
+        "아시다 히마 데스 카",
+        "아시타 히마 데스 가"
+      ],
+      "distractorsMeaning": [
+        "미안해요, 조금 늦을 것 같아요",
+        "저도 그렇게 생각해요",
+        "정말 대단하시네요"
+      ],
+      "id": "ext-r-211"
+    },
+    {
+      "level": "intermediate",
+      "jp": "ついたら れんらく して ね",
+      "jpCompact": "ついたられんらくしてね",
+      "readingKo": "츠이타라 렌라쿠 시테 네",
+      "readingParts": [
+        {
+          "text": "츠이타라",
+          "isParticleHa": false
+        },
+        {
+          "text": " ",
+          "isParticleHa": false
+        },
+        {
+          "text": "렌라쿠",
+          "isParticleHa": false
+        },
+        {
+          "text": " ",
+          "isParticleHa": false
+        },
+        {
+          "text": "시테",
+          "isParticleHa": false
+        },
+        {
+          "text": " ",
+          "isParticleHa": false
+        },
+        {
+          "text": "네",
+          "isParticleHa": false
+        }
+      ],
+      "meaningKo": "도착하면 연락해 줘",
+      "toneTag": "반말/친한 형·친구",
+      "situationTag": "안부",
+      "nuanceNote": "친구·가족 배웅할 때 습관처럼 하는 말이에요.",
+      "acceptedTranscripts": [
+        "ついたられんらくしてね",
+        "着いたら連絡してね"
+      ],
+      "tokens": [
+        {
+          "jp": "ついたら",
+          "readingKo": "츠이타라",
+          "meaningKo": "도착하면",
+          "pos": "표현",
+          "particleNote": ""
+        },
+        {
+          "jp": "れんらく",
+          "readingKo": "렌라쿠",
+          "meaningKo": "연락",
+          "pos": "명사",
+          "particleNote": ""
+        },
+        {
+          "jp": "して",
+          "readingKo": "시테",
+          "meaningKo": "하고/해",
+          "pos": "표현",
+          "particleNote": ""
+        },
+        {
+          "jp": "ね",
+          "readingKo": "네",
+          "meaningKo": "~네/~죠 (공감)",
+          "pos": "조사",
+          "particleNote": ""
+        }
+      ],
+      "distractorsReading": [
+        "츠이다라 렌라쿠 시테 네",
+        "츠이타라 렌라쿠 시데 네",
+        "츠이타라 렌라쿠 지테 네"
+      ],
+      "distractorsMeaning": [
+        "괜찮으세요?",
+        "그러게요, 맞네요",
+        "진짜 재밌다!"
+      ],
+      "id": "ext-r-212"
+    },
+    {
+      "level": "intermediate",
+      "jp": "へいき です か",
+      "jpCompact": "へいきですか",
+      "readingKo": "헤이키 데스 카",
+      "readingParts": [
+        {
+          "text": "헤이키",
+          "isParticleHa": false
+        },
+        {
+          "text": " ",
+          "isParticleHa": false
+        },
+        {
+          "text": "데스",
+          "isParticleHa": false
+        },
+        {
+          "text": " ",
+          "isParticleHa": false
+        },
+        {
+          "text": "카",
+          "isParticleHa": false
+        }
+      ],
+      "meaningKo": "괜찮으세요?",
+      "toneTag": "존댓말",
+      "situationTag": "건강/배려",
+      "nuanceNote": "넘어지거나 힘들어 보일 때 걱정하며 묻는 말이에요.",
+      "acceptedTranscripts": [
+        "へいきですか",
+        "平気ですか"
+      ],
+      "tokens": [
+        {
+          "jp": "へいき",
+          "readingKo": "헤이키",
+          "meaningKo": "괜찮음/아무렇지 않음",
+          "pos": "명사",
+          "particleNote": ""
+        },
+        {
+          "jp": "です",
+          "readingKo": "데스",
+          "meaningKo": "~입니다/~예요",
+          "pos": "표현",
+          "particleNote": ""
+        },
+        {
+          "jp": "か",
+          "readingKo": "카",
+          "meaningKo": "(의문)",
+          "pos": "조사",
+          "particleNote": ""
+        }
+      ],
+      "distractorsReading": [
+        "헤이키 데즈 카",
+        "헤이키 데스 가",
+        "헤이키 테스 카"
+      ],
+      "distractorsMeaning": [
+        "정말 큰 도움이 됐어요",
+        "초밥 먹고 싶어요",
+        "뭐 먹고 싶어요?"
+      ],
+      "id": "ext-r-213"
+    },
+    {
+      "level": "intermediate",
+      "jp": "むり しない で ね",
+      "jpCompact": "むりしないでね",
+      "readingKo": "무리 시나이 데 네",
+      "readingParts": [
+        {
+          "text": "무리",
+          "isParticleHa": false
+        },
+        {
+          "text": " ",
+          "isParticleHa": false
+        },
+        {
+          "text": "시나이",
+          "isParticleHa": false
+        },
+        {
+          "text": " ",
+          "isParticleHa": false
+        },
+        {
+          "text": "데",
+          "isParticleHa": false
+        },
+        {
+          "text": " ",
+          "isParticleHa": false
+        },
+        {
+          "text": "네",
+          "isParticleHa": false
+        }
+      ],
+      "meaningKo": "무리하지 마!",
+      "toneTag": "반말/친한 형·친구",
+      "situationTag": "건강/배려",
+      "nuanceNote": "바쁘거나 아픈 친구 챙길 때 따뜻한 한마디예요.",
+      "acceptedTranscripts": [
+        "むりしないでね",
+        "無理しないでね"
+      ],
+      "tokens": [
+        {
+          "jp": "むり",
+          "readingKo": "무리",
+          "meaningKo": "무리",
+          "pos": "명사",
+          "particleNote": ""
+        },
+        {
+          "jp": "しない",
+          "readingKo": "시나이",
+          "meaningKo": "하지 않는",
+          "pos": "표현",
+          "particleNote": ""
+        },
+        {
+          "jp": "で",
+          "readingKo": "데",
+          "meaningKo": "~에서/~로",
+          "pos": "조사",
+          "particleNote": ""
+        },
+        {
+          "jp": "ね",
+          "readingKo": "네",
+          "meaningKo": "~네/~죠 (공감)",
+          "pos": "조사",
+          "particleNote": ""
+        }
+      ],
+      "distractorsReading": [
+        "무리 시나이 테 네",
+        "무리 지나이 데 네",
+        "무리 시나에 데 네"
+      ],
+      "distractorsMeaning": [
+        "잠깐 쉬고 싶어요",
+        "뭐 좀 마시고 싶어요",
+        "정말 피곤해요 / 지쳤어요"
+      ],
+      "id": "ext-r-214"
+    },
+    {
+      "level": "intermediate",
+      "jp": "き を つけて ね",
+      "jpCompact": "きをつけてね",
+      "readingKo": "키 오 츠케테 네",
+      "readingParts": [
+        {
+          "text": "키",
+          "isParticleHa": false
+        },
+        {
+          "text": " ",
+          "isParticleHa": false
+        },
+        {
+          "text": "오",
+          "isParticleHa": true,
+          "label": "조사 を→오"
+        },
+        {
+          "text": " ",
+          "isParticleHa": false
+        },
+        {
+          "text": "츠케테",
+          "isParticleHa": false
+        },
+        {
+          "text": " ",
+          "isParticleHa": false
+        },
+        {
+          "text": "네",
+          "isParticleHa": false
+        }
+      ],
+      "meaningKo": "조심해서 들어가!",
+      "toneTag": "반말/친한 형·친구",
+      "situationTag": "안부",
+      "nuanceNote": "밤길이나 여행 떠나는 친구에게 건네는 인사예요.",
+      "acceptedTranscripts": [
+        "きをつけてね",
+        "気をつけてね"
+      ],
+      "tokens": [
+        {
+          "jp": "き",
+          "readingKo": "키",
+          "meaningKo": "마음/정신",
+          "pos": "명사",
+          "particleNote": ""
+        },
+        {
+          "jp": "を",
+          "readingKo": "오",
+          "meaningKo": "~을/를",
+          "pos": "조사",
+          "particleNote": "조사 を는 \"오\"로 발음"
+        },
+        {
+          "jp": "つけて",
+          "readingKo": "츠케테",
+          "meaningKo": "켜/조심해",
+          "pos": "표현",
+          "particleNote": ""
+        },
+        {
+          "jp": "ね",
+          "readingKo": "네",
+          "meaningKo": "~네/~죠 (공감)",
+          "pos": "조사",
+          "particleNote": ""
+        }
+      ],
+      "distractorsReading": [
+        "키 워 츠케테 네",
+        "키 오 츠케데 네",
+        "기 오 츠케테 네"
+      ],
+      "distractorsMeaning": [
+        "영화 보고 싶어요",
+        "열이 있어요",
+        "어제 뭐 했어요?"
+      ],
+      "id": "ext-r-215"
+    },
+    {
+      "level": "intermediate",
+      "jp": "わたし も そう おもいます",
+      "jpCompact": "わたしもそうおもいます",
+      "readingKo": "와타시 모 소우 오모이마스",
+      "readingParts": [
+        {
+          "text": "와타시",
+          "isParticleHa": false
+        },
+        {
+          "text": " ",
+          "isParticleHa": false
+        },
+        {
+          "text": "모",
+          "isParticleHa": false
+        },
+        {
+          "text": " ",
+          "isParticleHa": false
+        },
+        {
+          "text": "소우",
+          "isParticleHa": false
+        },
+        {
+          "text": " ",
+          "isParticleHa": false
+        },
+        {
+          "text": "오모이마스",
+          "isParticleHa": false
+        }
+      ],
+      "meaningKo": "저도 그렇게 생각해요",
+      "toneTag": "존댓말",
+      "situationTag": "일상 대화",
+      "nuanceNote": "상대 의견에 공감할 때 만능으로 쓰는 말이에요.",
+      "acceptedTranscripts": [
+        "わたしもそうおもいます",
+        "私もそう思います"
+      ],
+      "tokens": [
+        {
+          "jp": "わたし",
+          "readingKo": "와타시",
+          "meaningKo": "나/저",
+          "pos": "명사",
+          "particleNote": ""
+        },
+        {
+          "jp": "も",
+          "readingKo": "모",
+          "meaningKo": "~도",
+          "pos": "조사",
+          "particleNote": ""
+        },
+        {
+          "jp": "そう",
+          "readingKo": "소우",
+          "meaningKo": "그렇게/그래",
+          "pos": "표현",
+          "particleNote": ""
+        },
+        {
+          "jp": "おもいます",
+          "readingKo": "오모이마스",
+          "meaningKo": "생각해요",
+          "pos": "표현",
+          "particleNote": ""
+        }
+      ],
+      "distractorsReading": [
+        "와타시 모 소우 오모이마즈",
+        "와다시 모 소우 오모이마스",
+        "와타지 모 소우 오모이마스"
+      ],
+      "distractorsMeaning": [
+        "내일 몇 시에 만날까요?",
+        "지금 너무 바빠요",
+        "여기에 적어 주세요"
+      ],
+      "id": "ext-r-216"
+    },
+    {
+      "level": "intermediate",
+      "jp": "なるほど わかりました",
+      "jpCompact": "なるほどわかりました",
+      "readingKo": "나루호도 와카리마시타",
+      "readingParts": [
+        {
+          "text": "나루호도",
+          "isParticleHa": false
+        },
+        {
+          "text": " ",
+          "isParticleHa": false
+        },
+        {
+          "text": "와카리마시타",
+          "isParticleHa": false
+        }
+      ],
+      "meaningKo": "아하, 알겠어요",
+      "toneTag": "존댓말",
+      "situationTag": "일상 대화",
+      "nuanceNote": "설명을 듣고 이해했을 때 자연스러운 리액션이에요.",
+      "acceptedTranscripts": [
+        "なるほどわかりました",
+        "なるほど分かりました"
+      ],
+      "tokens": [
+        {
+          "jp": "なるほど",
+          "readingKo": "나루호도",
+          "meaningKo": "그렇구나/아하",
+          "pos": "표현",
+          "particleNote": ""
+        },
+        {
+          "jp": "わかりました",
+          "readingKo": "와카리마시타",
+          "meaningKo": "알겠습니다",
+          "pos": "표현",
+          "particleNote": ""
+        }
+      ],
+      "distractorsReading": [
+        "나루호도 와카리마시다",
+        "나루호도 와가리마시타",
+        "나루호도 와카리마지타"
+      ],
+      "distractorsMeaning": [
+        "아직 시간 있어요",
+        "이거 봐도 돼요?",
+        "빌려도 될까요?"
+      ],
+      "id": "ext-r-217"
+    },
+    {
+      "level": "intermediate",
+      "jp": "たしかに そう です ね",
+      "jpCompact": "たしかにそうですね",
+      "readingKo": "타시카니 소우 데스 네",
+      "readingParts": [
+        {
+          "text": "타시카니",
+          "isParticleHa": false
+        },
+        {
+          "text": " ",
+          "isParticleHa": false
+        },
+        {
+          "text": "소우",
+          "isParticleHa": false
+        },
+        {
+          "text": " ",
+          "isParticleHa": false
+        },
+        {
+          "text": "데스",
+          "isParticleHa": false
+        },
+        {
+          "text": " ",
+          "isParticleHa": false
+        },
+        {
+          "text": "네",
+          "isParticleHa": false
+        }
+      ],
+      "meaningKo": "그러게요, 맞네요",
+      "toneTag": "존댓말",
+      "situationTag": "일상 대화",
+      "nuanceNote": "맞장구칠 때 일본인이 진짜 자주 쓰는 표현이에요.",
+      "acceptedTranscripts": [
+        "たしかにそうですね",
+        "確かにそうですね"
+      ],
+      "tokens": [
+        {
+          "jp": "たしかに",
+          "readingKo": "타시카니",
+          "meaningKo": "확실히/맞아",
+          "pos": "표현",
+          "particleNote": ""
+        },
+        {
+          "jp": "そう",
+          "readingKo": "소우",
+          "meaningKo": "그렇게/그래",
+          "pos": "표현",
+          "particleNote": ""
+        },
+        {
+          "jp": "です",
+          "readingKo": "데스",
+          "meaningKo": "~입니다/~예요",
+          "pos": "표현",
+          "particleNote": ""
+        },
+        {
+          "jp": "ね",
+          "readingKo": "네",
+          "meaningKo": "~네/~죠 (공감)",
+          "pos": "조사",
+          "particleNote": ""
+        }
+      ],
+      "distractorsReading": [
+        "타시카니 소우 데즈 네",
+        "다시카니 소우 데스 네",
+        "타시가니 소우 데스 네"
+      ],
+      "distractorsMeaning": [
+        "창문 닫아 주세요",
+        "잊지 마세요",
+        "저녁에 뭐 먹고 싶어요?"
+      ],
+      "id": "ext-r-218"
+    },
+    {
+      "level": "intermediate",
+      "jp": "あとで でんわ する ね",
+      "jpCompact": "あとででんわするね",
+      "readingKo": "아토데 덴와 스루 네",
+      "readingParts": [
+        {
+          "text": "아토데",
+          "isParticleHa": false
+        },
+        {
+          "text": " ",
+          "isParticleHa": false
+        },
+        {
+          "text": "덴와",
+          "isParticleHa": false
+        },
+        {
+          "text": " ",
+          "isParticleHa": false
+        },
+        {
+          "text": "스루",
+          "isParticleHa": false
+        },
+        {
+          "text": " ",
+          "isParticleHa": false
+        },
+        {
+          "text": "네",
+          "isParticleHa": false
+        }
+      ],
+      "meaningKo": "이따가 전화할게!",
+      "toneTag": "반말/친한 형·친구",
+      "situationTag": "안부",
+      "nuanceNote": "지금 통화 어려울 때 카톡으로 보내기 딱 좋아요.",
+      "acceptedTranscripts": [
+        "あとででんわするね",
+        "後で電話するね"
+      ],
+      "tokens": [
+        {
+          "jp": "あとで",
+          "readingKo": "아토데",
+          "meaningKo": "이따가",
+          "pos": "표현",
+          "particleNote": ""
+        },
+        {
+          "jp": "でんわ",
+          "readingKo": "덴와",
+          "meaningKo": "전화",
+          "pos": "명사",
+          "particleNote": ""
+        },
+        {
+          "jp": "する",
+          "readingKo": "스루",
+          "meaningKo": "하다/할게",
+          "pos": "표현",
+          "particleNote": ""
+        },
+        {
+          "jp": "ね",
+          "readingKo": "네",
+          "meaningKo": "~네/~죠 (공감)",
+          "pos": "조사",
+          "particleNote": ""
+        }
+      ],
+      "distractorsReading": [
+        "아토데 덴와 즈루 네",
+        "아토테 덴와 스루 네",
+        "아도데 덴와 스루 네"
+      ],
+      "distractorsMeaning": [
+        "안심하세요 / 걱정 마세요",
+        "밖에 나가기 싫어요",
+        "일본어를 배우고 있어요"
+      ],
+      "id": "ext-r-219"
+    },
+    {
+      "level": "intermediate",
+      "jp": "とても たすかりました",
+      "jpCompact": "とてもたすかりました",
+      "readingKo": "토테모 타스카리마시타",
+      "readingParts": [
+        {
+          "text": "토테모",
+          "isParticleHa": false
+        },
+        {
+          "text": " ",
+          "isParticleHa": false
+        },
+        {
+          "text": "타스카리마시타",
+          "isParticleHa": false
+        }
+      ],
+      "meaningKo": "정말 큰 도움이 됐어요",
+      "toneTag": "존댓말",
+      "situationTag": "일상 대화",
+      "nuanceNote": "고마움을 한층 따뜻하게 전할 때 쓰는 말이에요.",
+      "acceptedTranscripts": [
+        "とてもたすかりました",
+        "とても助かりました"
+      ],
+      "tokens": [
+        {
+          "jp": "とても",
+          "readingKo": "토테모",
+          "meaningKo": "정말/아주",
+          "pos": "표현",
+          "particleNote": ""
+        },
+        {
+          "jp": "たすかりました",
+          "readingKo": "타스카리마시타",
+          "meaningKo": "큰 도움 됐어요",
+          "pos": "표현",
+          "particleNote": ""
+        }
+      ],
+      "distractorsReading": [
+        "토테모 타즈카리마시타",
+        "토테모 다스카리마시타",
+        "토테모 타스가리마시타"
+      ],
+      "distractorsMeaning": [
+        "혼자 있고 싶어요",
+        "이건 일본어로 뭐라고 해요?",
+        "일본 음식을 좋아해요"
+      ],
+      "id": "ext-r-220"
+    },
+    {
+      "level": "intermediate",
+      "jp": "ほんとう に すごい です ね",
+      "jpCompact": "ほんとうにすごいですね",
+      "readingKo": "혼토우 니 스고이 데스 네",
+      "readingParts": [
+        {
+          "text": "혼토우",
+          "isParticleHa": false
+        },
+        {
+          "text": " ",
+          "isParticleHa": false
+        },
+        {
+          "text": "니",
+          "isParticleHa": false
+        },
+        {
+          "text": " ",
+          "isParticleHa": false
+        },
+        {
+          "text": "스고이",
+          "isParticleHa": false
+        },
+        {
+          "text": " ",
+          "isParticleHa": false
+        },
+        {
+          "text": "데스",
+          "isParticleHa": false
+        },
+        {
+          "text": " ",
+          "isParticleHa": false
+        },
+        {
+          "text": "네",
+          "isParticleHa": false
+        }
+      ],
+      "meaningKo": "정말 대단하시네요",
+      "toneTag": "존댓말",
+      "situationTag": "감정/반응",
+      "nuanceNote": "상대방 칭찬할 때 기분 좋게 쓰기 좋아요.",
+      "acceptedTranscripts": [
+        "ほんとうにすごいですね",
+        "本当にすごいですね"
+      ],
+      "tokens": [
+        {
+          "jp": "ほんとう",
+          "readingKo": "혼토우",
+          "meaningKo": "정말",
+          "pos": "표현",
+          "particleNote": ""
+        },
+        {
+          "jp": "に",
+          "readingKo": "니",
+          "meaningKo": "~에/~로",
+          "pos": "조사",
+          "particleNote": ""
+        },
+        {
+          "jp": "すごい",
+          "readingKo": "스고이",
+          "meaningKo": "대단하다",
+          "pos": "형용사",
+          "particleNote": ""
+        },
+        {
+          "jp": "です",
+          "readingKo": "데스",
+          "meaningKo": "~입니다/~예요",
+          "pos": "표현",
+          "particleNote": ""
+        },
+        {
+          "jp": "ね",
+          "readingKo": "네",
+          "meaningKo": "~네/~죠 (공감)",
+          "pos": "조사",
+          "particleNote": ""
+        }
+      ],
+      "distractorsReading": [
+        "혼토우 니 즈고이 데스 네",
+        "혼토우 니 스코이 데스 네",
+        "혼토우 니 스고이 테스 네"
+      ],
+      "distractorsMeaning": [
+        "잘 안 들려요",
+        "어디에 사세요?",
+        "머리가 좀 아파요"
+      ],
+      "id": "ext-r-221"
+    },
+    {
+      "level": "intermediate",
+      "jp": "ほんとう に うれしい",
+      "jpCompact": "ほんとうにうれしい",
+      "readingKo": "혼토우 니 우레시이",
+      "readingParts": [
+        {
+          "text": "혼토우",
+          "isParticleHa": false
+        },
+        {
+          "text": " ",
+          "isParticleHa": false
+        },
+        {
+          "text": "니",
+          "isParticleHa": false
+        },
+        {
+          "text": " ",
+          "isParticleHa": false
+        },
+        {
+          "text": "우레시이",
+          "isParticleHa": false
+        }
+      ],
+      "meaningKo": "진짜 기쁘다!",
+      "toneTag": "반말/친한 형·친구",
+      "situationTag": "감정/반응",
+      "nuanceNote": "선물 받거나 좋은 소식 들었을 때 진심을 담아요.",
+      "acceptedTranscripts": [
+        "ほんとうにうれしい",
+        "本当に嬉しい"
+      ],
+      "tokens": [
+        {
+          "jp": "ほんとう",
+          "readingKo": "혼토우",
+          "meaningKo": "정말",
+          "pos": "표현",
+          "particleNote": ""
+        },
+        {
+          "jp": "に",
+          "readingKo": "니",
+          "meaningKo": "~에/~로",
+          "pos": "조사",
+          "particleNote": ""
+        },
+        {
+          "jp": "うれしい",
+          "readingKo": "우레시이",
+          "meaningKo": "기쁘다",
+          "pos": "형용사",
+          "particleNote": ""
+        }
+      ],
+      "distractorsReading": [
+        "혼토우 니 우레지이",
+        "혼도우 니 우레시이",
+        "혼토오 니 우레시이"
+      ],
+      "distractorsMeaning": [
+        "또 만날 수 있으면 좋겠네요",
+        "어제는 늦게 잤어요",
+        "재밌는 영화였어요"
+      ],
+      "id": "ext-r-222"
+    },
+    {
+      "level": "intermediate",
+      "jp": "すごく たのしい ね",
+      "jpCompact": "すごくたのしいね",
+      "readingKo": "스고쿠 타노시이 네",
+      "readingParts": [
+        {
+          "text": "스고쿠",
+          "isParticleHa": false
+        },
+        {
+          "text": " ",
+          "isParticleHa": false
+        },
+        {
+          "text": "타노시이",
+          "isParticleHa": false
+        },
+        {
+          "text": " ",
+          "isParticleHa": false
+        },
+        {
+          "text": "네",
+          "isParticleHa": false
+        }
+      ],
+      "meaningKo": "진짜 재밌다!",
+      "toneTag": "반말/친한 형·친구",
+      "situationTag": "감정/반응",
+      "nuanceNote": "같이 놀거나 여행 중일 때 자연스럽게 나와요.",
+      "acceptedTranscripts": [
+        "すごくたのしいね",
+        "すごく楽しいね"
+      ],
+      "tokens": [
+        {
+          "jp": "すごく",
+          "readingKo": "스고쿠",
+          "meaningKo": "엄청/진짜",
+          "pos": "표현",
+          "particleNote": ""
+        },
+        {
+          "jp": "たのしい",
+          "readingKo": "타노시이",
+          "meaningKo": "즐겁다",
+          "pos": "형용사",
+          "particleNote": ""
+        },
+        {
+          "jp": "ね",
+          "readingKo": "네",
+          "meaningKo": "~네/~죠 (공감)",
+          "pos": "조사",
+          "particleNote": ""
+        }
+      ],
+      "distractorsReading": [
+        "즈고쿠 타노시이 네",
+        "스고쿠 다노시이 네",
+        "스코쿠 타노시이 네"
+      ],
+      "distractorsMeaning": [
+        "전화를 안 받아요",
+        "요리하는 걸 좋아해요",
+        "수고했어!"
+      ],
+      "id": "ext-r-223"
+    },
+    {
+      "level": "intermediate",
+      "jp": "にほん に いきたい です",
+      "jpCompact": "にほんにいきたいです",
+      "readingKo": "니혼 니 이키타이 데스",
+      "readingParts": [
+        {
+          "text": "니혼",
+          "isParticleHa": false
+        },
+        {
+          "text": " ",
+          "isParticleHa": false
+        },
+        {
+          "text": "니",
+          "isParticleHa": false
+        },
+        {
+          "text": " ",
+          "isParticleHa": false
+        },
+        {
+          "text": "이키타이",
+          "isParticleHa": false
+        },
+        {
+          "text": " ",
+          "isParticleHa": false
+        },
+        {
+          "text": "데스",
+          "isParticleHa": false
+        }
+      ],
+      "meaningKo": "일본에 가고 싶어요",
+      "toneTag": "존댓말",
+      "situationTag": "취미/여가",
+      "nuanceNote": "동사 ます형 어간 + たい = \"~하고 싶어요\"!",
+      "acceptedTranscripts": [
+        "にほんにいきたいです",
+        "日本に行きたいです"
+      ],
+      "tokens": [
+        {
+          "jp": "にほん",
+          "readingKo": "니혼",
+          "meaningKo": "일본",
+          "pos": "명사",
+          "particleNote": ""
+        },
+        {
+          "jp": "に",
+          "readingKo": "니",
+          "meaningKo": "~에/~로",
+          "pos": "조사",
+          "particleNote": ""
+        },
+        {
+          "jp": "いきたい",
+          "readingKo": "이키타이",
+          "meaningKo": "가고 싶다",
+          "pos": "표현",
+          "particleNote": ""
+        },
+        {
+          "jp": "です",
+          "readingKo": "데스",
+          "meaningKo": "~입니다/~예요",
+          "pos": "표현",
+          "particleNote": ""
+        }
+      ],
+      "distractorsReading": [
+        "니혼 니 이키타이 데즈",
+        "니혼 니 이키다이 데스",
+        "니혼 니 이키타이 테스"
+      ],
+      "distractorsMeaning": [
+        "바람이 차갑네요",
+        "봉투 하나 주세요",
+        "다음에서 내릴게요"
+      ],
+      "id": "ext-r-224"
+    },
+    {
+      "level": "intermediate",
+      "jp": "おすし が たべたい です",
+      "jpCompact": "おすしがたべたいです",
+      "readingKo": "오스시 가 타베타이 데스",
+      "readingParts": [
+        {
+          "text": "오스시",
+          "isParticleHa": false
+        },
+        {
+          "text": " ",
+          "isParticleHa": false
+        },
+        {
+          "text": "가",
+          "isParticleHa": false
+        },
+        {
+          "text": " ",
+          "isParticleHa": false
+        },
+        {
+          "text": "타베타이",
+          "isParticleHa": false
+        },
+        {
+          "text": " ",
+          "isParticleHa": false
+        },
+        {
+          "text": "데스",
+          "isParticleHa": false
+        }
+      ],
+      "meaningKo": "초밥 먹고 싶어요",
+      "toneTag": "존댓말",
+      "situationTag": "식당/주문",
+      "nuanceNote": "〜たい 앞에서는 を 대신 が도 정말 자주 써요.",
+      "acceptedTranscripts": [
+        "おすしがたべたいです",
+        "お寿司が食べたいです"
+      ],
+      "tokens": [
+        {
+          "jp": "おすし",
+          "readingKo": "오스시",
+          "meaningKo": "초밥",
+          "pos": "명사",
+          "particleNote": ""
+        },
+        {
+          "jp": "が",
+          "readingKo": "가",
+          "meaningKo": "~이/가",
+          "pos": "조사",
+          "particleNote": ""
+        },
+        {
+          "jp": "たべたい",
+          "readingKo": "타베타이",
+          "meaningKo": "먹고 싶다",
+          "pos": "표현",
+          "particleNote": ""
+        },
+        {
+          "jp": "です",
+          "readingKo": "데스",
+          "meaningKo": "~입니다/~예요",
+          "pos": "표현",
+          "particleNote": ""
+        }
+      ],
+      "distractorsReading": [
+        "오즈시 가 타베타이 데스",
+        "오스시 가 다베타이 데스",
+        "오스시 카 타베타이 데스"
+      ],
+      "distractorsMeaning": [
+        "이거 두 개 주세요",
+        "금방 나갈게요",
+        "나 이제 잘게!"
+      ],
+      "id": "ext-r-225"
+    },
+    {
+      "level": "intermediate",
+      "jp": "はやく かえりたい です",
+      "jpCompact": "はやくかえりたいです",
+      "readingKo": "하야쿠 카에리타이 데스",
+      "readingParts": [
+        {
+          "text": "하야쿠",
+          "isParticleHa": false
+        },
+        {
+          "text": " ",
+          "isParticleHa": false
+        },
+        {
+          "text": "카에리타이",
+          "isParticleHa": false
+        },
+        {
+          "text": " ",
+          "isParticleHa": false
+        },
+        {
+          "text": "데스",
+          "isParticleHa": false
+        }
+      ],
+      "meaningKo": "빨리 집에 가고 싶어요",
+      "toneTag": "존댓말",
+      "situationTag": "감정/반응",
+      "nuanceNote": "퇴근 시간이나 피곤할 때 진심이 묻어나는 말이에요.",
+      "acceptedTranscripts": [
+        "はやくかえりたいです",
+        "早く帰りたいです"
+      ],
+      "tokens": [
+        {
+          "jp": "はやく",
+          "readingKo": "하야쿠",
+          "meaningKo": "빨리/일찍",
+          "pos": "표현",
+          "particleNote": "단어 속 は는 \"하\"로 발음"
+        },
+        {
+          "jp": "かえりたい",
+          "readingKo": "카에리타이",
+          "meaningKo": "돌아가고 싶다",
+          "pos": "표현",
+          "particleNote": ""
+        },
+        {
+          "jp": "です",
+          "readingKo": "데스",
+          "meaningKo": "~입니다/~예요",
+          "pos": "표현",
+          "particleNote": ""
+        }
+      ],
+      "distractorsReading": [
+        "하야쿠 카에리타이 데즈",
+        "하야쿠 카에리다이 데스",
+        "하야쿠 가에리타이 데스"
+      ],
+      "distractorsMeaning": [
+        "지금 집에 왔어요",
+        "전혀 괜찮아!",
+        "목말라!"
+      ],
+      "id": "ext-r-226"
+    },
+    {
+      "level": "intermediate",
+      "jp": "すこし やすみたい です",
+      "jpCompact": "すこしやすみたいです",
+      "readingKo": "스코시 야스미타이 데스",
+      "readingParts": [
+        {
+          "text": "스코시",
+          "isParticleHa": false
+        },
+        {
+          "text": " ",
+          "isParticleHa": false
+        },
+        {
+          "text": "야스미타이",
+          "isParticleHa": false
+        },
+        {
+          "text": " ",
+          "isParticleHa": false
+        },
+        {
+          "text": "데스",
+          "isParticleHa": false
+        }
+      ],
+      "meaningKo": "잠깐 쉬고 싶어요",
+      "toneTag": "존댓말",
+      "situationTag": "건강/배려",
+      "nuanceNote": "오래 걸었거나 일한 뒤 솔직하게 말하는 표현이에요.",
+      "acceptedTranscripts": [
+        "すこしやすみたいです",
+        "少し休みたいです"
+      ],
+      "tokens": [
+        {
+          "jp": "すこし",
+          "readingKo": "스코시",
+          "meaningKo": "조금/잠깐",
+          "pos": "표현",
+          "particleNote": ""
+        },
+        {
+          "jp": "やすみたい",
+          "readingKo": "야스미타이",
+          "meaningKo": "쉬고 싶다",
+          "pos": "표현",
+          "particleNote": ""
+        },
+        {
+          "jp": "です",
+          "readingKo": "데스",
+          "meaningKo": "~입니다/~예요",
+          "pos": "표현",
+          "particleNote": ""
+        }
+      ],
+      "distractorsReading": [
+        "즈코시 야스미타이 데스",
+        "스코시 야스미다이 데스",
+        "스고시 야스미타이 데스"
+      ],
+      "distractorsMeaning": [
+        "다음에 놀자!",
+        "부럽네요",
+        "알려 주세요"
+      ],
+      "id": "ext-r-227"
+    },
+    {
+      "level": "intermediate",
+      "jp": "はやく ねたい です",
+      "jpCompact": "はやくねたいです",
+      "readingKo": "하야쿠 네타이 데스",
+      "readingParts": [
+        {
+          "text": "하야쿠",
+          "isParticleHa": false
+        },
+        {
+          "text": " ",
+          "isParticleHa": false
+        },
+        {
+          "text": "네타이",
+          "isParticleHa": false
+        },
+        {
+          "text": " ",
+          "isParticleHa": false
+        },
+        {
+          "text": "데스",
+          "isParticleHa": false
+        }
+      ],
+      "meaningKo": "일찍 자고 싶어요",
+      "toneTag": "존댓말",
+      "situationTag": "밤 인사",
+      "nuanceNote": "피곤한 날 저녁에 자주 쓰는 일상 문장이에요.",
+      "acceptedTranscripts": [
+        "はやくねたいです",
+        "早く寝たいです"
+      ],
+      "tokens": [
+        {
+          "jp": "はやく",
+          "readingKo": "하야쿠",
+          "meaningKo": "빨리/일찍",
+          "pos": "표현",
+          "particleNote": "단어 속 は는 \"하\"로 발음"
+        },
+        {
+          "jp": "ねたい",
+          "readingKo": "네타이",
+          "meaningKo": "자고 싶다",
+          "pos": "표현",
+          "particleNote": ""
+        },
+        {
+          "jp": "です",
+          "readingKo": "데스",
+          "meaningKo": "~입니다/~예요",
+          "pos": "표현",
+          "particleNote": ""
+        }
+      ],
+      "distractorsReading": [
+        "하야쿠 네타이 데즈",
+        "하야쿠 네다이 데스",
+        "하야쿠 네타이 테스"
+      ],
+      "distractorsMeaning": [
+        "아쉽네요 / 쓸쓸해요",
+        "잠깐 빌려주세요",
+        "많이 추워졌네요"
+      ],
+      "id": "ext-r-228"
+    },
+    {
+      "level": "intermediate",
+      "jp": "にほんご を はなしたい です",
+      "jpCompact": "にほんごをはなしたいです",
+      "readingKo": "니혼고 오 하나시타이 데스",
+      "readingParts": [
+        {
+          "text": "니혼고",
+          "isParticleHa": false
+        },
+        {
+          "text": " ",
+          "isParticleHa": false
+        },
+        {
+          "text": "오",
+          "isParticleHa": true,
+          "label": "조사 を→오"
+        },
+        {
+          "text": " ",
+          "isParticleHa": false
+        },
+        {
+          "text": "하나시타이",
+          "isParticleHa": false
+        },
+        {
+          "text": " ",
+          "isParticleHa": false
+        },
+        {
+          "text": "데스",
+          "isParticleHa": false
+        }
+      ],
+      "meaningKo": "일본어로 말하고 싶어요",
+      "toneTag": "존댓말",
+      "situationTag": "일상 대화",
+      "nuanceNote": "일본어 공부하는 마음을 전할 때 딱 맞아요.",
+      "acceptedTranscripts": [
+        "にほんごをはなしたいです",
+        "日本語を話したいです"
+      ],
+      "tokens": [
+        {
+          "jp": "にほんご",
+          "readingKo": "니혼고",
+          "meaningKo": "일본어",
+          "pos": "명사",
+          "particleNote": ""
+        },
+        {
+          "jp": "を",
+          "readingKo": "오",
+          "meaningKo": "~을/를",
+          "pos": "조사",
+          "particleNote": "조사 を는 \"오\"로 발음"
+        },
+        {
+          "jp": "はなしたい",
+          "readingKo": "하나시타이",
+          "meaningKo": "말하고 싶다",
+          "pos": "표현",
+          "particleNote": "단어 속 は는 \"하\"로 발음"
+        },
+        {
+          "jp": "です",
+          "readingKo": "데스",
+          "meaningKo": "~입니다/~예요",
+          "pos": "표현",
+          "particleNote": ""
+        }
+      ],
+      "distractorsReading": [
+        "니혼고 워 하나시타이 데스",
+        "니혼고 오 하나시타이 데즈",
+        "니혼고 오 하나시다이 데스"
+      ],
+      "distractorsMeaning": [
+        "아직 안 끝났어요",
+        "벚꽃이 폈어요",
+        "추천 메뉴가 뭐예요?"
+      ],
+      "id": "ext-r-229"
+    },
+    {
+      "level": "intermediate",
+      "jp": "なに が たべたい です か",
+      "jpCompact": "なにがたべたいですか",
+      "readingKo": "나니 가 타베타이 데스 카",
+      "readingParts": [
+        {
+          "text": "나니",
+          "isParticleHa": false
+        },
+        {
+          "text": " ",
+          "isParticleHa": false
+        },
+        {
+          "text": "가",
+          "isParticleHa": false
+        },
+        {
+          "text": " ",
+          "isParticleHa": false
+        },
+        {
+          "text": "타베타이",
+          "isParticleHa": false
+        },
+        {
+          "text": " ",
+          "isParticleHa": false
+        },
+        {
+          "text": "데스",
+          "isParticleHa": false
+        },
+        {
+          "text": " ",
+          "isParticleHa": false
+        },
+        {
+          "text": "카",
+          "isParticleHa": false
+        }
+      ],
+      "meaningKo": "뭐 먹고 싶어요?",
+      "toneTag": "존댓말",
+      "situationTag": "밥 약속",
+      "nuanceNote": "메뉴 정할 때 가장 친근하게 묻는 질문이에요.",
+      "acceptedTranscripts": [
+        "なにがたべたいですか",
+        "何が食べたいですか"
+      ],
+      "tokens": [
+        {
+          "jp": "なに",
+          "readingKo": "나니",
+          "meaningKo": "뭐/무엇",
+          "pos": "명사",
+          "particleNote": ""
+        },
+        {
+          "jp": "が",
+          "readingKo": "가",
+          "meaningKo": "~이/가",
+          "pos": "조사",
+          "particleNote": ""
+        },
+        {
+          "jp": "たべたい",
+          "readingKo": "타베타이",
+          "meaningKo": "먹고 싶다",
+          "pos": "표현",
+          "particleNote": ""
+        },
+        {
+          "jp": "です",
+          "readingKo": "데스",
+          "meaningKo": "~입니다/~예요",
+          "pos": "표현",
+          "particleNote": ""
+        },
+        {
+          "jp": "か",
+          "readingKo": "카",
+          "meaningKo": "(의문)",
+          "pos": "조사",
+          "particleNote": ""
+        }
+      ],
+      "distractorsReading": [
+        "나니 가 타베타이 데즈 카",
+        "나니 가 다베타이 데스 카",
+        "나니 가 타베타이 데스 가"
+      ],
+      "distractorsMeaning": [
+        "그냥 둘러보고 있어요",
+        "하나 더 주세요",
+        "따뜻한 물 주세요"
+      ],
+      "id": "ext-r-230"
+    },
+    {
+      "level": "intermediate",
+      "jp": "どこ に いきたい です か",
+      "jpCompact": "どこにいきたいですか",
+      "readingKo": "도코 니 이키타이 데스 카",
+      "readingParts": [
+        {
+          "text": "도코",
+          "isParticleHa": false
+        },
+        {
+          "text": " ",
+          "isParticleHa": false
+        },
+        {
+          "text": "니",
+          "isParticleHa": false
+        },
+        {
+          "text": " ",
+          "isParticleHa": false
+        },
+        {
+          "text": "이키타이",
+          "isParticleHa": false
+        },
+        {
+          "text": " ",
+          "isParticleHa": false
+        },
+        {
+          "text": "데스",
+          "isParticleHa": false
+        },
+        {
+          "text": " ",
+          "isParticleHa": false
+        },
+        {
+          "text": "카",
+          "isParticleHa": false
+        }
+      ],
+      "meaningKo": "어디 가고 싶어요?",
+      "toneTag": "존댓말",
+      "situationTag": "밥 약속",
+      "nuanceNote": "주말 약속이나 여행 계획 세울 때 꼭 써요.",
+      "acceptedTranscripts": [
+        "どこにいきたいですか",
+        "どこに行きたいですか"
+      ],
+      "tokens": [
+        {
+          "jp": "どこ",
+          "readingKo": "도코",
+          "meaningKo": "어디",
+          "pos": "명사",
+          "particleNote": ""
+        },
+        {
+          "jp": "に",
+          "readingKo": "니",
+          "meaningKo": "~에/~로",
+          "pos": "조사",
+          "particleNote": ""
+        },
+        {
+          "jp": "いきたい",
+          "readingKo": "이키타이",
+          "meaningKo": "가고 싶다",
+          "pos": "표현",
+          "particleNote": ""
+        },
+        {
+          "jp": "です",
+          "readingKo": "데스",
+          "meaningKo": "~입니다/~예요",
+          "pos": "표현",
+          "particleNote": ""
+        },
+        {
+          "jp": "か",
+          "readingKo": "카",
+          "meaningKo": "(의문)",
+          "pos": "조사",
+          "particleNote": ""
+        }
+      ],
+      "distractorsReading": [
+        "도코 니 이키타이 데즈 카",
+        "도코 니 이키다이 데스 카",
+        "도코 니 이키타이 데스 가"
+      ],
+      "distractorsMeaning": [
+        "단 걸 좋아해요",
+        "맛있는 가게가 있어요",
+        "전부 얼마예요?"
+      ],
+      "id": "ext-r-231"
+    },
+    {
+      "level": "intermediate",
+      "jp": "なにか のみたい です",
+      "jpCompact": "なにかのみたいです",
+      "readingKo": "나니카 노미타이 데스",
+      "readingParts": [
+        {
+          "text": "나니카",
+          "isParticleHa": false
+        },
+        {
+          "text": " ",
+          "isParticleHa": false
+        },
+        {
+          "text": "노미타이",
+          "isParticleHa": false
+        },
+        {
+          "text": " ",
+          "isParticleHa": false
+        },
+        {
+          "text": "데스",
+          "isParticleHa": false
+        }
+      ],
+      "meaningKo": "뭐 좀 마시고 싶어요",
+      "toneTag": "존댓말",
+      "situationTag": "식당/주문",
+      "nuanceNote": "카페 가자는 신호로 자연스럽게 꺼내기 좋아요.",
+      "acceptedTranscripts": [
+        "なにかのみたいです",
+        "何か飲みたいです"
+      ],
+      "tokens": [
+        {
+          "jp": "なにか",
+          "readingKo": "나니카",
+          "meaningKo": "무언가/뭐 좀",
+          "pos": "명사",
+          "particleNote": ""
+        },
+        {
+          "jp": "のみたい",
+          "readingKo": "노미타이",
+          "meaningKo": "마시고 싶다",
+          "pos": "표현",
+          "particleNote": ""
+        },
+        {
+          "jp": "です",
+          "readingKo": "데스",
+          "meaningKo": "~입니다/~예요",
+          "pos": "표현",
+          "particleNote": ""
+        }
+      ],
+      "distractorsReading": [
+        "나니카 노미타이 데즈",
+        "나니카 노미다이 데스",
+        "나니가 노미타이 데스"
+      ],
+      "distractorsMeaning": [
+        "조금 더 먹고 싶어요",
+        "큰 사이즈도 있어요?",
+        "이걸로 살게요"
+      ],
+      "id": "ext-r-232"
+    },
+    {
+      "level": "intermediate",
+      "jp": "うみ を みたい です",
+      "jpCompact": "うみをみたいです",
+      "readingKo": "우미 오 미타이 데스",
+      "readingParts": [
+        {
+          "text": "우미",
+          "isParticleHa": false
+        },
+        {
+          "text": " ",
+          "isParticleHa": false
+        },
+        {
+          "text": "오",
+          "isParticleHa": true,
+          "label": "조사 を→오"
+        },
+        {
+          "text": " ",
+          "isParticleHa": false
+        },
+        {
+          "text": "미타이",
+          "isParticleHa": false
+        },
+        {
+          "text": " ",
+          "isParticleHa": false
+        },
+        {
+          "text": "데스",
+          "isParticleHa": false
+        }
+      ],
+      "meaningKo": "바다 보고 싶어요",
+      "toneTag": "존댓말",
+      "situationTag": "취미/여가",
+      "nuanceNote": "기분 전환하고 싶을 때 떠올리기 좋은 문장이에요.",
+      "acceptedTranscripts": [
+        "うみをみたいです",
+        "海を見たいです"
+      ],
+      "tokens": [
+        {
+          "jp": "うみ",
+          "readingKo": "우미",
+          "meaningKo": "바다",
+          "pos": "명사",
+          "particleNote": ""
+        },
+        {
+          "jp": "を",
+          "readingKo": "오",
+          "meaningKo": "~을/를",
+          "pos": "조사",
+          "particleNote": "조사 を는 \"오\"로 발음"
+        },
+        {
+          "jp": "みたい",
+          "readingKo": "미타이",
+          "meaningKo": "보고 싶다",
+          "pos": "표현",
+          "particleNote": ""
+        },
+        {
+          "jp": "です",
+          "readingKo": "데스",
+          "meaningKo": "~입니다/~예요",
+          "pos": "표현",
+          "particleNote": ""
+        }
+      ],
+      "distractorsReading": [
+        "우미 워 미타이 데스",
+        "우미 오 미타이 데즈",
+        "우미 오 미다이 데스"
+      ],
+      "distractorsMeaning": [
+        "이거 엄청 귀엽네요",
+        "몇 시까지 영업해요?",
+        "걸어서 얼마나 걸려요?"
+      ],
+      "id": "ext-r-233"
+    },
+    {
+      "level": "intermediate",
+      "jp": "えいが が みたい です",
+      "jpCompact": "えいががみたいです",
+      "readingKo": "에이가 가 미타이 데스",
+      "readingParts": [
+        {
+          "text": "에이가",
+          "isParticleHa": false
+        },
+        {
+          "text": " ",
+          "isParticleHa": false
+        },
+        {
+          "text": "가",
+          "isParticleHa": false
+        },
+        {
+          "text": " ",
+          "isParticleHa": false
+        },
+        {
+          "text": "미타이",
+          "isParticleHa": false
+        },
+        {
+          "text": " ",
+          "isParticleHa": false
+        },
+        {
+          "text": "데스",
+          "isParticleHa": false
+        }
+      ],
+      "meaningKo": "영화 보고 싶어요",
+      "toneTag": "존댓말",
+      "situationTag": "취미/여가",
+      "nuanceNote": "주말에 뭐 할지 얘기할 때 자주 써요.",
+      "acceptedTranscripts": [
+        "えいががみたいです",
+        "映画が見たいです"
+      ],
+      "tokens": [
+        {
+          "jp": "えいが",
+          "readingKo": "에이가",
+          "meaningKo": "영화",
+          "pos": "명사",
+          "particleNote": ""
+        },
+        {
+          "jp": "が",
+          "readingKo": "가",
+          "meaningKo": "~이/가",
+          "pos": "조사",
+          "particleNote": ""
+        },
+        {
+          "jp": "みたい",
+          "readingKo": "미타이",
+          "meaningKo": "보고 싶다",
+          "pos": "표현",
+          "particleNote": ""
+        },
+        {
+          "jp": "です",
+          "readingKo": "데스",
+          "meaningKo": "~입니다/~예요",
+          "pos": "표현",
+          "particleNote": ""
+        }
+      ],
+      "distractorsReading": [
+        "에이가 가 미타이 데즈",
+        "에이가 가 미다이 데스",
+        "에이카 가 미타이 데스"
+      ],
+      "distractorsMeaning": [
+        "이거 정말 잘 어울려요",
+        "역은 바로 저기예요",
+        "지금 출발해서 가고 있어요"
+      ],
+      "id": "ext-r-234"
+    },
+    {
+      "level": "intermediate",
+      "jp": "にほん に すみたい です",
+      "jpCompact": "にほんにすみたいです",
+      "readingKo": "니혼 니 스미타이 데스",
+      "readingParts": [
+        {
+          "text": "니혼",
+          "isParticleHa": false
+        },
+        {
+          "text": " ",
+          "isParticleHa": false
+        },
+        {
+          "text": "니",
+          "isParticleHa": false
+        },
+        {
+          "text": " ",
+          "isParticleHa": false
+        },
+        {
+          "text": "스미타이",
+          "isParticleHa": false
+        },
+        {
+          "text": " ",
+          "isParticleHa": false
+        },
+        {
+          "text": "데스",
+          "isParticleHa": false
+        }
+      ],
+      "meaningKo": "일본에 살고 싶어요",
+      "toneTag": "존댓말",
+      "situationTag": "일상 대화",
+      "nuanceNote": "미래의 꿈이나 로망을 말할 때 써요.",
+      "acceptedTranscripts": [
+        "にほんにすみたいです",
+        "日本に住みたいです"
+      ],
+      "tokens": [
+        {
+          "jp": "にほん",
+          "readingKo": "니혼",
+          "meaningKo": "일본",
+          "pos": "명사",
+          "particleNote": ""
+        },
+        {
+          "jp": "に",
+          "readingKo": "니",
+          "meaningKo": "~에/~로",
+          "pos": "조사",
+          "particleNote": ""
+        },
+        {
+          "jp": "すみたい",
+          "readingKo": "스미타이",
+          "meaningKo": "살고 싶다",
+          "pos": "표현",
+          "particleNote": ""
+        },
+        {
+          "jp": "です",
+          "readingKo": "데스",
+          "meaningKo": "~입니다/~예요",
+          "pos": "표현",
+          "particleNote": ""
+        }
+      ],
+      "distractorsReading": [
+        "니혼 니 즈미타이 데스",
+        "니혼 니 스미다이 데스",
+        "니혼 니 스미타이 테스"
+      ],
+      "distractorsMeaning": [
+        "길 좀 알려주세요",
+        "집까지 바래다줄게요",
+        "무리하지 마!"
+      ],
+      "id": "ext-r-235"
+    },
+    {
+      "level": "intermediate",
+      "jp": "すごく ねむい です",
+      "jpCompact": "すごくねむいです",
+      "readingKo": "스고쿠 네무이 데스",
+      "readingParts": [
+        {
+          "text": "스고쿠",
+          "isParticleHa": false
+        },
+        {
+          "text": " ",
+          "isParticleHa": false
+        },
+        {
+          "text": "네무이",
+          "isParticleHa": false
+        },
+        {
+          "text": " ",
+          "isParticleHa": false
+        },
+        {
+          "text": "데스",
+          "isParticleHa": false
+        }
+      ],
+      "meaningKo": "엄청 졸려요",
+      "toneTag": "존댓말",
+      "situationTag": "건강/배려",
+      "nuanceNote": "점심 먹고 나서나 밤늦게 자주 쓰는 말이에요.",
+      "acceptedTranscripts": [
+        "すごくねむいです",
+        "すごく眠いです"
+      ],
+      "tokens": [
+        {
+          "jp": "すごく",
+          "readingKo": "스고쿠",
+          "meaningKo": "엄청/진짜",
+          "pos": "표현",
+          "particleNote": ""
+        },
+        {
+          "jp": "ねむい",
+          "readingKo": "네무이",
+          "meaningKo": "졸리다",
+          "pos": "형용사",
+          "particleNote": ""
+        },
+        {
+          "jp": "です",
+          "readingKo": "데스",
+          "meaningKo": "~입니다/~예요",
+          "pos": "표현",
+          "particleNote": ""
+        }
+      ],
+      "distractorsReading": [
+        "즈고쿠 네무이 데스",
+        "스코쿠 네무이 데스",
+        "스고쿠 네무이 테스"
+      ],
+      "distractorsMeaning": [
+        "내일 시간 돼요?",
+        "저도 그렇게 생각해요",
+        "정말 대단하시네요"
+      ],
+      "id": "ext-r-236"
+    },
+    {
+      "level": "intermediate",
+      "jp": "とても つかれました",
+      "jpCompact": "とてもつかれました",
+      "readingKo": "토테모 츠카레마시타",
+      "readingParts": [
+        {
+          "text": "토테모",
+          "isParticleHa": false
+        },
+        {
+          "text": " ",
+          "isParticleHa": false
+        },
+        {
+          "text": "츠카레마시타",
+          "isParticleHa": false
+        }
+      ],
+      "meaningKo": "정말 피곤해요 / 지쳤어요",
+      "toneTag": "존댓말",
+      "situationTag": "건강/배려",
+      "nuanceNote": "일본어는 지금 피곤하다는 뜻도 과거형 つかれました를 써요!",
+      "acceptedTranscripts": [
+        "とてもつかれました",
+        "とても疲れました"
+      ],
+      "tokens": [
+        {
+          "jp": "とても",
+          "readingKo": "토테모",
+          "meaningKo": "정말/아주",
+          "pos": "표현",
+          "particleNote": ""
+        },
+        {
+          "jp": "つかれました",
+          "readingKo": "츠카레마시타",
+          "meaningKo": "피곤했어요/지쳤어요",
+          "pos": "표현",
+          "particleNote": ""
+        }
+      ],
+      "distractorsReading": [
+        "토테모 츠카레마시다",
+        "토테모 츠가레마시타",
+        "토데모 츠카레마시타"
+      ],
+      "distractorsMeaning": [
+        "그러게요, 맞네요",
+        "진짜 재밌다!",
+        "일찍 자고 싶어요"
+      ],
+      "id": "ext-r-237"
+    },
+    {
+      "level": "intermediate",
+      "jp": "かぜ を ひきました",
+      "jpCompact": "かぜをひきました",
+      "readingKo": "카제 오 히키마시타",
+      "readingParts": [
+        {
+          "text": "카제",
+          "isParticleHa": false
+        },
+        {
+          "text": " ",
+          "isParticleHa": false
+        },
+        {
+          "text": "오",
+          "isParticleHa": true,
+          "label": "조사 を→오"
+        },
+        {
+          "text": " ",
+          "isParticleHa": false
+        },
+        {
+          "text": "히키마시타",
+          "isParticleHa": false
+        }
+      ],
+      "meaningKo": "감기에 걸렸어요",
+      "toneTag": "존댓말",
+      "situationTag": "건강/배려",
+      "nuanceNote": "감기 걸리다는 일본어로 \"かぜ を ひく\"라고 해요.",
+      "acceptedTranscripts": [
+        "かぜをひきました",
+        "風邪をひきました"
+      ],
+      "tokens": [
+        {
+          "jp": "かぜ",
+          "readingKo": "카제",
+          "meaningKo": "바람/감기",
+          "pos": "명사",
+          "particleNote": ""
+        },
+        {
+          "jp": "を",
+          "readingKo": "오",
+          "meaningKo": "~을/를",
+          "pos": "조사",
+          "particleNote": "조사 を는 \"오\"로 발음"
+        },
+        {
+          "jp": "ひきました",
+          "readingKo": "히키마시타",
+          "meaningKo": "걸렸어요(감기)",
+          "pos": "표현",
+          "particleNote": ""
+        }
+      ],
+      "distractorsReading": [
+        "카제 워 히키마시타",
+        "카제 오 히키마시다",
+        "가제 오 히키마시타"
+      ],
+      "distractorsMeaning": [
+        "초밥 먹고 싶어요",
+        "뭐 먹고 싶어요?",
+        "일본에 살고 싶어요"
+      ],
+      "id": "ext-r-238"
+    },
+    {
+      "level": "intermediate",
+      "jp": "ねつ が あります",
+      "jpCompact": "ねつがあります",
+      "readingKo": "네츠 가 아리마스",
+      "readingParts": [
+        {
+          "text": "네츠",
+          "isParticleHa": false
+        },
+        {
+          "text": " ",
+          "isParticleHa": false
+        },
+        {
+          "text": "가",
+          "isParticleHa": false
+        },
+        {
+          "text": " ",
+          "isParticleHa": false
+        },
+        {
+          "text": "아리마스",
+          "isParticleHa": false
+        }
+      ],
+      "meaningKo": "열이 있어요",
+      "toneTag": "존댓말",
+      "situationTag": "건강/배려",
+      "nuanceNote": "병원이나 약국 갈 때 꼭 필요한 필수 문장!",
+      "acceptedTranscripts": [
+        "ねつがあります",
+        "熱があります"
+      ],
+      "tokens": [
+        {
+          "jp": "ねつ",
+          "readingKo": "네츠",
+          "meaningKo": "열",
+          "pos": "명사",
+          "particleNote": ""
+        },
+        {
+          "jp": "が",
+          "readingKo": "가",
+          "meaningKo": "~이/가",
+          "pos": "조사",
+          "particleNote": ""
+        },
+        {
+          "jp": "あります",
+          "readingKo": "아리마스",
+          "meaningKo": "있습니다",
+          "pos": "표현",
+          "particleNote": ""
+        }
+      ],
+      "distractorsReading": [
+        "네츠 가 아리마즈",
+        "네츠 카 아리마스",
+        "네츠 가 아리마스 데스"
+      ],
+      "distractorsMeaning": [
+        "뭐 좀 마시고 싶어요",
+        "정말 피곤해요 / 지쳤어요",
+        "언제가 좋으세요?"
+      ],
+      "id": "ext-r-239"
+    },
+    {
+      "level": "intermediate",
+      "jp": "おなか が いたい です",
+      "jpCompact": "おなかがいたいです",
+      "readingKo": "오나카 가 이타이 데스",
+      "readingParts": [
+        {
+          "text": "오나카",
+          "isParticleHa": false
+        },
+        {
+          "text": " ",
+          "isParticleHa": false
+        },
+        {
+          "text": "가",
+          "isParticleHa": false
+        },
+        {
+          "text": " ",
+          "isParticleHa": false
+        },
+        {
+          "text": "이타이",
+          "isParticleHa": false
+        },
+        {
+          "text": " ",
+          "isParticleHa": false
+        },
+        {
+          "text": "데스",
+          "isParticleHa": false
+        }
+      ],
+      "meaningKo": "배가 아파요",
+      "toneTag": "존댓말",
+      "situationTag": "건강/배려",
+      "nuanceNote": "아픈 부위 + が いたい です 패턴으로 다 통용돼요.",
+      "acceptedTranscripts": [
+        "おなかがいたいです",
+        "お腹が痛いです"
+      ],
+      "tokens": [
+        {
+          "jp": "おなか",
+          "readingKo": "오나카",
+          "meaningKo": "배",
+          "pos": "명사",
+          "particleNote": ""
+        },
+        {
+          "jp": "が",
+          "readingKo": "가",
+          "meaningKo": "~이/가",
+          "pos": "조사",
+          "particleNote": ""
+        },
+        {
+          "jp": "いたい",
+          "readingKo": "이타이",
+          "meaningKo": "있고 싶다/아프다",
+          "pos": "표현",
+          "particleNote": ""
+        },
+        {
+          "jp": "です",
+          "readingKo": "데스",
+          "meaningKo": "~입니다/~예요",
+          "pos": "표현",
+          "particleNote": ""
+        }
+      ],
+      "distractorsReading": [
+        "오나카 가 이타이 데즈",
+        "오나카 가 이다이 데스",
+        "오나가 가 이타이 데스"
+      ],
+      "distractorsMeaning": [
+        "열이 있어요",
+        "어제 뭐 했어요?",
+        "잠시만 기다려 주세요"
+      ],
+      "id": "ext-r-240"
+    },
+    {
+      "level": "intermediate",
+      "jp": "あした なんじ に あいます か",
+      "jpCompact": "あしたなんじにあいますか",
+      "readingKo": "아시타 난지 니 아이마스 카",
+      "readingParts": [
+        {
+          "text": "아시타",
+          "isParticleHa": false
+        },
+        {
+          "text": " ",
+          "isParticleHa": false
+        },
+        {
+          "text": "난지",
+          "isParticleHa": false
+        },
+        {
+          "text": " ",
+          "isParticleHa": false
+        },
+        {
+          "text": "니",
+          "isParticleHa": false
+        },
+        {
+          "text": " ",
+          "isParticleHa": false
+        },
+        {
+          "text": "아이마스",
+          "isParticleHa": false
+        },
+        {
+          "text": " ",
+          "isParticleHa": false
+        },
+        {
+          "text": "카",
+          "isParticleHa": false
+        }
+      ],
+      "meaningKo": "내일 몇 시에 만날까요?",
+      "toneTag": "존댓말",
+      "situationTag": "시간 묻기",
+      "nuanceNote": "약속 시간 정할 때 바로 쓰는 실전 문장이에요.",
+      "acceptedTranscripts": [
+        "あしたなんじにあいますか",
+        "明日何時に会いますか"
+      ],
+      "tokens": [
+        {
+          "jp": "あした",
+          "readingKo": "아시타",
+          "meaningKo": "내일",
+          "pos": "명사",
+          "particleNote": ""
+        },
+        {
+          "jp": "なんじ",
+          "readingKo": "난지",
+          "meaningKo": "몇 시",
+          "pos": "명사",
+          "particleNote": ""
+        },
+        {
+          "jp": "に",
+          "readingKo": "니",
+          "meaningKo": "~에/~로",
+          "pos": "조사",
+          "particleNote": ""
+        },
+        {
+          "jp": "あいます",
+          "readingKo": "아이마스",
+          "meaningKo": "만나요",
+          "pos": "표현",
+          "particleNote": ""
+        },
+        {
+          "jp": "か",
+          "readingKo": "카",
+          "meaningKo": "(의문)",
+          "pos": "조사",
+          "particleNote": ""
+        }
+      ],
+      "distractorsReading": [
+        "아시타 난지 니 아이마즈 카",
+        "아시다 난지 니 아이마스 카",
+        "아시타 난지 니 아이마스 가"
+      ],
+      "distractorsMeaning": [
+        "지금 너무 바빠요",
+        "여기에 적어 주세요",
+        "불 좀 켜 주세요"
+      ],
+      "id": "ext-r-241"
+    },
+    {
+      "level": "intermediate",
+      "jp": "いつ が いい です か",
+      "jpCompact": "いつがいいですか",
+      "readingKo": "이츠 가 이이 데스 카",
+      "readingParts": [
+        {
+          "text": "이츠",
+          "isParticleHa": false
+        },
+        {
+          "text": " ",
+          "isParticleHa": false
+        },
+        {
+          "text": "가",
+          "isParticleHa": false
+        },
+        {
+          "text": " ",
+          "isParticleHa": false
+        },
+        {
+          "text": "이이",
+          "isParticleHa": false
+        },
+        {
+          "text": " ",
+          "isParticleHa": false
+        },
+        {
+          "text": "데스",
+          "isParticleHa": false
+        },
+        {
+          "text": " ",
+          "isParticleHa": false
+        },
+        {
+          "text": "카",
+          "isParticleHa": false
+        }
+      ],
+      "meaningKo": "언제가 좋으세요?",
+      "toneTag": "존댓말",
+      "situationTag": "밥 약속",
+      "nuanceNote": "일정 조율할 때 정말 자주 쓰는 질문이에요.",
+      "acceptedTranscripts": [
+        "いつがいいですか",
+        "いつがいいですか"
+      ],
+      "tokens": [
+        {
+          "jp": "いつ",
+          "readingKo": "이츠",
+          "meaningKo": "언제",
+          "pos": "명사",
+          "particleNote": ""
+        },
+        {
+          "jp": "が",
+          "readingKo": "가",
+          "meaningKo": "~이/가",
+          "pos": "조사",
+          "particleNote": ""
+        },
+        {
+          "jp": "いい",
+          "readingKo": "이이",
+          "meaningKo": "좋다/괜찮다",
+          "pos": "형용사",
+          "particleNote": ""
+        },
+        {
+          "jp": "です",
+          "readingKo": "데스",
+          "meaningKo": "~입니다/~예요",
+          "pos": "표현",
+          "particleNote": ""
+        },
+        {
+          "jp": "か",
+          "readingKo": "카",
+          "meaningKo": "(의문)",
+          "pos": "조사",
+          "particleNote": ""
+        }
+      ],
+      "distractorsReading": [
+        "이츠 가 이이 데즈 카",
+        "이츠 가 이이 데스 가",
+        "이츠 가 이이 테스 카"
+      ],
+      "distractorsMeaning": [
+        "이거 봐도 돼요?",
+        "빌려도 될까요?",
+        "알기 쉽게 알려 주세요"
+      ],
+      "id": "ext-r-242"
+    },
+    {
+      "level": "intermediate",
+      "jp": "あした は どう です か",
+      "jpCompact": "あしたはどうですか",
+      "readingKo": "아시타 와 도우 데스 카",
+      "readingParts": [
+        {
+          "text": "아시타",
+          "isParticleHa": false
+        },
+        {
+          "text": " ",
+          "isParticleHa": false
+        },
+        {
+          "text": "와",
+          "isParticleHa": true,
+          "label": "조사 は→와"
+        },
+        {
+          "text": " ",
+          "isParticleHa": false
+        },
+        {
+          "text": "도우",
+          "isParticleHa": false
+        },
+        {
+          "text": " ",
+          "isParticleHa": false
+        },
+        {
+          "text": "데스",
+          "isParticleHa": false
+        },
+        {
+          "text": " ",
+          "isParticleHa": false
+        },
+        {
+          "text": "카",
+          "isParticleHa": false
+        }
+      ],
+      "meaningKo": "내일은 어때요?",
+      "toneTag": "존댓말",
+      "situationTag": "밥 약속",
+      "nuanceNote": "가볍게 내일 약속을 제안할 때 딱 좋아요.",
+      "acceptedTranscripts": [
+        "あしたはどうですか",
+        "明日はどうですか"
+      ],
+      "tokens": [
+        {
+          "jp": "あした",
+          "readingKo": "아시타",
+          "meaningKo": "내일",
+          "pos": "명사",
+          "particleNote": ""
+        },
+        {
+          "jp": "は",
+          "readingKo": "와",
+          "meaningKo": "~은/는",
+          "pos": "조사",
+          "particleNote": "조사 は는 \"와\"로 발음"
+        },
+        {
+          "jp": "どう",
+          "readingKo": "도우",
+          "meaningKo": "어때",
+          "pos": "표현",
+          "particleNote": ""
+        },
+        {
+          "jp": "です",
+          "readingKo": "데스",
+          "meaningKo": "~입니다/~예요",
+          "pos": "표현",
+          "particleNote": ""
+        },
+        {
+          "jp": "か",
+          "readingKo": "카",
+          "meaningKo": "(의문)",
+          "pos": "조사",
+          "particleNote": ""
+        }
+      ],
+      "distractorsReading": [
+        "아시타 하 도우 데스 카",
+        "아시타 와 도우 데즈 카",
+        "아시다 와 도우 데스 카"
+      ],
+      "distractorsMeaning": [
+        "잊지 마세요",
+        "저녁에 뭐 먹고 싶어요?",
+        "바다 근처에 살고 싶어요"
+      ],
+      "id": "ext-r-243"
+    },
+    {
+      "level": "intermediate",
+      "jp": "きのう なに を しました か",
+      "jpCompact": "きのうなにをしましたか",
+      "readingKo": "키노우 나니 오 시마시타 카",
+      "readingParts": [
+        {
+          "text": "키노우",
+          "isParticleHa": false
+        },
+        {
+          "text": " ",
+          "isParticleHa": false
+        },
+        {
+          "text": "나니",
+          "isParticleHa": false
+        },
+        {
+          "text": " ",
+          "isParticleHa": false
+        },
+        {
+          "text": "오",
+          "isParticleHa": true,
+          "label": "조사 を→오"
+        },
+        {
+          "text": " ",
+          "isParticleHa": false
+        },
+        {
+          "text": "시마시타",
+          "isParticleHa": false
+        },
+        {
+          "text": " ",
+          "isParticleHa": false
+        },
+        {
+          "text": "카",
+          "isParticleHa": false
+        }
+      ],
+      "meaningKo": "어제 뭐 했어요?",
+      "toneTag": "존댓말",
+      "situationTag": "안부",
+      "nuanceNote": "오랜만에 만난 친구와 대화 열기 좋아요.",
+      "acceptedTranscripts": [
+        "きのうなにをしましたか",
+        "昨日何をしましたか"
+      ],
+      "tokens": [
+        {
+          "jp": "きのう",
+          "readingKo": "키노우",
+          "meaningKo": "어제",
+          "pos": "명사",
+          "particleNote": ""
+        },
+        {
+          "jp": "なに",
+          "readingKo": "나니",
+          "meaningKo": "뭐/무엇",
+          "pos": "명사",
+          "particleNote": ""
+        },
+        {
+          "jp": "を",
+          "readingKo": "오",
+          "meaningKo": "~을/를",
+          "pos": "조사",
+          "particleNote": "조사 を는 \"오\"로 발음"
+        },
+        {
+          "jp": "しました",
+          "readingKo": "시마시타",
+          "meaningKo": "했어요",
+          "pos": "표현",
+          "particleNote": ""
+        },
+        {
+          "jp": "か",
+          "readingKo": "카",
+          "meaningKo": "(의문)",
+          "pos": "조사",
+          "particleNote": ""
+        }
+      ],
+      "distractorsReading": [
+        "키노우 나니 워 시마시타 카",
+        "키노우 나니 오 시마시다 카",
+        "키노우 나니 오 시마시타 가"
+      ],
+      "distractorsMeaning": [
+        "밖에 나가기 싫어요",
+        "일본어를 배우고 있어요",
+        "다시 한번 여쭤봐도 될까요?"
+      ],
+      "id": "ext-r-244"
+    },
+    {
+      "level": "intermediate",
+      "jp": "あした なに を します か",
+      "jpCompact": "あしたなにをしますか",
+      "readingKo": "아시타 나니 오 시마스 카",
+      "readingParts": [
+        {
+          "text": "아시타",
+          "isParticleHa": false
+        },
+        {
+          "text": " ",
+          "isParticleHa": false
+        },
+        {
+          "text": "나니",
+          "isParticleHa": false
+        },
+        {
+          "text": " ",
+          "isParticleHa": false
+        },
+        {
+          "text": "오",
+          "isParticleHa": true,
+          "label": "조사 を→오"
+        },
+        {
+          "text": " ",
+          "isParticleHa": false
+        },
+        {
+          "text": "시마스",
+          "isParticleHa": false
+        },
+        {
+          "text": " ",
+          "isParticleHa": false
+        },
+        {
+          "text": "카",
+          "isParticleHa": false
+        }
+      ],
+      "meaningKo": "내일 뭐 해요?",
+      "toneTag": "존댓말",
+      "situationTag": "안부",
+      "nuanceNote": "주말이나 휴일 계획 물을 때 자주 써요.",
+      "acceptedTranscripts": [
+        "あしたなにをしますか",
+        "明日何をしますか"
+      ],
+      "tokens": [
+        {
+          "jp": "あした",
+          "readingKo": "아시타",
+          "meaningKo": "내일",
+          "pos": "명사",
+          "particleNote": ""
+        },
+        {
+          "jp": "なに",
+          "readingKo": "나니",
+          "meaningKo": "뭐/무엇",
+          "pos": "명사",
+          "particleNote": ""
+        },
+        {
+          "jp": "を",
+          "readingKo": "오",
+          "meaningKo": "~을/를",
+          "pos": "조사",
+          "particleNote": "조사 を는 \"오\"로 발음"
+        },
+        {
+          "jp": "します",
+          "readingKo": "시마스",
+          "meaningKo": "합니다/할게요",
+          "pos": "표현",
+          "particleNote": ""
+        },
+        {
+          "jp": "か",
+          "readingKo": "카",
+          "meaningKo": "(의문)",
+          "pos": "조사",
+          "particleNote": ""
+        }
+      ],
+      "distractorsReading": [
+        "아시타 나니 워 시마스 카",
+        "아시타 나니 오 시마즈 카",
+        "아시다 나니 오 시마스 카"
+      ],
+      "distractorsMeaning": [
+        "이건 일본어로 뭐라고 해요?",
+        "일본 음식을 좋아해요",
+        "정말 즐거운 시간이었어요"
+      ],
+      "id": "ext-r-245"
+    },
+    {
+      "level": "intermediate",
+      "jp": "いま とても いそがしい です",
+      "jpCompact": "いまとてもいそがしいです",
+      "readingKo": "이마 토테모 이소가시이 데스",
+      "readingParts": [
+        {
+          "text": "이마",
+          "isParticleHa": false
+        },
+        {
+          "text": " ",
+          "isParticleHa": false
+        },
+        {
+          "text": "토테모",
+          "isParticleHa": false
+        },
+        {
+          "text": " ",
+          "isParticleHa": false
+        },
+        {
+          "text": "이소가시이",
+          "isParticleHa": false
+        },
+        {
+          "text": " ",
+          "isParticleHa": false
+        },
+        {
+          "text": "데스",
+          "isParticleHa": false
+        }
+      ],
+      "meaningKo": "지금 너무 바빠요",
+      "toneTag": "존댓말",
+      "situationTag": "일상 대화",
+      "nuanceNote": "업무나 시험 기간에 양해 구할 때 써요.",
+      "acceptedTranscripts": [
+        "いまとてもいそがしいです",
+        "今とても忙しいです"
+      ],
+      "tokens": [
+        {
+          "jp": "いま",
+          "readingKo": "이마",
+          "meaningKo": "지금",
+          "pos": "명사",
+          "particleNote": ""
+        },
+        {
+          "jp": "とても",
+          "readingKo": "토테모",
+          "meaningKo": "정말/아주",
+          "pos": "표현",
+          "particleNote": ""
+        },
+        {
+          "jp": "いそがしい",
+          "readingKo": "이소가시이",
+          "meaningKo": "바쁘다",
+          "pos": "형용사",
+          "particleNote": ""
+        },
+        {
+          "jp": "です",
+          "readingKo": "데스",
+          "meaningKo": "~입니다/~예요",
+          "pos": "표현",
+          "particleNote": ""
+        }
+      ],
+      "distractorsReading": [
+        "이마 토테모 이소가시이 데즈",
+        "이마 토테모 이소카시이 데스",
+        "이마 토데모 이소가시이 데스"
+      ],
+      "distractorsMeaning": [
+        "어디에 사세요?",
+        "머리가 좀 아파요",
+        "안경을 찾고 있어요"
+      ],
+      "id": "ext-r-246"
+    },
+    {
+      "level": "intermediate",
+      "jp": "もう じかん が ない です",
+      "jpCompact": "もうじかんがないです",
+      "readingKo": "모우 지칸 가 나이 데스",
+      "readingParts": [
+        {
+          "text": "모우",
+          "isParticleHa": false
+        },
+        {
+          "text": " ",
+          "isParticleHa": false
+        },
+        {
+          "text": "지칸",
+          "isParticleHa": false
+        },
+        {
+          "text": " ",
+          "isParticleHa": false
+        },
+        {
+          "text": "가",
+          "isParticleHa": false
+        },
+        {
+          "text": " ",
+          "isParticleHa": false
+        },
+        {
+          "text": "나이",
+          "isParticleHa": false
+        },
+        {
+          "text": " ",
+          "isParticleHa": false
+        },
+        {
+          "text": "데스",
+          "isParticleHa": false
+        }
+      ],
+      "meaningKo": "이제 시간이 없어요",
+      "toneTag": "존댓말",
+      "situationTag": "시간 묻기",
+      "nuanceNote": "서둘러야 할 때 쓰는 긴박한 한마디예요.",
+      "acceptedTranscripts": [
+        "もうじかんがないです",
+        "もう時間がないです"
+      ],
+      "tokens": [
+        {
+          "jp": "もう",
+          "readingKo": "모우",
+          "meaningKo": "벌써/이미/이제",
+          "pos": "표현",
+          "particleNote": ""
+        },
+        {
+          "jp": "じかん",
+          "readingKo": "지칸",
+          "meaningKo": "시간",
+          "pos": "명사",
+          "particleNote": ""
+        },
+        {
+          "jp": "が",
+          "readingKo": "가",
+          "meaningKo": "~이/가",
+          "pos": "조사",
+          "particleNote": ""
+        },
+        {
+          "jp": "ない",
+          "readingKo": "나이",
+          "meaningKo": "없다/안 ~해",
+          "pos": "표현",
+          "particleNote": ""
+        },
+        {
+          "jp": "です",
+          "readingKo": "데스",
+          "meaningKo": "~입니다/~예요",
+          "pos": "표현",
+          "particleNote": ""
+        }
+      ],
+      "distractorsReading": [
+        "모우 지칸 가 나이 데즈",
+        "모우 지칸 카 나이 데스",
+        "모우 지칸 가 나이 테스"
+      ],
+      "distractorsMeaning": [
+        "어제는 늦게 잤어요",
+        "재밌는 영화였어요",
+        "밤엔 조금 추워요"
+      ],
+      "id": "ext-r-247"
+    },
+    {
+      "level": "intermediate",
+      "jp": "まだ じかん が あります",
+      "jpCompact": "まだじかんがあります",
+      "readingKo": "마다 지칸 가 아리마스",
+      "readingParts": [
+        {
+          "text": "마다",
+          "isParticleHa": false
+        },
+        {
+          "text": " ",
+          "isParticleHa": false
+        },
+        {
+          "text": "지칸",
+          "isParticleHa": false
+        },
+        {
+          "text": " ",
+          "isParticleHa": false
+        },
+        {
+          "text": "가",
+          "isParticleHa": false
+        },
+        {
+          "text": " ",
+          "isParticleHa": false
+        },
+        {
+          "text": "아리마스",
+          "isParticleHa": false
+        }
+      ],
+      "meaningKo": "아직 시간 있어요",
+      "toneTag": "존댓말",
+      "situationTag": "시간 묻기",
+      "nuanceNote": "여유 있게 커피 한잔 더 할 수 있을 때 써요.",
+      "acceptedTranscripts": [
+        "まだじかんがあります",
+        "まだ時間があります"
+      ],
+      "tokens": [
+        {
+          "jp": "まだ",
+          "readingKo": "마다",
+          "meaningKo": "아직",
+          "pos": "표현",
+          "particleNote": ""
+        },
+        {
+          "jp": "じかん",
+          "readingKo": "지칸",
+          "meaningKo": "시간",
+          "pos": "명사",
+          "particleNote": ""
+        },
+        {
+          "jp": "が",
+          "readingKo": "가",
+          "meaningKo": "~이/가",
+          "pos": "조사",
+          "particleNote": ""
+        },
+        {
+          "jp": "あります",
+          "readingKo": "아리마스",
+          "meaningKo": "있습니다",
+          "pos": "표현",
+          "particleNote": ""
+        }
+      ],
+      "distractorsReading": [
+        "마다 지칸 가 아리마즈",
+        "마타 지칸 가 아리마스",
+        "마다 지칸 카 아리마스"
+      ],
+      "distractorsMeaning": [
+        "요리하는 걸 좋아해요",
+        "수고했어!",
+        "먹고 갈게요"
+      ],
+      "id": "ext-r-248"
+    },
+    {
+      "level": "advanced",
+      "jp": "すこし おまち ください",
+      "jpCompact": "すこしおまちください",
+      "readingKo": "스코시 오마치 쿠다사이",
+      "readingParts": [
+        {
+          "text": "스코시",
+          "isParticleHa": false
+        },
+        {
+          "text": " ",
+          "isParticleHa": false
+        },
+        {
+          "text": "오마치",
+          "isParticleHa": false
+        },
+        {
+          "text": " ",
+          "isParticleHa": false
+        },
+        {
+          "text": "쿠다사이",
+          "isParticleHa": false
+        }
+      ],
+      "meaningKo": "잠시만 기다려 주세요",
+      "toneTag": "존댓말",
+      "situationTag": "일상 대화",
+      "nuanceNote": "가게나 전화에서 정말 많이 듣는 정중한 표현이에요.",
+      "acceptedTranscripts": [
+        "すこしおまちください",
+        "少しお待ちください"
+      ],
+      "tokens": [
+        {
+          "jp": "すこし",
+          "readingKo": "스코시",
+          "meaningKo": "조금/잠깐",
+          "pos": "표현",
+          "particleNote": ""
+        },
+        {
+          "jp": "おまち",
+          "readingKo": "오마치",
+          "meaningKo": "기다림",
+          "pos": "명사",
+          "particleNote": ""
+        },
+        {
+          "jp": "ください",
+          "readingKo": "쿠다사이",
+          "meaningKo": "주세요",
+          "pos": "표현",
+          "particleNote": ""
+        }
+      ],
+      "distractorsReading": [
+        "즈코시 오마치 쿠다사이",
+        "스코시 오마치 쿠타사이",
+        "스고시 오마치 쿠다사이"
+      ],
+      "distractorsMeaning": [
+        "봉투 하나 주세요",
+        "다음에서 내릴게요",
+        "지금 갈게!"
+      ],
+      "id": "ext-r-249"
+    },
+    {
+      "level": "advanced",
+      "jp": "もう いちど おしえて ください",
+      "jpCompact": "もういちどおしえてください",
+      "readingKo": "모우 이치도 오시에테 쿠다사이",
+      "readingParts": [
+        {
+          "text": "모우",
+          "isParticleHa": false
+        },
+        {
+          "text": " ",
+          "isParticleHa": false
+        },
+        {
+          "text": "이치도",
+          "isParticleHa": false
+        },
+        {
+          "text": " ",
+          "isParticleHa": false
+        },
+        {
+          "text": "오시에테",
+          "isParticleHa": false
+        },
+        {
+          "text": " ",
+          "isParticleHa": false
+        },
+        {
+          "text": "쿠다사이",
+          "isParticleHa": false
+        }
+      ],
+      "meaningKo": "한 번 더 알려 주세요",
+      "toneTag": "존댓말",
+      "situationTag": "일상 대화",
+      "nuanceNote": "설명이 빠를 때 정중하게 다시 부탁하는 말이에요.",
+      "acceptedTranscripts": [
+        "もういちどおしえてください",
+        "もう一度教えてください"
+      ],
+      "tokens": [
+        {
+          "jp": "もう",
+          "readingKo": "모우",
+          "meaningKo": "벌써/이미/이제",
+          "pos": "표현",
+          "particleNote": ""
+        },
+        {
+          "jp": "いちど",
+          "readingKo": "이치도",
+          "meaningKo": "한 번",
+          "pos": "명사",
+          "particleNote": ""
+        },
+        {
+          "jp": "おしえて",
+          "readingKo": "오시에테",
+          "meaningKo": "알려줘",
+          "pos": "표현",
+          "particleNote": ""
+        },
+        {
+          "jp": "ください",
+          "readingKo": "쿠다사이",
+          "meaningKo": "주세요",
+          "pos": "표현",
+          "particleNote": ""
+        }
+      ],
+      "distractorsReading": [
+        "모우 이치도 오시에테 쿠타사이",
+        "모우 이치도 오시에데 쿠다사이",
+        "모우 이치도 오지에테 쿠다사이"
+      ],
+      "distractorsMeaning": [
+        "금방 나갈게요",
+        "나 이제 잘게!",
+        "또 연락할게!"
+      ],
+      "id": "ext-r-250"
+    },
+    {
+      "level": "advanced",
+      "jp": "ここ に かいて ください",
+      "jpCompact": "ここにかいてください",
+      "readingKo": "코코 니 카이테 쿠다사이",
+      "readingParts": [
+        {
+          "text": "코코",
+          "isParticleHa": false
+        },
+        {
+          "text": " ",
+          "isParticleHa": false
+        },
+        {
+          "text": "니",
+          "isParticleHa": false
+        },
+        {
+          "text": " ",
+          "isParticleHa": false
+        },
+        {
+          "text": "카이테",
+          "isParticleHa": false
+        },
+        {
+          "text": " ",
+          "isParticleHa": false
+        },
+        {
+          "text": "쿠다사이",
+          "isParticleHa": false
+        }
+      ],
+      "meaningKo": "여기에 적어 주세요",
+      "toneTag": "존댓말",
+      "situationTag": "일상 대화",
+      "nuanceNote": "호텔 체크인이나 관공서에서 자주 듣는 말이에요.",
+      "acceptedTranscripts": [
+        "ここにかいてください",
+        "ここに書いてください"
+      ],
+      "tokens": [
+        {
+          "jp": "ここ",
+          "readingKo": "코코",
+          "meaningKo": "여기",
+          "pos": "명사",
+          "particleNote": ""
+        },
+        {
+          "jp": "に",
+          "readingKo": "니",
+          "meaningKo": "~에/~로",
+          "pos": "조사",
+          "particleNote": ""
+        },
+        {
+          "jp": "かいて",
+          "readingKo": "카이테",
+          "meaningKo": "적어",
+          "pos": "표현",
+          "particleNote": ""
+        },
+        {
+          "jp": "ください",
+          "readingKo": "쿠다사이",
+          "meaningKo": "주세요",
+          "pos": "표현",
+          "particleNote": ""
+        }
+      ],
+      "distractorsReading": [
+        "코코 니 카이테 쿠타사이",
+        "코코 니 가이테 쿠다사이",
+        "고코 니 카이테 쿠다사이"
+      ],
+      "distractorsMeaning": [
+        "전혀 괜찮아!",
+        "목말라!",
+        "무서워요"
+      ],
+      "id": "ext-r-251"
+    },
+    {
+      "level": "advanced",
+      "jp": "ここ を みて ください",
+      "jpCompact": "ここをみてください",
+      "readingKo": "코코 오 미테 쿠다사이",
+      "readingParts": [
+        {
+          "text": "코코",
+          "isParticleHa": false
+        },
+        {
+          "text": " ",
+          "isParticleHa": false
+        },
+        {
+          "text": "오",
+          "isParticleHa": true,
+          "label": "조사 を→오"
+        },
+        {
+          "text": " ",
+          "isParticleHa": false
+        },
+        {
+          "text": "미테",
+          "isParticleHa": false
+        },
+        {
+          "text": " ",
+          "isParticleHa": false
+        },
+        {
+          "text": "쿠다사이",
+          "isParticleHa": false
+        }
+      ],
+      "meaningKo": "여기 좀 봐주세요",
+      "toneTag": "존댓말",
+      "situationTag": "일상 대화",
+      "nuanceNote": "지도나 화면을 가리키며 쓸 수 있어요.",
+      "acceptedTranscripts": [
+        "ここをみてください",
+        "ここを見てください"
+      ],
+      "tokens": [
+        {
+          "jp": "ここ",
+          "readingKo": "코코",
+          "meaningKo": "여기",
+          "pos": "명사",
+          "particleNote": ""
+        },
+        {
+          "jp": "を",
+          "readingKo": "오",
+          "meaningKo": "~을/를",
+          "pos": "조사",
+          "particleNote": "조사 を는 \"오\"로 발음"
+        },
+        {
+          "jp": "みて",
+          "readingKo": "미테",
+          "meaningKo": "봐",
+          "pos": "표현",
+          "particleNote": ""
+        },
+        {
+          "jp": "ください",
+          "readingKo": "쿠다사이",
+          "meaningKo": "주세요",
+          "pos": "표현",
+          "particleNote": ""
+        }
+      ],
+      "distractorsReading": [
+        "코코 워 미테 쿠다사이",
+        "코코 오 미테 쿠타사이",
+        "고코 오 미테 쿠다사이"
+      ],
+      "distractorsMeaning": [
+        "부럽네요",
+        "알려 주세요",
+        "늦어서 죄송해요"
+      ],
+      "id": "ext-r-252"
+    },
+    {
+      "level": "advanced",
+      "jp": "これ みても いい です か",
+      "jpCompact": "これみてもいいですか",
+      "readingKo": "코레 미테모 이이 데스 카",
+      "readingParts": [
+        {
+          "text": "코레",
+          "isParticleHa": false
+        },
+        {
+          "text": " ",
+          "isParticleHa": false
+        },
+        {
+          "text": "미테모",
+          "isParticleHa": false
+        },
+        {
+          "text": " ",
+          "isParticleHa": false
+        },
+        {
+          "text": "이이",
+          "isParticleHa": false
+        },
+        {
+          "text": " ",
+          "isParticleHa": false
+        },
+        {
+          "text": "데스",
+          "isParticleHa": false
+        },
+        {
+          "text": " ",
+          "isParticleHa": false
+        },
+        {
+          "text": "카",
+          "isParticleHa": false
+        }
+      ],
+      "meaningKo": "이거 봐도 돼요?",
+      "toneTag": "존댓말",
+      "situationTag": "일상 대화",
+      "nuanceNote": "동사 て형 + も いい です か = \"~해도 돼요?\"",
+      "acceptedTranscripts": [
+        "これみてもいいですか",
+        "これ見てもいいですか"
+      ],
+      "tokens": [
+        {
+          "jp": "これ",
+          "readingKo": "코레",
+          "meaningKo": "이거",
+          "pos": "명사",
+          "particleNote": ""
+        },
+        {
+          "jp": "みても",
+          "readingKo": "미테모",
+          "meaningKo": "봐도",
+          "pos": "표현",
+          "particleNote": ""
+        },
+        {
+          "jp": "いい",
+          "readingKo": "이이",
+          "meaningKo": "좋다/괜찮다",
+          "pos": "형용사",
+          "particleNote": ""
+        },
+        {
+          "jp": "です",
+          "readingKo": "데스",
+          "meaningKo": "~입니다/~예요",
+          "pos": "표현",
+          "particleNote": ""
+        },
+        {
+          "jp": "か",
+          "readingKo": "카",
+          "meaningKo": "(의문)",
+          "pos": "조사",
+          "particleNote": ""
+        }
+      ],
+      "distractorsReading": [
+        "코레 미테모 이이 데즈 카",
+        "코레 미테모 이이 데스 가",
+        "고레 미테모 이이 데스 카"
+      ],
+      "distractorsMeaning": [
+        "잠깐 빌려주세요",
+        "많이 추워졌네요",
+        "부탁해!"
+      ],
+      "id": "ext-r-253"
+    },
+    {
+      "level": "advanced",
+      "jp": "ここ あけて も いい です か",
+      "jpCompact": "ここあけてもいいですか",
+      "readingKo": "코코 아케테 모 이이 데스 카",
+      "readingParts": [
+        {
+          "text": "코코",
+          "isParticleHa": false
+        },
+        {
+          "text": " ",
+          "isParticleHa": false
+        },
+        {
+          "text": "아케테",
+          "isParticleHa": false
+        },
+        {
+          "text": " ",
+          "isParticleHa": false
+        },
+        {
+          "text": "모",
+          "isParticleHa": false
+        },
+        {
+          "text": " ",
+          "isParticleHa": false
+        },
+        {
+          "text": "이이",
+          "isParticleHa": false
+        },
+        {
+          "text": " ",
+          "isParticleHa": false
+        },
+        {
+          "text": "데스",
+          "isParticleHa": false
+        },
+        {
+          "text": " ",
+          "isParticleHa": false
+        },
+        {
+          "text": "카",
+          "isParticleHa": false
+        }
+      ],
+      "meaningKo": "여기 열어도 돼요?",
+      "toneTag": "존댓말",
+      "situationTag": "일상 대화",
+      "nuanceNote": "창문이나 문 열기 전에 배려하며 묻는 말이에요.",
+      "acceptedTranscripts": [
+        "ここあけてもいいですか",
+        "ここ開けてもいいですか"
+      ],
+      "tokens": [
+        {
+          "jp": "ここ",
+          "readingKo": "코코",
+          "meaningKo": "여기",
+          "pos": "명사",
+          "particleNote": ""
+        },
+        {
+          "jp": "あけて",
+          "readingKo": "아케테",
+          "meaningKo": "열어",
+          "pos": "표현",
+          "particleNote": ""
+        },
+        {
+          "jp": "も",
+          "readingKo": "모",
+          "meaningKo": "~도",
+          "pos": "조사",
+          "particleNote": ""
+        },
+        {
+          "jp": "いい",
+          "readingKo": "이이",
+          "meaningKo": "좋다/괜찮다",
+          "pos": "형용사",
+          "particleNote": ""
+        },
+        {
+          "jp": "です",
+          "readingKo": "데스",
+          "meaningKo": "~입니다/~예요",
+          "pos": "표현",
+          "particleNote": ""
+        },
+        {
+          "jp": "か",
+          "readingKo": "카",
+          "meaningKo": "(의문)",
+          "pos": "조사",
+          "particleNote": ""
+        }
+      ],
+      "distractorsReading": [
+        "코코 아케테 모 이이 데즈 카",
+        "코코 아케테 모 이이 데스 가",
+        "고코 아케테 모 이이 데스 카"
+      ],
+      "distractorsMeaning": [
+        "벚꽃이 폈어요",
+        "추천 메뉴가 뭐예요?",
+        "술은 안 마셔요"
+      ],
+      "id": "ext-r-254"
+    },
+    {
+      "level": "advanced",
+      "jp": "まど を しめて ください",
+      "jpCompact": "まどをしめてください",
+      "readingKo": "마도 오 시메테 쿠다사이",
+      "readingParts": [
+        {
+          "text": "마도",
+          "isParticleHa": false
+        },
+        {
+          "text": " ",
+          "isParticleHa": false
+        },
+        {
+          "text": "오",
+          "isParticleHa": true,
+          "label": "조사 を→오"
+        },
+        {
+          "text": " ",
+          "isParticleHa": false
+        },
+        {
+          "text": "시메테",
+          "isParticleHa": false
+        },
+        {
+          "text": " ",
+          "isParticleHa": false
+        },
+        {
+          "text": "쿠다사이",
+          "isParticleHa": false
+        }
+      ],
+      "meaningKo": "창문 닫아 주세요",
+      "toneTag": "존댓말",
+      "situationTag": "일상 대화",
+      "nuanceNote": "에어컨 켜거나 추울 때 부탁하는 표현이에요.",
+      "acceptedTranscripts": [
+        "まどをしめてください",
+        "窓を閉めてください"
+      ],
+      "tokens": [
+        {
+          "jp": "まど",
+          "readingKo": "마도",
+          "meaningKo": "창문",
+          "pos": "명사",
+          "particleNote": ""
+        },
+        {
+          "jp": "を",
+          "readingKo": "오",
+          "meaningKo": "~을/를",
+          "pos": "조사",
+          "particleNote": "조사 を는 \"오\"로 발음"
+        },
+        {
+          "jp": "しめて",
+          "readingKo": "시메테",
+          "meaningKo": "닫아",
+          "pos": "표현",
+          "particleNote": ""
+        },
+        {
+          "jp": "ください",
+          "readingKo": "쿠다사이",
+          "meaningKo": "주세요",
+          "pos": "표현",
+          "particleNote": ""
+        }
+      ],
+      "distractorsReading": [
+        "마도 워 시메테 쿠다사이",
+        "마도 오 시메테 쿠타사이",
+        "마도 오 시메데 쿠다사이"
+      ],
+      "distractorsMeaning": [
+        "하나 더 주세요",
+        "따뜻한 물 주세요",
+        "점심 먹었어요?"
+      ],
+      "id": "ext-r-255"
+    },
+    {
+      "level": "advanced",
+      "jp": "でんき を つけて ください",
+      "jpCompact": "でんきをつけてください",
+      "readingKo": "덴키 오 츠케테 쿠다사이",
+      "readingParts": [
+        {
+          "text": "덴키",
+          "isParticleHa": false
+        },
+        {
+          "text": " ",
+          "isParticleHa": false
+        },
+        {
+          "text": "오",
+          "isParticleHa": true,
+          "label": "조사 を→오"
+        },
+        {
+          "text": " ",
+          "isParticleHa": false
+        },
+        {
+          "text": "츠케테",
+          "isParticleHa": false
+        },
+        {
+          "text": " ",
+          "isParticleHa": false
+        },
+        {
+          "text": "쿠다사이",
+          "isParticleHa": false
+        }
+      ],
+      "meaningKo": "불 좀 켜 주세요",
+      "toneTag": "존댓말",
+      "situationTag": "일상 대화",
+      "nuanceNote": "어두운 방에 들어갔을 때 바로 써요.",
+      "acceptedTranscripts": [
+        "でんきをつけてください",
+        "電気をつけてください"
+      ],
+      "tokens": [
+        {
+          "jp": "でんき",
+          "readingKo": "덴키",
+          "meaningKo": "불/전기",
+          "pos": "명사",
+          "particleNote": ""
+        },
+        {
+          "jp": "を",
+          "readingKo": "오",
+          "meaningKo": "~을/를",
+          "pos": "조사",
+          "particleNote": "조사 を는 \"오\"로 발음"
+        },
+        {
+          "jp": "つけて",
+          "readingKo": "츠케테",
+          "meaningKo": "켜/조심해",
+          "pos": "표현",
+          "particleNote": ""
+        },
+        {
+          "jp": "ください",
+          "readingKo": "쿠다사이",
+          "meaningKo": "주세요",
+          "pos": "표현",
+          "particleNote": ""
+        }
+      ],
+      "distractorsReading": [
+        "덴키 워 츠케테 쿠다사이",
+        "덴키 오 츠케테 쿠타사이",
+        "덴키 오 츠케데 쿠다사이"
+      ],
+      "distractorsMeaning": [
+        "맛있는 가게가 있어요",
+        "전부 얼마예요?",
+        "좀 비싸네요"
+      ],
+      "id": "ext-r-256"
+    },
+    {
+      "level": "advanced",
+      "jp": "でんき を けして ください",
+      "jpCompact": "でんきをけしてください",
+      "readingKo": "덴키 오 케시테 쿠다사이",
+      "readingParts": [
+        {
+          "text": "덴키",
+          "isParticleHa": false
+        },
+        {
+          "text": " ",
+          "isParticleHa": false
+        },
+        {
+          "text": "오",
+          "isParticleHa": true,
+          "label": "조사 を→오"
+        },
+        {
+          "text": " ",
+          "isParticleHa": false
+        },
+        {
+          "text": "케시테",
+          "isParticleHa": false
+        },
+        {
+          "text": " ",
+          "isParticleHa": false
+        },
+        {
+          "text": "쿠다사이",
+          "isParticleHa": false
+        }
+      ],
+      "meaningKo": "불 좀 꺼 주세요",
+      "toneTag": "존댓말",
+      "situationTag": "밤 인사",
+      "nuanceNote": "자기 전이나 외출 전에 쓰는 일상 표현이에요.",
+      "acceptedTranscripts": [
+        "でんきをけしてください",
+        "電気を消してください"
+      ],
+      "tokens": [
+        {
+          "jp": "でんき",
+          "readingKo": "덴키",
+          "meaningKo": "불/전기",
+          "pos": "명사",
+          "particleNote": ""
+        },
+        {
+          "jp": "を",
+          "readingKo": "오",
+          "meaningKo": "~을/를",
+          "pos": "조사",
+          "particleNote": "조사 を는 \"오\"로 발음"
+        },
+        {
+          "jp": "けして",
+          "readingKo": "케시테",
+          "meaningKo": "꺼",
+          "pos": "표현",
+          "particleNote": ""
+        },
+        {
+          "jp": "ください",
+          "readingKo": "쿠다사이",
+          "meaningKo": "주세요",
+          "pos": "표현",
+          "particleNote": ""
+        }
+      ],
+      "distractorsReading": [
+        "덴키 워 케시테 쿠다사이",
+        "덴키 오 케시테 쿠타사이",
+        "덴키 오 케시데 쿠다사이"
+      ],
+      "distractorsMeaning": [
+        "큰 사이즈도 있어요?",
+        "이걸로 살게요",
+        "저기요, 역이 어디예요?"
+      ],
+      "id": "ext-r-257"
+    },
+    {
+      "level": "advanced",
+      "jp": "かりても いい です か",
+      "jpCompact": "かりてもいいですか",
+      "readingKo": "카리테모 이이 데스 카",
+      "readingParts": [
+        {
+          "text": "카리테모",
+          "isParticleHa": false
+        },
+        {
+          "text": " ",
+          "isParticleHa": false
+        },
+        {
+          "text": "이이",
+          "isParticleHa": false
+        },
+        {
+          "text": " ",
+          "isParticleHa": false
+        },
+        {
+          "text": "데스",
+          "isParticleHa": false
+        },
+        {
+          "text": " ",
+          "isParticleHa": false
+        },
+        {
+          "text": "카",
+          "isParticleHa": false
+        }
+      ],
+      "meaningKo": "빌려도 될까요?",
+      "toneTag": "존댓말",
+      "situationTag": "일상 대화",
+      "nuanceNote": "정중하게 허락을 구할 때 자연스러운 문장이에요.",
+      "acceptedTranscripts": [
+        "かりてもいいですか",
+        "借りてもいいですか"
+      ],
+      "tokens": [
+        {
+          "jp": "かりても",
+          "readingKo": "카리테모",
+          "meaningKo": "빌려도",
+          "pos": "표현",
+          "particleNote": ""
+        },
+        {
+          "jp": "いい",
+          "readingKo": "이이",
+          "meaningKo": "좋다/괜찮다",
+          "pos": "형용사",
+          "particleNote": ""
+        },
+        {
+          "jp": "です",
+          "readingKo": "데스",
+          "meaningKo": "~입니다/~예요",
+          "pos": "표현",
+          "particleNote": ""
+        },
+        {
+          "jp": "か",
+          "readingKo": "카",
+          "meaningKo": "(의문)",
+          "pos": "조사",
+          "particleNote": ""
+        }
+      ],
+      "distractorsReading": [
+        "카리테모 이이 데즈 카",
+        "가리테모 이이 데스 카",
+        "카리데모 이이 데스 카"
+      ],
+      "distractorsMeaning": [
+        "몇 시까지 영업해요?",
+        "걸어서 얼마나 걸려요?",
+        "지금 역에 있어요"
+      ],
+      "id": "ext-r-258"
+    },
+    {
+      "level": "advanced",
+      "jp": "ここ に おいても いい です か",
+      "jpCompact": "ここにおいてもいいですか",
+      "readingKo": "코코 니 오이테모 이이 데스 카",
+      "readingParts": [
+        {
+          "text": "코코",
+          "isParticleHa": false
+        },
+        {
+          "text": " ",
+          "isParticleHa": false
+        },
+        {
+          "text": "니",
+          "isParticleHa": false
+        },
+        {
+          "text": " ",
+          "isParticleHa": false
+        },
+        {
+          "text": "오이테모",
+          "isParticleHa": false
+        },
+        {
+          "text": " ",
+          "isParticleHa": false
+        },
+        {
+          "text": "이이",
+          "isParticleHa": false
+        },
+        {
+          "text": " ",
+          "isParticleHa": false
+        },
+        {
+          "text": "데스",
+          "isParticleHa": false
+        },
+        {
+          "text": " ",
+          "isParticleHa": false
+        },
+        {
+          "text": "카",
+          "isParticleHa": false
+        }
+      ],
+      "meaningKo": "여기에 둬도 돼요?",
+      "toneTag": "존댓말",
+      "situationTag": "장소/이동",
+      "nuanceNote": "짐이나 우산을 놓기 전에 물어보는 배려 표현이에요.",
+      "acceptedTranscripts": [
+        "ここにおいてもいいですか",
+        "ここに置いてもいいですか"
+      ],
+      "tokens": [
+        {
+          "jp": "ここ",
+          "readingKo": "코코",
+          "meaningKo": "여기",
+          "pos": "명사",
+          "particleNote": ""
+        },
+        {
+          "jp": "に",
+          "readingKo": "니",
+          "meaningKo": "~에/~로",
+          "pos": "조사",
+          "particleNote": ""
+        },
+        {
+          "jp": "おいても",
+          "readingKo": "오이테모",
+          "meaningKo": "둬도",
+          "pos": "표현",
+          "particleNote": ""
+        },
+        {
+          "jp": "いい",
+          "readingKo": "이이",
+          "meaningKo": "좋다/괜찮다",
+          "pos": "형용사",
+          "particleNote": ""
+        },
+        {
+          "jp": "です",
+          "readingKo": "데스",
+          "meaningKo": "~입니다/~예요",
+          "pos": "표현",
+          "particleNote": ""
+        },
+        {
+          "jp": "か",
+          "readingKo": "카",
+          "meaningKo": "(의문)",
+          "pos": "조사",
+          "particleNote": ""
+        }
+      ],
+      "distractorsReading": [
+        "코코 니 오이테모 이이 데즈 카",
+        "코코 니 오이테모 이이 데스 가",
+        "고코 니 오이테모 이이 데스 카"
+      ],
+      "distractorsMeaning": [
+        "역은 바로 저기예요",
+        "지금 출발해서 가고 있어요",
+        "도착하면 연락해 줘"
+      ],
+      "id": "ext-r-259"
+    },
+    {
+      "level": "advanced",
+      "jp": "わすれない で ください",
+      "jpCompact": "わすれないでください",
+      "readingKo": "와스레나이 데 쿠다사이",
+      "readingParts": [
+        {
+          "text": "와스레나이",
+          "isParticleHa": false
+        },
+        {
+          "text": " ",
+          "isParticleHa": false
+        },
+        {
+          "text": "데",
+          "isParticleHa": false
+        },
+        {
+          "text": " ",
+          "isParticleHa": false
+        },
+        {
+          "text": "쿠다사이",
+          "isParticleHa": false
+        }
+      ],
+      "meaningKo": "잊지 마세요",
+      "toneTag": "존댓말",
+      "situationTag": "일상 대화",
+      "nuanceNote": "동사 ない형 + で ください = \"~하지 마세요\"",
+      "acceptedTranscripts": [
+        "わすれないでください",
+        "忘れないでください"
+      ],
+      "tokens": [
+        {
+          "jp": "わすれない",
+          "readingKo": "와스레나이",
+          "meaningKo": "잊지 않는",
+          "pos": "표현",
+          "particleNote": ""
+        },
+        {
+          "jp": "で",
+          "readingKo": "데",
+          "meaningKo": "~에서/~로",
+          "pos": "조사",
+          "particleNote": ""
+        },
+        {
+          "jp": "ください",
+          "readingKo": "쿠다사이",
+          "meaningKo": "주세요",
+          "pos": "표현",
+          "particleNote": ""
+        }
+      ],
+      "distractorsReading": [
+        "와즈레나이 데 쿠다사이",
+        "와스레나이 데 쿠타사이",
+        "와스레나이 테 쿠다사이"
+      ],
+      "distractorsMeaning": [
+        "집까지 바래다줄게요",
+        "무리하지 마!",
+        "이따가 전화할게!"
+      ],
+      "id": "ext-r-260"
+    },
+    {
+      "level": "advanced",
+      "jp": "むり しない で ください",
+      "jpCompact": "むりしないでください",
+      "readingKo": "무리 시나이 데 쿠다사이",
+      "readingParts": [
+        {
+          "text": "무리",
+          "isParticleHa": false
+        },
+        {
+          "text": " ",
+          "isParticleHa": false
+        },
+        {
+          "text": "시나이",
+          "isParticleHa": false
+        },
+        {
+          "text": " ",
+          "isParticleHa": false
+        },
+        {
+          "text": "데",
+          "isParticleHa": false
+        },
+        {
+          "text": " ",
+          "isParticleHa": false
+        },
+        {
+          "text": "쿠다사이",
+          "isParticleHa": false
+        }
+      ],
+      "meaningKo": "무리하지 마세요",
+      "toneTag": "존댓말",
+      "situationTag": "건강/배려",
+      "nuanceNote": "아프거나 바쁜 상대에게 건네는 따뜻한 인사예요.",
+      "acceptedTranscripts": [
+        "むりしないでください",
+        "無理しないでください"
+      ],
+      "tokens": [
+        {
+          "jp": "むり",
+          "readingKo": "무리",
+          "meaningKo": "무리",
+          "pos": "명사",
+          "particleNote": ""
+        },
+        {
+          "jp": "しない",
+          "readingKo": "시나이",
+          "meaningKo": "하지 않는",
+          "pos": "표현",
+          "particleNote": ""
+        },
+        {
+          "jp": "で",
+          "readingKo": "데",
+          "meaningKo": "~에서/~로",
+          "pos": "조사",
+          "particleNote": ""
+        },
+        {
+          "jp": "ください",
+          "readingKo": "쿠다사이",
+          "meaningKo": "주세요",
+          "pos": "표현",
+          "particleNote": ""
+        }
+      ],
+      "distractorsReading": [
+        "무리 시나이 데 쿠타사이",
+        "무리 시나이 테 쿠다사이",
+        "무리 지나이 데 쿠다사이"
+      ],
+      "distractorsMeaning": [
+        "저도 그렇게 생각해요",
+        "정말 대단하시네요",
+        "빨리 집에 가고 싶어요"
+      ],
+      "id": "ext-r-261"
+    },
+    {
+      "level": "advanced",
+      "jp": "あんしん して ください",
+      "jpCompact": "あんしんしてください",
+      "readingKo": "안신 시테 쿠다사이",
+      "readingParts": [
+        {
+          "text": "안신",
+          "isParticleHa": false
+        },
+        {
+          "text": " ",
+          "isParticleHa": false
+        },
+        {
+          "text": "시테",
+          "isParticleHa": false
+        },
+        {
+          "text": " ",
+          "isParticleHa": false
+        },
+        {
+          "text": "쿠다사이",
+          "isParticleHa": false
+        }
+      ],
+      "meaningKo": "안심하세요 / 걱정 마세요",
+      "toneTag": "존댓말",
+      "situationTag": "건강/배려",
+      "nuanceNote": "불안해하는 상대를 달랠 때 믿음직한 말이에요.",
+      "acceptedTranscripts": [
+        "あんしんしてください",
+        "安心してください"
+      ],
+      "tokens": [
+        {
+          "jp": "あんしん",
+          "readingKo": "안신",
+          "meaningKo": "안심",
+          "pos": "명사",
+          "particleNote": ""
+        },
+        {
+          "jp": "して",
+          "readingKo": "시테",
+          "meaningKo": "하고/해",
+          "pos": "표현",
+          "particleNote": ""
+        },
+        {
+          "jp": "ください",
+          "readingKo": "쿠다사이",
+          "meaningKo": "주세요",
+          "pos": "표현",
+          "particleNote": ""
+        }
+      ],
+      "distractorsReading": [
+        "안신 시테 쿠타사이",
+        "안신 시데 쿠다사이",
+        "안신 지테 쿠다사이"
+      ],
+      "distractorsMeaning": [
+        "진짜 재밌다!",
+        "일찍 자고 싶어요",
+        "바다 보고 싶어요"
+      ],
+      "id": "ext-r-262"
+    },
+    {
+      "level": "advanced",
+      "jp": "わかりやすく おしえて ください",
+      "jpCompact": "わかりやすくおしえてください",
+      "readingKo": "와카리야스쿠 오시에테 쿠다사이",
+      "readingParts": [
+        {
+          "text": "와카리야스쿠",
+          "isParticleHa": false
+        },
+        {
+          "text": " ",
+          "isParticleHa": false
+        },
+        {
+          "text": "오시에테",
+          "isParticleHa": false
+        },
+        {
+          "text": " ",
+          "isParticleHa": false
+        },
+        {
+          "text": "쿠다사이",
+          "isParticleHa": false
+        }
+      ],
+      "meaningKo": "알기 쉽게 알려 주세요",
+      "toneTag": "존댓말",
+      "situationTag": "일상 대화",
+      "nuanceNote": "일본어 공부나 업무 설명 들을 때 유용해요.",
+      "acceptedTranscripts": [
+        "わかりやすくおしえてください",
+        "分かりやすく教えてください"
+      ],
+      "tokens": [
+        {
+          "jp": "わかりやすく",
+          "readingKo": "와카리야스쿠",
+          "meaningKo": "이해하기 쉽게",
+          "pos": "표현",
+          "particleNote": ""
+        },
+        {
+          "jp": "おしえて",
+          "readingKo": "오시에테",
+          "meaningKo": "알려줘",
+          "pos": "표현",
+          "particleNote": ""
+        },
+        {
+          "jp": "ください",
+          "readingKo": "쿠다사이",
+          "meaningKo": "주세요",
+          "pos": "표현",
+          "particleNote": ""
+        }
+      ],
+      "distractorsReading": [
+        "와카리야즈쿠 오시에테 쿠다사이",
+        "와카리야스쿠 오시에테 쿠타사이",
+        "와가리야스쿠 오시에테 쿠다사이"
+      ],
+      "distractorsMeaning": [
+        "뭐 먹고 싶어요?",
+        "일본에 살고 싶어요",
+        "배가 아파요"
+      ],
+      "id": "ext-r-263"
+    },
+    {
+      "level": "advanced",
+      "jp": "どこ で おりれば いい です か",
+      "jpCompact": "どこでおりればいいですか",
+      "readingKo": "도코 데 오리레바 이이 데스 카",
+      "readingParts": [
+        {
+          "text": "도코",
+          "isParticleHa": false
+        },
+        {
+          "text": " ",
+          "isParticleHa": false
+        },
+        {
+          "text": "데",
+          "isParticleHa": false
+        },
+        {
+          "text": " ",
+          "isParticleHa": false
+        },
+        {
+          "text": "오리레바",
+          "isParticleHa": false
+        },
+        {
+          "text": " ",
+          "isParticleHa": false
+        },
+        {
+          "text": "이이",
+          "isParticleHa": false
+        },
+        {
+          "text": " ",
+          "isParticleHa": false
+        },
+        {
+          "text": "데스",
+          "isParticleHa": false
+        },
+        {
+          "text": " ",
+          "isParticleHa": false
+        },
+        {
+          "text": "카",
+          "isParticleHa": false
+        }
+      ],
+      "meaningKo": "어디서 내리면 돼요?",
+      "toneTag": "존댓말",
+      "situationTag": "장소/이동",
+      "nuanceNote": "버스나 지하철에서 목적지 찾을 때 필수 질문!",
+      "acceptedTranscripts": [
+        "どこでおりればいいですか",
+        "どこで降りればいいですか"
+      ],
+      "tokens": [
+        {
+          "jp": "どこ",
+          "readingKo": "도코",
+          "meaningKo": "어디",
+          "pos": "명사",
+          "particleNote": ""
+        },
+        {
+          "jp": "で",
+          "readingKo": "데",
+          "meaningKo": "~에서/~로",
+          "pos": "조사",
+          "particleNote": ""
+        },
+        {
+          "jp": "おりれば",
+          "readingKo": "오리레바",
+          "meaningKo": "내리면",
+          "pos": "표현",
+          "particleNote": ""
+        },
+        {
+          "jp": "いい",
+          "readingKo": "이이",
+          "meaningKo": "좋다/괜찮다",
+          "pos": "형용사",
+          "particleNote": ""
+        },
+        {
+          "jp": "です",
+          "readingKo": "데스",
+          "meaningKo": "~입니다/~예요",
+          "pos": "표현",
+          "particleNote": ""
+        },
+        {
+          "jp": "か",
+          "readingKo": "카",
+          "meaningKo": "(의문)",
+          "pos": "조사",
+          "particleNote": ""
+        }
+      ],
+      "distractorsReading": [
+        "도코 데 오리레바 이이 데즈 카",
+        "도코 데 오리레바 이이 데스 가",
+        "도고 데 오리레바 이이 데스 카"
+      ],
+      "distractorsMeaning": [
+        "정말 피곤해요 / 지쳤어요",
+        "언제가 좋으세요?",
+        "이제 시간이 없어요"
+      ],
+      "id": "ext-r-264"
+    },
+    {
+      "level": "advanced",
+      "jp": "ばんごはん なに たべたい です か",
+      "jpCompact": "ばんごはんなにたべたいですか",
+      "readingKo": "반고한 나니 타베타이 데스 카",
+      "readingParts": [
+        {
+          "text": "반고한",
+          "isParticleHa": false
+        },
+        {
+          "text": " ",
+          "isParticleHa": false
+        },
+        {
+          "text": "나니",
+          "isParticleHa": false
+        },
+        {
+          "text": " ",
+          "isParticleHa": false
+        },
+        {
+          "text": "타베타이",
+          "isParticleHa": false
+        },
+        {
+          "text": " ",
+          "isParticleHa": false
+        },
+        {
+          "text": "데스",
+          "isParticleHa": false
+        },
+        {
+          "text": " ",
+          "isParticleHa": false
+        },
+        {
+          "text": "카",
+          "isParticleHa": false
+        }
+      ],
+      "meaningKo": "저녁에 뭐 먹고 싶어요?",
+      "toneTag": "존댓말",
+      "situationTag": "밥 약속",
+      "nuanceNote": "퇴근 전이나 저녁 약속 잡을 때 자주 써요.",
+      "acceptedTranscripts": [
+        "ばんごはんなにたべたいですか",
+        "晩ご飯何食べたいですか"
+      ],
+      "tokens": [
+        {
+          "jp": "ばんごはん",
+          "readingKo": "반고한",
+          "meaningKo": "저녁밥",
+          "pos": "명사",
+          "particleNote": "단어 속 は는 \"하\"로 발음"
+        },
+        {
+          "jp": "なに",
+          "readingKo": "나니",
+          "meaningKo": "뭐/무엇",
+          "pos": "명사",
+          "particleNote": ""
+        },
+        {
+          "jp": "たべたい",
+          "readingKo": "타베타이",
+          "meaningKo": "먹고 싶다",
+          "pos": "표현",
+          "particleNote": ""
+        },
+        {
+          "jp": "です",
+          "readingKo": "데스",
+          "meaningKo": "~입니다/~예요",
+          "pos": "표현",
+          "particleNote": ""
+        },
+        {
+          "jp": "か",
+          "readingKo": "카",
+          "meaningKo": "(의문)",
+          "pos": "조사",
+          "particleNote": ""
+        }
+      ],
+      "distractorsReading": [
+        "반고한 나니 타베타이 데즈 카",
+        "반고한 나니 다베타이 데스 카",
+        "반고한 나니 타베타이 데스 가"
+      ],
+      "distractorsMeaning": [
+        "어제 뭐 했어요?",
+        "잠시만 기다려 주세요",
+        "여기 열어도 돼요?"
+      ],
+      "id": "ext-r-265"
+    },
+    {
+      "level": "advanced",
+      "jp": "いま は なにも したくない です",
+      "jpCompact": "いまはなにもしたくないです",
+      "readingKo": "이마 와 나니모 시타쿠나이 데스",
+      "readingParts": [
+        {
+          "text": "이마",
+          "isParticleHa": false
+        },
+        {
+          "text": " ",
+          "isParticleHa": false
+        },
+        {
+          "text": "와",
+          "isParticleHa": true,
+          "label": "조사 は→와"
+        },
+        {
+          "text": " ",
+          "isParticleHa": false
+        },
+        {
+          "text": "나니모",
+          "isParticleHa": false
+        },
+        {
+          "text": " ",
+          "isParticleHa": false
+        },
+        {
+          "text": "시타쿠나이",
+          "isParticleHa": false
+        },
+        {
+          "text": " ",
+          "isParticleHa": false
+        },
+        {
+          "text": "데스",
+          "isParticleHa": false
+        }
+      ],
+      "meaningKo": "지금은 아무것도 하기 싫어요",
+      "toneTag": "존댓말",
+      "situationTag": "감정/반응",
+      "nuanceNote": "완전 지친 날 솔직하게 쓰는 100% 리얼 표현!",
+      "acceptedTranscripts": [
+        "いまはなにもしたくないです",
+        "今は何もしたくないです"
+      ],
+      "tokens": [
+        {
+          "jp": "いま",
+          "readingKo": "이마",
+          "meaningKo": "지금",
+          "pos": "명사",
+          "particleNote": ""
+        },
+        {
+          "jp": "は",
+          "readingKo": "와",
+          "meaningKo": "~은/는",
+          "pos": "조사",
+          "particleNote": "조사 は는 \"와\"로 발음"
+        },
+        {
+          "jp": "なにも",
+          "readingKo": "나니모",
+          "meaningKo": "아무것도",
+          "pos": "표현",
+          "particleNote": ""
+        },
+        {
+          "jp": "したくない",
+          "readingKo": "시타쿠나이",
+          "meaningKo": "하기 싫어",
+          "pos": "표현",
+          "particleNote": ""
+        },
+        {
+          "jp": "です",
+          "readingKo": "데스",
+          "meaningKo": "~입니다/~예요",
+          "pos": "표현",
+          "particleNote": ""
+        }
+      ],
+      "distractorsReading": [
+        "이마 하 나니모 시타쿠나이 데스",
+        "이마 와 나니모 시타쿠나이 데즈",
+        "이마 와 나니모 시다쿠나이 데스"
+      ],
+      "distractorsMeaning": [
+        "여기에 적어 주세요",
+        "불 좀 켜 주세요",
+        "무리하지 마세요"
+      ],
+      "id": "ext-r-266"
+    },
+    {
+      "level": "advanced",
+      "jp": "そと に でたくない です",
+      "jpCompact": "そとにでたくないです",
+      "readingKo": "소토 니 데타쿠나이 데스",
+      "readingParts": [
+        {
+          "text": "소토",
+          "isParticleHa": false
+        },
+        {
+          "text": " ",
+          "isParticleHa": false
+        },
+        {
+          "text": "니",
+          "isParticleHa": false
+        },
+        {
+          "text": " ",
+          "isParticleHa": false
+        },
+        {
+          "text": "데타쿠나이",
+          "isParticleHa": false
+        },
+        {
+          "text": " ",
+          "isParticleHa": false
+        },
+        {
+          "text": "데스",
+          "isParticleHa": false
+        }
+      ],
+      "meaningKo": "밖에 나가기 싫어요",
+      "toneTag": "존댓말",
+      "situationTag": "감정/반응",
+      "nuanceNote": "날씨 안 좋거나 집에서 푹 쉬고 싶은 날 딱이에요.",
+      "acceptedTranscripts": [
+        "そとにでたくないです",
+        "外に出たくないです"
+      ],
+      "tokens": [
+        {
+          "jp": "そと",
+          "readingKo": "소토",
+          "meaningKo": "밖",
+          "pos": "명사",
+          "particleNote": ""
+        },
+        {
+          "jp": "に",
+          "readingKo": "니",
+          "meaningKo": "~에/~로",
+          "pos": "조사",
+          "particleNote": ""
+        },
+        {
+          "jp": "でたくない",
+          "readingKo": "데타쿠나이",
+          "meaningKo": "나가기 싫어",
+          "pos": "표현",
+          "particleNote": ""
+        },
+        {
+          "jp": "です",
+          "readingKo": "데스",
+          "meaningKo": "~입니다/~예요",
+          "pos": "표현",
+          "particleNote": ""
+        }
+      ],
+      "distractorsReading": [
+        "소토 니 데타쿠나이 데즈",
+        "소토 니 데다쿠나이 데스",
+        "소토 니 테타쿠나이 데스"
+      ],
+      "distractorsMeaning": [
+        "빌려도 될까요?",
+        "알기 쉽게 알려 주세요",
+        "아직 돌아가기 싫어요"
+      ],
+      "id": "ext-r-267"
+    },
+    {
+      "level": "advanced",
+      "jp": "まだ かえりたくない です",
+      "jpCompact": "まだかえりたくないです",
+      "readingKo": "마다 카에리타쿠나이 데스",
+      "readingParts": [
+        {
+          "text": "마다",
+          "isParticleHa": false
+        },
+        {
+          "text": " ",
+          "isParticleHa": false
+        },
+        {
+          "text": "카에리타쿠나이",
+          "isParticleHa": false
+        },
+        {
+          "text": " ",
+          "isParticleHa": false
+        },
+        {
+          "text": "데스",
+          "isParticleHa": false
+        }
+      ],
+      "meaningKo": "아직 돌아가기 싫어요",
+      "toneTag": "존댓말",
+      "situationTag": "감정/반응",
+      "nuanceNote": "여행이나 즐거운 모임이 끝나갈 때 자주 써요.",
+      "acceptedTranscripts": [
+        "まだかえりたくないです",
+        "まだ帰りたくないです"
+      ],
+      "tokens": [
+        {
+          "jp": "まだ",
+          "readingKo": "마다",
+          "meaningKo": "아직",
+          "pos": "표현",
+          "particleNote": ""
+        },
+        {
+          "jp": "かえりたくない",
+          "readingKo": "카에리타쿠나이",
+          "meaningKo": "돌아가기 싫어",
+          "pos": "표현",
+          "particleNote": ""
+        },
+        {
+          "jp": "です",
+          "readingKo": "데스",
+          "meaningKo": "~입니다/~예요",
+          "pos": "표현",
+          "particleNote": ""
+        }
+      ],
+      "distractorsReading": [
+        "마다 카에리타쿠나이 데즈",
+        "마다 카에리다쿠나이 데스",
+        "마다 가에리타쿠나이 데스"
+      ],
+      "distractorsMeaning": [
+        "저녁에 뭐 먹고 싶어요?",
+        "바다 근처에 살고 싶어요",
+        "뜻을 모르겠어요"
+      ],
+      "id": "ext-r-268"
+    },
+    {
+      "level": "advanced",
+      "jp": "ひとり で いたい です",
+      "jpCompact": "ひとりでいたいです",
+      "readingKo": "히토리 데 이타이 데스",
+      "readingParts": [
+        {
+          "text": "히토리",
+          "isParticleHa": false
+        },
+        {
+          "text": " ",
+          "isParticleHa": false
+        },
+        {
+          "text": "데",
+          "isParticleHa": false
+        },
+        {
+          "text": " ",
+          "isParticleHa": false
+        },
+        {
+          "text": "이타이",
+          "isParticleHa": false
+        },
+        {
+          "text": " ",
+          "isParticleHa": false
+        },
+        {
+          "text": "데스",
+          "isParticleHa": false
+        }
+      ],
+      "meaningKo": "혼자 있고 싶어요",
+      "toneTag": "존댓말",
+      "situationTag": "감정/반응",
+      "nuanceNote": "조용히 생각 정리하고 싶을 때 쓰는 표현이에요.",
+      "acceptedTranscripts": [
+        "ひとりでいたいです",
+        "一人でいたいです"
+      ],
+      "tokens": [
+        {
+          "jp": "ひとり",
+          "readingKo": "히토리",
+          "meaningKo": "혼자/한 명",
+          "pos": "명사",
+          "particleNote": ""
+        },
+        {
+          "jp": "で",
+          "readingKo": "데",
+          "meaningKo": "~에서/~로",
+          "pos": "조사",
+          "particleNote": ""
+        },
+        {
+          "jp": "いたい",
+          "readingKo": "이타이",
+          "meaningKo": "있고 싶다/아프다",
+          "pos": "표현",
+          "particleNote": ""
+        },
+        {
+          "jp": "です",
+          "readingKo": "데스",
+          "meaningKo": "~입니다/~예요",
+          "pos": "표현",
+          "particleNote": ""
+        }
+      ],
+      "distractorsReading": [
+        "히토리 데 이타이 데즈",
+        "히토리 데 이다이 데스",
+        "히토리 테 이타이 데스"
+      ],
+      "distractorsMeaning": [
+        "일본어를 배우고 있어요",
+        "다시 한번 여쭤봐도 될까요?",
+        "어디에서 일하세요?"
+      ],
+      "id": "ext-r-269"
+    },
+    {
+      "level": "advanced",
+      "jp": "うみ の ちかく に すみたい です",
+      "jpCompact": "うみのちかくにすみたいです",
+      "readingKo": "우미 노 치카쿠 니 스미타이 데스",
+      "readingParts": [
+        {
+          "text": "우미",
+          "isParticleHa": false
+        },
+        {
+          "text": " ",
+          "isParticleHa": false
+        },
+        {
+          "text": "노",
+          "isParticleHa": false
+        },
+        {
+          "text": " ",
+          "isParticleHa": false
+        },
+        {
+          "text": "치카쿠",
+          "isParticleHa": false
+        },
+        {
+          "text": " ",
+          "isParticleHa": false
+        },
+        {
+          "text": "니",
+          "isParticleHa": false
+        },
+        {
+          "text": " ",
+          "isParticleHa": false
+        },
+        {
+          "text": "스미타이",
+          "isParticleHa": false
+        },
+        {
+          "text": " ",
+          "isParticleHa": false
+        },
+        {
+          "text": "데스",
+          "isParticleHa": false
+        }
+      ],
+      "meaningKo": "바다 근처에 살고 싶어요",
+      "toneTag": "존댓말",
+      "situationTag": "취미/여가",
+      "nuanceNote": "희망형 〜たい를 장소와 묶은 멋진 문장이에요.",
+      "acceptedTranscripts": [
+        "うみのちかくにすみたいです",
+        "海の近くに住みたいです"
+      ],
+      "tokens": [
+        {
+          "jp": "うみ",
+          "readingKo": "우미",
+          "meaningKo": "바다",
+          "pos": "명사",
+          "particleNote": ""
+        },
+        {
+          "jp": "の",
+          "readingKo": "노",
+          "meaningKo": "~의/~거",
+          "pos": "조사",
+          "particleNote": ""
+        },
+        {
+          "jp": "ちかく",
+          "readingKo": "치카쿠",
+          "meaningKo": "근처",
+          "pos": "명사",
+          "particleNote": ""
+        },
+        {
+          "jp": "に",
+          "readingKo": "니",
+          "meaningKo": "~에/~로",
+          "pos": "조사",
+          "particleNote": ""
+        },
+        {
+          "jp": "すみたい",
+          "readingKo": "스미타이",
+          "meaningKo": "살고 싶다",
+          "pos": "표현",
+          "particleNote": ""
+        },
+        {
+          "jp": "です",
+          "readingKo": "데스",
+          "meaningKo": "~입니다/~예요",
+          "pos": "표현",
+          "particleNote": ""
+        }
+      ],
+      "distractorsReading": [
+        "우미 노 치카쿠 니 즈미타이 데스",
+        "우미 노 치카쿠 니 스미다이 데스",
+        "우미 노 치가쿠 니 스미타이 데스"
+      ],
+      "distractorsMeaning": [
+        "일본 음식을 좋아해요",
+        "정말 즐거운 시간이었어요",
+        "오늘 아침엔 일찍 일어났어요"
+      ],
+      "id": "ext-r-270"
+    },
+    {
+      "level": "advanced",
+      "jp": "かんこく から きました",
+      "jpCompact": "かんこくからきました",
+      "readingKo": "칸코쿠 카라 키마시타",
+      "readingParts": [
+        {
+          "text": "칸코쿠",
+          "isParticleHa": false
+        },
+        {
+          "text": " ",
+          "isParticleHa": false
+        },
+        {
+          "text": "카라",
+          "isParticleHa": false
+        },
+        {
+          "text": " ",
+          "isParticleHa": false
+        },
+        {
+          "text": "키마시타",
+          "isParticleHa": false
+        }
+      ],
+      "meaningKo": "한국에서 왔어요",
+      "toneTag": "존댓말",
+      "situationTag": "일상 대화",
+      "nuanceNote": "일본 여행이나 첫 만남 자기소개 1순위 문장!",
+      "acceptedTranscripts": [
+        "かんこくからきました",
+        "韓国から来ました"
+      ],
+      "tokens": [
+        {
+          "jp": "かんこく",
+          "readingKo": "칸코쿠",
+          "meaningKo": "한국",
+          "pos": "명사",
+          "particleNote": ""
+        },
+        {
+          "jp": "から",
+          "readingKo": "카라",
+          "meaningKo": "~부터/~에서",
+          "pos": "조사",
+          "particleNote": ""
+        },
+        {
+          "jp": "きました",
+          "readingKo": "키마시타",
+          "meaningKo": "왔어요",
+          "pos": "표현",
+          "particleNote": ""
+        }
+      ],
+      "distractorsReading": [
+        "칸코쿠 카라 키마시다",
+        "칸코쿠 가라 키마시타",
+        "칸고쿠 카라 키마시타"
+      ],
+      "distractorsMeaning": [
+        "머리가 좀 아파요",
+        "안경을 찾고 있어요",
+        "하늘이 엄청 예쁘네요"
+      ],
+      "id": "ext-r-271"
+    },
+    {
+      "level": "advanced",
+      "jp": "にほんご を まなんで います",
+      "jpCompact": "にほんごをまなんでいます",
+      "readingKo": "니혼고 오 마난데 이마스",
+      "readingParts": [
+        {
+          "text": "니혼고",
+          "isParticleHa": false
+        },
+        {
+          "text": " ",
+          "isParticleHa": false
+        },
+        {
+          "text": "오",
+          "isParticleHa": true,
+          "label": "조사 を→오"
+        },
+        {
+          "text": " ",
+          "isParticleHa": false
+        },
+        {
+          "text": "마난데",
+          "isParticleHa": false
+        },
+        {
+          "text": " ",
+          "isParticleHa": false
+        },
+        {
+          "text": "이마스",
+          "isParticleHa": false
+        }
+      ],
+      "meaningKo": "일본어를 배우고 있어요",
+      "toneTag": "존댓말",
+      "situationTag": "일상 대화",
+      "nuanceNote": "지금도 꾸준히 공부 중이라는 진행형 표현이에요.",
+      "acceptedTranscripts": [
+        "にほんごをまなんでいます",
+        "日本語を学んでいます"
+      ],
+      "tokens": [
+        {
+          "jp": "にほんご",
+          "readingKo": "니혼고",
+          "meaningKo": "일본어",
+          "pos": "명사",
+          "particleNote": ""
+        },
+        {
+          "jp": "を",
+          "readingKo": "오",
+          "meaningKo": "~을/를",
+          "pos": "조사",
+          "particleNote": "조사 を는 \"오\"로 발음"
+        },
+        {
+          "jp": "まなんで",
+          "readingKo": "마난데",
+          "meaningKo": "배우고",
+          "pos": "표현",
+          "particleNote": ""
+        },
+        {
+          "jp": "います",
+          "readingKo": "이마스",
+          "meaningKo": "있습니다/있어요",
+          "pos": "표현",
+          "particleNote": ""
+        }
+      ],
+      "distractorsReading": [
+        "니혼고 워 마난데 이마스",
+        "니혼고 오 마난데 이마즈",
+        "니혼코 오 마난데 이마스"
+      ],
+      "distractorsMeaning": [
+        "재밌는 영화였어요",
+        "밤엔 조금 추워요",
+        "이거 하나 주세요"
+      ],
+      "id": "ext-r-272"
+    },
+    {
+      "level": "advanced",
+      "jp": "まだ すこし だけ はなせます",
+      "jpCompact": "まだすこしだけはなせます",
+      "readingKo": "마다 스코시 다케 하나세마스",
+      "readingParts": [
+        {
+          "text": "마다",
+          "isParticleHa": false
+        },
+        {
+          "text": " ",
+          "isParticleHa": false
+        },
+        {
+          "text": "스코시",
+          "isParticleHa": false
+        },
+        {
+          "text": " ",
+          "isParticleHa": false
+        },
+        {
+          "text": "다케",
+          "isParticleHa": false
+        },
+        {
+          "text": " ",
+          "isParticleHa": false
+        },
+        {
+          "text": "하나세마스",
+          "isParticleHa": false
+        }
+      ],
+      "meaningKo": "아직 조금밖에 못 해요",
+      "toneTag": "존댓말",
+      "situationTag": "일상 대화",
+      "nuanceNote": "일본어 실력을 겸손하게 말할 때 쓰기 좋아요.",
+      "acceptedTranscripts": [
+        "まだすこしだけはなせます",
+        "まだ少しだけ話せます"
+      ],
+      "tokens": [
+        {
+          "jp": "まだ",
+          "readingKo": "마다",
+          "meaningKo": "아직",
+          "pos": "표현",
+          "particleNote": ""
+        },
+        {
+          "jp": "すこし",
+          "readingKo": "스코시",
+          "meaningKo": "조금/잠깐",
+          "pos": "표현",
+          "particleNote": ""
+        },
+        {
+          "jp": "だけ",
+          "readingKo": "다케",
+          "meaningKo": "~만/~뿐",
+          "pos": "조사",
+          "particleNote": ""
+        },
+        {
+          "jp": "はなせます",
+          "readingKo": "하나세마스",
+          "meaningKo": "말할 수 있어요",
+          "pos": "표현",
+          "particleNote": "단어 속 は는 \"하\"로 발음"
+        }
+      ],
+      "distractorsReading": [
+        "마다 즈코시 다케 하나세마스",
+        "마타 스코시 다케 하나세마스",
+        "마다 스고시 다케 하나세마스"
+      ],
+      "distractorsMeaning": [
+        "수고했어!",
+        "먹고 갈게요",
+        "지금 외출해요"
+      ],
+      "id": "ext-r-273"
+    },
+    {
+      "level": "advanced",
+      "jp": "これ は にほんご で どう いいます か",
+      "jpCompact": "これはにほんごでどういいますか",
+      "readingKo": "코레 와 니혼고 데 도우 이이마스 카",
+      "readingParts": [
+        {
+          "text": "코레",
+          "isParticleHa": false
+        },
+        {
+          "text": " ",
+          "isParticleHa": false
+        },
+        {
+          "text": "와",
+          "isParticleHa": true,
+          "label": "조사 は→와"
+        },
+        {
+          "text": " ",
+          "isParticleHa": false
+        },
+        {
+          "text": "니혼고",
+          "isParticleHa": false
+        },
+        {
+          "text": " ",
+          "isParticleHa": false
+        },
+        {
+          "text": "데",
+          "isParticleHa": false
+        },
+        {
+          "text": " ",
+          "isParticleHa": false
+        },
+        {
+          "text": "도우",
+          "isParticleHa": false
+        },
+        {
+          "text": " ",
+          "isParticleHa": false
+        },
+        {
+          "text": "이이마스",
+          "isParticleHa": false
+        },
+        {
+          "text": " ",
+          "isParticleHa": false
+        },
+        {
+          "text": "카",
+          "isParticleHa": false
+        }
+      ],
+      "meaningKo": "이건 일본어로 뭐라고 해요?",
+      "toneTag": "존댓말",
+      "situationTag": "일상 대화",
+      "nuanceNote": "일본어 공부할 때 가장 많이 쓰는 치트키 질문!",
+      "acceptedTranscripts": [
+        "これはにほんごでどういいますか",
+        "これは日本語でどう言いますか"
+      ],
+      "tokens": [
+        {
+          "jp": "これ",
+          "readingKo": "코레",
+          "meaningKo": "이거",
+          "pos": "명사",
+          "particleNote": ""
+        },
+        {
+          "jp": "は",
+          "readingKo": "와",
+          "meaningKo": "~은/는",
+          "pos": "조사",
+          "particleNote": "조사 は는 \"와\"로 발음"
+        },
+        {
+          "jp": "にほんご",
+          "readingKo": "니혼고",
+          "meaningKo": "일본어",
+          "pos": "명사",
+          "particleNote": ""
+        },
+        {
+          "jp": "で",
+          "readingKo": "데",
+          "meaningKo": "~에서/~로",
+          "pos": "조사",
+          "particleNote": ""
+        },
+        {
+          "jp": "どう",
+          "readingKo": "도우",
+          "meaningKo": "어때",
+          "pos": "표현",
+          "particleNote": ""
+        },
+        {
+          "jp": "いいます",
+          "readingKo": "이이마스",
+          "meaningKo": "말해요",
+          "pos": "표현",
+          "particleNote": ""
+        },
+        {
+          "jp": "か",
+          "readingKo": "카",
+          "meaningKo": "(의문)",
+          "pos": "조사",
+          "particleNote": ""
+        }
+      ],
+      "distractorsReading": [
+        "코레 하 니혼고 데 도우 이이마스 카",
+        "코레 와 니혼고 데 도우 이이마즈 카",
+        "코레 와 니혼고 데 도우 이이마스 가"
+      ],
+      "distractorsMeaning": [
+        "다음에서 내릴게요",
+        "지금 갈게!",
+        "거짓말이지? / 설마!"
+      ],
+      "id": "ext-r-274"
+    },
+    {
+      "level": "advanced",
+      "jp": "いみ が わかりません",
+      "jpCompact": "いみがわかりません",
+      "readingKo": "이미 가 와카리마센",
+      "readingParts": [
+        {
+          "text": "이미",
+          "isParticleHa": false
+        },
+        {
+          "text": " ",
+          "isParticleHa": false
+        },
+        {
+          "text": "가",
+          "isParticleHa": false
+        },
+        {
+          "text": " ",
+          "isParticleHa": false
+        },
+        {
+          "text": "와카리마센",
+          "isParticleHa": false
+        }
+      ],
+      "meaningKo": "뜻을 모르겠어요",
+      "toneTag": "존댓말",
+      "situationTag": "일상 대화",
+      "nuanceNote": "모르는 단어가 나왔을 때 솔직하게 묻는 말이에요.",
+      "acceptedTranscripts": [
+        "いみがわかりません",
+        "意味が分かりません"
+      ],
+      "tokens": [
+        {
+          "jp": "いみ",
+          "readingKo": "이미",
+          "meaningKo": "뜻/의미",
+          "pos": "명사",
+          "particleNote": ""
+        },
+        {
+          "jp": "が",
+          "readingKo": "가",
+          "meaningKo": "~이/가",
+          "pos": "조사",
+          "particleNote": ""
+        },
+        {
+          "jp": "わかりません",
+          "readingKo": "와카리마센",
+          "meaningKo": "모르겠어요",
+          "pos": "표현",
+          "particleNote": ""
+        }
+      ],
+      "distractorsReading": [
+        "이미 가 와가리마센",
+        "에미 가 와카리마센",
+        "이미 가 와카리마센 데스"
+      ],
+      "distractorsMeaning": [
+        "나 이제 잘게!",
+        "또 연락할게!",
+        "그립네요"
+      ],
+      "id": "ext-r-275"
+    },
+    {
+      "level": "advanced",
+      "jp": "よく きこえません",
+      "jpCompact": "よくきこえません",
+      "readingKo": "요쿠 키코에마센",
+      "readingParts": [
+        {
+          "text": "요쿠",
+          "isParticleHa": false
+        },
+        {
+          "text": " ",
+          "isParticleHa": false
+        },
+        {
+          "text": "키코에마센",
+          "isParticleHa": false
+        }
+      ],
+      "meaningKo": "잘 안 들려요",
+      "toneTag": "존댓말",
+      "situationTag": "일상 대화",
+      "nuanceNote": "전화 통화나 시끄러운 곳에서 꼭 쓰는 표현이에요.",
+      "acceptedTranscripts": [
+        "よくきこえません",
+        "よく聞こえません"
+      ],
+      "tokens": [
+        {
+          "jp": "よく",
+          "readingKo": "요쿠",
+          "meaningKo": "잘/자주",
+          "pos": "표현",
+          "particleNote": ""
+        },
+        {
+          "jp": "きこえません",
+          "readingKo": "키코에마센",
+          "meaningKo": "잘 안 들려요",
+          "pos": "표현",
+          "particleNote": ""
+        }
+      ],
+      "distractorsReading": [
+        "요쿠 키고에마센",
+        "요쿠 기코에마센",
+        "요구 키코에마센"
+      ],
+      "distractorsMeaning": [
+        "목말라!",
+        "무서워요",
+        "벌써 끝났어요?"
+      ],
+      "id": "ext-r-276"
+    },
+    {
+      "level": "advanced",
+      "jp": "もう いちど きいても いい です か",
+      "jpCompact": "もういちどきいてもいいですか",
+      "readingKo": "모우 이치도 키이테모 이이 데스 카",
+      "readingParts": [
+        {
+          "text": "모우",
+          "isParticleHa": false
+        },
+        {
+          "text": " ",
+          "isParticleHa": false
+        },
+        {
+          "text": "이치도",
+          "isParticleHa": false
+        },
+        {
+          "text": " ",
+          "isParticleHa": false
+        },
+        {
+          "text": "키이테모",
+          "isParticleHa": false
+        },
+        {
+          "text": " ",
+          "isParticleHa": false
+        },
+        {
+          "text": "이이",
+          "isParticleHa": false
+        },
+        {
+          "text": " ",
+          "isParticleHa": false
+        },
+        {
+          "text": "데스",
+          "isParticleHa": false
+        },
+        {
+          "text": " ",
+          "isParticleHa": false
+        },
+        {
+          "text": "카",
+          "isParticleHa": false
+        }
+      ],
+      "meaningKo": "다시 한번 여쭤봐도 될까요?",
+      "toneTag": "존댓말",
+      "situationTag": "일상 대화",
+      "nuanceNote": "못 들었을 때 정중하게 되묻는 표현이에요.",
+      "acceptedTranscripts": [
+        "もういちどきいてもいいですか",
+        "もう一度聞いてもいいですか"
+      ],
+      "tokens": [
+        {
+          "jp": "もう",
+          "readingKo": "모우",
+          "meaningKo": "벌써/이미/이제",
+          "pos": "표현",
+          "particleNote": ""
+        },
+        {
+          "jp": "いちど",
+          "readingKo": "이치도",
+          "meaningKo": "한 번",
+          "pos": "명사",
+          "particleNote": ""
+        },
+        {
+          "jp": "きいても",
+          "readingKo": "키이테모",
+          "meaningKo": "여쭤봐도/물어봐도",
+          "pos": "표현",
+          "particleNote": ""
+        },
+        {
+          "jp": "いい",
+          "readingKo": "이이",
+          "meaningKo": "좋다/괜찮다",
+          "pos": "형용사",
+          "particleNote": ""
+        },
+        {
+          "jp": "です",
+          "readingKo": "데스",
+          "meaningKo": "~입니다/~예요",
+          "pos": "표현",
+          "particleNote": ""
+        },
+        {
+          "jp": "か",
+          "readingKo": "카",
+          "meaningKo": "(의문)",
+          "pos": "조사",
+          "particleNote": ""
+        }
+      ],
+      "distractorsReading": [
+        "모우 이치도 키이테모 이이 데즈 카",
+        "모우 이치도 키이테모 이이 데스 가",
+        "모우 이치도 키이데모 이이 데스 카"
+      ],
+      "distractorsMeaning": [
+        "알려 주세요",
+        "늦어서 죄송해요",
+        "내일 시간 있어요"
+      ],
+      "id": "ext-r-277"
+    },
+    {
+      "level": "advanced",
+      "jp": "にほん は はじめて です",
+      "jpCompact": "にほんははじめてです",
+      "readingKo": "니혼 와 하지메테 데스",
+      "readingParts": [
+        {
+          "text": "니혼",
+          "isParticleHa": false
+        },
+        {
+          "text": " ",
+          "isParticleHa": false
+        },
+        {
+          "text": "와",
+          "isParticleHa": true,
+          "label": "조사 は→와"
+        },
+        {
+          "text": " ",
+          "isParticleHa": false
+        },
+        {
+          "text": "하지메테",
+          "isParticleHa": false
+        },
+        {
+          "text": " ",
+          "isParticleHa": false
+        },
+        {
+          "text": "데스",
+          "isParticleHa": false
+        }
+      ],
+      "meaningKo": "일본은 처음이에요",
+      "toneTag": "존댓말",
+      "situationTag": "장소/이동",
+      "nuanceNote": "첫 여행이나 유학 왔을 때 꼭 쓰는 자기소개예요.",
+      "acceptedTranscripts": [
+        "にほんははじめてです",
+        "日本は初めてです"
+      ],
+      "tokens": [
+        {
+          "jp": "にほん",
+          "readingKo": "니혼",
+          "meaningKo": "일본",
+          "pos": "명사",
+          "particleNote": ""
+        },
+        {
+          "jp": "は",
+          "readingKo": "와",
+          "meaningKo": "~은/는",
+          "pos": "조사",
+          "particleNote": "조사 は는 \"와\"로 발음"
+        },
+        {
+          "jp": "はじめて",
+          "readingKo": "하지메테",
+          "meaningKo": "처음",
+          "pos": "명사",
+          "particleNote": "단어 속 は는 \"하\"로 발음"
+        },
+        {
+          "jp": "です",
+          "readingKo": "데스",
+          "meaningKo": "~입니다/~예요",
+          "pos": "표현",
+          "particleNote": ""
+        }
+      ],
+      "distractorsReading": [
+        "니혼 하 하지메테 데스",
+        "니혼 와 하지메테 데즈",
+        "니혼 와 하지메데 데스"
+      ],
+      "distractorsMeaning": [
+        "많이 추워졌네요",
+        "부탁해!",
+        "매운 건 못 먹어요"
+      ],
+      "id": "ext-r-278"
+    },
+    {
+      "level": "advanced",
+      "jp": "にほん の たべもの が すき です",
+      "jpCompact": "にほんのたべものがすきです",
+      "readingKo": "니혼 노 타베모노 가 스키 데스",
+      "readingParts": [
+        {
+          "text": "니혼",
+          "isParticleHa": false
+        },
+        {
+          "text": " ",
+          "isParticleHa": false
+        },
+        {
+          "text": "노",
+          "isParticleHa": false
+        },
+        {
+          "text": " ",
+          "isParticleHa": false
+        },
+        {
+          "text": "타베모노",
+          "isParticleHa": false
+        },
+        {
+          "text": " ",
+          "isParticleHa": false
+        },
+        {
+          "text": "가",
+          "isParticleHa": false
+        },
+        {
+          "text": " ",
+          "isParticleHa": false
+        },
+        {
+          "text": "스키",
+          "isParticleHa": false
+        },
+        {
+          "text": " ",
+          "isParticleHa": false
+        },
+        {
+          "text": "데스",
+          "isParticleHa": false
+        }
+      ],
+      "meaningKo": "일본 음식을 좋아해요",
+      "toneTag": "존댓말",
+      "situationTag": "식당/주문",
+      "nuanceNote": "취향 얘기하며 대화를 이어가기 좋은 문장이에요.",
+      "acceptedTranscripts": [
+        "にほんのたべものがすきです",
+        "日本の食べ物が好きです"
+      ],
+      "tokens": [
+        {
+          "jp": "にほん",
+          "readingKo": "니혼",
+          "meaningKo": "일본",
+          "pos": "명사",
+          "particleNote": ""
+        },
+        {
+          "jp": "の",
+          "readingKo": "노",
+          "meaningKo": "~의/~거",
+          "pos": "조사",
+          "particleNote": ""
+        },
+        {
+          "jp": "たべもの",
+          "readingKo": "타베모노",
+          "meaningKo": "음식",
+          "pos": "명사",
+          "particleNote": ""
+        },
+        {
+          "jp": "が",
+          "readingKo": "가",
+          "meaningKo": "~이/가",
+          "pos": "조사",
+          "particleNote": ""
+        },
+        {
+          "jp": "すき",
+          "readingKo": "스키",
+          "meaningKo": "좋아함",
+          "pos": "형용사",
+          "particleNote": ""
+        },
+        {
+          "jp": "です",
+          "readingKo": "데스",
+          "meaningKo": "~입니다/~예요",
+          "pos": "표현",
+          "particleNote": ""
+        }
+      ],
+      "distractorsReading": [
+        "니혼 노 타베모노 가 즈키 데스",
+        "니혼 노 다베모노 가 스키 데스",
+        "니혼 노 타베모노 카 스키 데스"
+      ],
+      "distractorsMeaning": [
+        "추천 메뉴가 뭐예요?",
+        "술은 안 마셔요",
+        "여기 맛이 좋아요"
+      ],
+      "id": "ext-r-279"
+    },
+    {
+      "level": "advanced",
+      "jp": "やすみ の ひ は なに を します か",
+      "jpCompact": "やすみのひはなにをしますか",
+      "readingKo": "야스미 노 히 와 나니 오 시마스 카",
+      "readingParts": [
+        {
+          "text": "야스미",
+          "isParticleHa": false
+        },
+        {
+          "text": " ",
+          "isParticleHa": false
+        },
+        {
+          "text": "노",
+          "isParticleHa": false
+        },
+        {
+          "text": " ",
+          "isParticleHa": false
+        },
+        {
+          "text": "히",
+          "isParticleHa": false
+        },
+        {
+          "text": " ",
+          "isParticleHa": false
+        },
+        {
+          "text": "와",
+          "isParticleHa": true,
+          "label": "조사 は→와"
+        },
+        {
+          "text": " ",
+          "isParticleHa": false
+        },
+        {
+          "text": "나니",
+          "isParticleHa": false
+        },
+        {
+          "text": " ",
+          "isParticleHa": false
+        },
+        {
+          "text": "오",
+          "isParticleHa": true,
+          "label": "조사 を→오"
+        },
+        {
+          "text": " ",
+          "isParticleHa": false
+        },
+        {
+          "text": "시마스",
+          "isParticleHa": false
+        },
+        {
+          "text": " ",
+          "isParticleHa": false
+        },
+        {
+          "text": "카",
+          "isParticleHa": false
+        }
+      ],
+      "meaningKo": "쉬는 날엔 뭐 하세요?",
+      "toneTag": "존댓말",
+      "situationTag": "취미/여가",
+      "nuanceNote": "스몰토크로 친해질 때 가장 많이 하는 질문이에요.",
+      "acceptedTranscripts": [
+        "やすみのひはなにをしますか",
+        "休みの日は何をしますか"
+      ],
+      "tokens": [
+        {
+          "jp": "やすみ",
+          "readingKo": "야스미",
+          "meaningKo": "쉬는 날/휴일",
+          "pos": "명사",
+          "particleNote": ""
+        },
+        {
+          "jp": "の",
+          "readingKo": "노",
+          "meaningKo": "~의/~거",
+          "pos": "조사",
+          "particleNote": ""
+        },
+        {
+          "jp": "ひ",
+          "readingKo": "히",
+          "meaningKo": "날",
+          "pos": "명사",
+          "particleNote": ""
+        },
+        {
+          "jp": "は",
+          "readingKo": "와",
+          "meaningKo": "~은/는",
+          "pos": "조사",
+          "particleNote": "조사 は는 \"와\"로 발음"
+        },
+        {
+          "jp": "なに",
+          "readingKo": "나니",
+          "meaningKo": "뭐/무엇",
+          "pos": "명사",
+          "particleNote": ""
+        },
+        {
+          "jp": "を",
+          "readingKo": "오",
+          "meaningKo": "~을/를",
+          "pos": "조사",
+          "particleNote": "조사 を는 \"오\"로 발음"
+        },
+        {
+          "jp": "します",
+          "readingKo": "시마스",
+          "meaningKo": "합니다/할게요",
+          "pos": "표현",
+          "particleNote": ""
+        },
+        {
+          "jp": "か",
+          "readingKo": "카",
+          "meaningKo": "(의문)",
+          "pos": "조사",
+          "particleNote": ""
+        }
+      ],
+      "distractorsReading": [
+        "야스미 노 히 하 나니 오 시마스 카",
+        "야스미 노 히 와 나니 워 시마스 카",
+        "야즈미 노 히 와 나니 오 시마스 카"
+      ],
+      "distractorsMeaning": [
+        "따뜻한 물 주세요",
+        "점심 먹었어요?",
+        "작은 사이즈도 있어요?"
+      ],
+      "id": "ext-r-280"
+    },
+    {
+      "level": "advanced",
+      "jp": "どこ に すんで います か",
+      "jpCompact": "どこにすんでいますか",
+      "readingKo": "도코 니 슨데 이마스 카",
+      "readingParts": [
+        {
+          "text": "도코",
+          "isParticleHa": false
+        },
+        {
+          "text": " ",
+          "isParticleHa": false
+        },
+        {
+          "text": "니",
+          "isParticleHa": false
+        },
+        {
+          "text": " ",
+          "isParticleHa": false
+        },
+        {
+          "text": "슨데",
+          "isParticleHa": false
+        },
+        {
+          "text": " ",
+          "isParticleHa": false
+        },
+        {
+          "text": "이마스",
+          "isParticleHa": false
+        },
+        {
+          "text": " ",
+          "isParticleHa": false
+        },
+        {
+          "text": "카",
+          "isParticleHa": false
+        }
+      ],
+      "meaningKo": "어디에 사세요?",
+      "toneTag": "존댓말",
+      "situationTag": "장소/이동",
+      "nuanceNote": "처음 친해진 사람과 대화할 때 자주 나와요.",
+      "acceptedTranscripts": [
+        "どこにすんでいますか",
+        "どこに住んでいますか"
+      ],
+      "tokens": [
+        {
+          "jp": "どこ",
+          "readingKo": "도코",
+          "meaningKo": "어디",
+          "pos": "명사",
+          "particleNote": ""
+        },
+        {
+          "jp": "に",
+          "readingKo": "니",
+          "meaningKo": "~에/~로",
+          "pos": "조사",
+          "particleNote": ""
+        },
+        {
+          "jp": "すんで",
+          "readingKo": "슨데",
+          "meaningKo": "살고",
+          "pos": "표현",
+          "particleNote": ""
+        },
+        {
+          "jp": "います",
+          "readingKo": "이마스",
+          "meaningKo": "있습니다/있어요",
+          "pos": "표현",
+          "particleNote": ""
+        },
+        {
+          "jp": "か",
+          "readingKo": "카",
+          "meaningKo": "(의문)",
+          "pos": "조사",
+          "particleNote": ""
+        }
+      ],
+      "distractorsReading": [
+        "도코 니 슨데 이마즈 카",
+        "도코 니 슨데 이마스 가",
+        "도고 니 슨데 이마스 카"
+      ],
+      "distractorsMeaning": [
+        "전부 얼마예요?",
+        "좀 비싸네요",
+        "기념품을 사고 싶어요"
+      ],
+      "id": "ext-r-281"
+    },
+    {
+      "level": "advanced",
+      "jp": "どこ で はたらいて います か",
+      "jpCompact": "どこではたらいていますか",
+      "readingKo": "도코 데 하타라이테 이마스 카",
+      "readingParts": [
+        {
+          "text": "도코",
+          "isParticleHa": false
+        },
+        {
+          "text": " ",
+          "isParticleHa": false
+        },
+        {
+          "text": "데",
+          "isParticleHa": false
+        },
+        {
+          "text": " ",
+          "isParticleHa": false
+        },
+        {
+          "text": "하타라이테",
+          "isParticleHa": false
+        },
+        {
+          "text": " ",
+          "isParticleHa": false
+        },
+        {
+          "text": "이마스",
+          "isParticleHa": false
+        },
+        {
+          "text": " ",
+          "isParticleHa": false
+        },
+        {
+          "text": "카",
+          "isParticleHa": false
+        }
+      ],
+      "meaningKo": "어디에서 일하세요?",
+      "toneTag": "존댓말",
+      "situationTag": "일상 대화",
+      "nuanceNote": "직장이나 근무지를 자연스럽게 묻는 표현이에요.",
+      "acceptedTranscripts": [
+        "どこではたらいていますか",
+        "どこで働いていますか"
+      ],
+      "tokens": [
+        {
+          "jp": "どこ",
+          "readingKo": "도코",
+          "meaningKo": "어디",
+          "pos": "명사",
+          "particleNote": ""
+        },
+        {
+          "jp": "で",
+          "readingKo": "데",
+          "meaningKo": "~에서/~로",
+          "pos": "조사",
+          "particleNote": ""
+        },
+        {
+          "jp": "はたらいて",
+          "readingKo": "하타라이테",
+          "meaningKo": "일하고",
+          "pos": "표현",
+          "particleNote": "단어 속 は는 \"하\"로 발음"
+        },
+        {
+          "jp": "います",
+          "readingKo": "이마스",
+          "meaningKo": "있습니다/있어요",
+          "pos": "표현",
+          "particleNote": ""
+        },
+        {
+          "jp": "か",
+          "readingKo": "카",
+          "meaningKo": "(의문)",
+          "pos": "조사",
+          "particleNote": ""
+        }
+      ],
+      "distractorsReading": [
+        "도코 데 하타라이테 이마즈 카",
+        "도코 데 하다라이테 이마스 카",
+        "도코 데 하타라이테 이마스 가"
+      ],
+      "distractorsMeaning": [
+        "이걸로 살게요",
+        "저기요, 역이 어디예요?",
+        "지하철 타요"
+      ],
+      "id": "ext-r-282"
+    },
+    {
+      "level": "advanced",
+      "jp": "また あえる と いい です ね",
+      "jpCompact": "またあえるといいですね",
+      "readingKo": "마타 아에루 토 이이 데스 네",
+      "readingParts": [
+        {
+          "text": "마타",
+          "isParticleHa": false
+        },
+        {
+          "text": " ",
+          "isParticleHa": false
+        },
+        {
+          "text": "아에루",
+          "isParticleHa": false
+        },
+        {
+          "text": " ",
+          "isParticleHa": false
+        },
+        {
+          "text": "토",
+          "isParticleHa": false
+        },
+        {
+          "text": " ",
+          "isParticleHa": false
+        },
+        {
+          "text": "이이",
+          "isParticleHa": false
+        },
+        {
+          "text": " ",
+          "isParticleHa": false
+        },
+        {
+          "text": "데스",
+          "isParticleHa": false
+        },
+        {
+          "text": " ",
+          "isParticleHa": false
+        },
+        {
+          "text": "네",
+          "isParticleHa": false
+        }
+      ],
+      "meaningKo": "또 만날 수 있으면 좋겠네요",
+      "toneTag": "존댓말",
+      "situationTag": "안부",
+      "nuanceNote": "여행 친구나 지인과 헤어질 때 여운 남기는 한마디!",
+      "acceptedTranscripts": [
+        "またあえるといいですね",
+        "また会えるといいですね"
+      ],
+      "tokens": [
+        {
+          "jp": "また",
+          "readingKo": "마타",
+          "meaningKo": "또",
+          "pos": "표현",
+          "particleNote": ""
+        },
+        {
+          "jp": "あえる",
+          "readingKo": "아에루",
+          "meaningKo": "만날 수 있다",
+          "pos": "표현",
+          "particleNote": ""
+        },
+        {
+          "jp": "と",
+          "readingKo": "토",
+          "meaningKo": "~랑/~와",
+          "pos": "조사",
+          "particleNote": ""
+        },
+        {
+          "jp": "いい",
+          "readingKo": "이이",
+          "meaningKo": "좋다/괜찮다",
+          "pos": "형용사",
+          "particleNote": ""
+        },
+        {
+          "jp": "です",
+          "readingKo": "데스",
+          "meaningKo": "~입니다/~예요",
+          "pos": "표현",
+          "particleNote": ""
+        },
+        {
+          "jp": "ね",
+          "readingKo": "네",
+          "meaningKo": "~네/~죠 (공감)",
+          "pos": "조사",
+          "particleNote": ""
+        }
+      ],
+      "distractorsReading": [
+        "마타 아에루 토 이이 데즈 네",
+        "마다 아에루 토 이이 데스 네",
+        "마타 아에루 토 이이 테스 네"
+      ],
+      "distractorsMeaning": [
+        "걸어서 얼마나 걸려요?",
+        "지금 역에 있어요",
+        "지금 뭐 해?"
+      ],
+      "id": "ext-r-283"
+    },
+    {
+      "level": "advanced",
+      "jp": "ほんとう に たのしい じかん でした",
+      "jpCompact": "ほんとうにたのしいじかんでした",
+      "readingKo": "혼토우 니 타노시이 지칸 데시타",
+      "readingParts": [
+        {
+          "text": "혼토우",
+          "isParticleHa": false
+        },
+        {
+          "text": " ",
+          "isParticleHa": false
+        },
+        {
+          "text": "니",
+          "isParticleHa": false
+        },
+        {
+          "text": " ",
+          "isParticleHa": false
+        },
+        {
+          "text": "타노시이",
+          "isParticleHa": false
+        },
+        {
+          "text": " ",
+          "isParticleHa": false
+        },
+        {
+          "text": "지칸",
+          "isParticleHa": false
+        },
+        {
+          "text": " ",
+          "isParticleHa": false
+        },
+        {
+          "text": "데시타",
+          "isParticleHa": false
+        }
+      ],
+      "meaningKo": "정말 즐거운 시간이었어요",
+      "toneTag": "존댓말",
+      "situationTag": "감정/반응",
+      "nuanceNote": "모임이나 여행 마치고 감사 인사할 때 딱이에요.",
+      "acceptedTranscripts": [
+        "ほんとうにたのしいじかんでした",
+        "本当に楽しい時間でした"
+      ],
+      "tokens": [
+        {
+          "jp": "ほんとう",
+          "readingKo": "혼토우",
+          "meaningKo": "정말",
+          "pos": "표현",
+          "particleNote": ""
+        },
+        {
+          "jp": "に",
+          "readingKo": "니",
+          "meaningKo": "~에/~로",
+          "pos": "조사",
+          "particleNote": ""
+        },
+        {
+          "jp": "たのしい",
+          "readingKo": "타노시이",
+          "meaningKo": "즐겁다",
+          "pos": "형용사",
+          "particleNote": ""
+        },
+        {
+          "jp": "じかん",
+          "readingKo": "지칸",
+          "meaningKo": "시간",
+          "pos": "명사",
+          "particleNote": ""
+        },
+        {
+          "jp": "でした",
+          "readingKo": "데시타",
+          "meaningKo": "~였어요",
+          "pos": "표현",
+          "particleNote": ""
+        }
+      ],
+      "distractorsReading": [
+        "혼토우 니 다노시이 지칸 데시타",
+        "혼토우 니 타노시이 지칸 테시타",
+        "혼토우 니 타노지이 지칸 데시타"
+      ],
+      "distractorsMeaning": [
+        "지금 출발해서 가고 있어요",
+        "도착하면 연락해 줘",
+        "아하, 알겠어요"
+      ],
+      "id": "ext-r-284"
+    },
+    {
+      "level": "advanced",
+      "jp": "もう げんき に なりました",
+      "jpCompact": "もうげんきになりました",
+      "readingKo": "모우 겐키 니 나리마시타",
+      "readingParts": [
+        {
+          "text": "모우",
+          "isParticleHa": false
+        },
+        {
+          "text": " ",
+          "isParticleHa": false
+        },
+        {
+          "text": "겐키",
+          "isParticleHa": false
+        },
+        {
+          "text": " ",
+          "isParticleHa": false
+        },
+        {
+          "text": "니",
+          "isParticleHa": false
+        },
+        {
+          "text": " ",
+          "isParticleHa": false
+        },
+        {
+          "text": "나리마시타",
+          "isParticleHa": false
+        }
+      ],
+      "meaningKo": "이제 다 나았어요 / 괜찮아졌어요",
+      "toneTag": "존댓말",
+      "situationTag": "건강/배려",
+      "nuanceNote": "아팠던 뒤 회복했다고 안부 전할 때 써요.",
+      "acceptedTranscripts": [
+        "もうげんきになりました",
+        "もう元気になりました"
+      ],
+      "tokens": [
+        {
+          "jp": "もう",
+          "readingKo": "모우",
+          "meaningKo": "벌써/이미/이제",
+          "pos": "표현",
+          "particleNote": ""
+        },
+        {
+          "jp": "げんき",
+          "readingKo": "겐키",
+          "meaningKo": "건강/활기",
+          "pos": "명사",
+          "particleNote": ""
+        },
+        {
+          "jp": "に",
+          "readingKo": "니",
+          "meaningKo": "~에/~로",
+          "pos": "조사",
+          "particleNote": ""
+        },
+        {
+          "jp": "なりました",
+          "readingKo": "나리마시타",
+          "meaningKo": "됐어요",
+          "pos": "표현",
+          "particleNote": ""
+        }
+      ],
+      "distractorsReading": [
+        "모우 겐키 니 나리마시다",
+        "모우 겐키 니 나리마지타",
+        "모우 겐기 니 나리마시타"
+      ],
+      "distractorsMeaning": [
+        "무리하지 마!",
+        "이따가 전화할게!",
+        "일본에 가고 싶어요"
+      ],
+      "id": "ext-r-285"
+    },
+    {
+      "level": "advanced",
+      "jp": "あたま が すこし いたい です",
+      "jpCompact": "あたまがすこしいたいです",
+      "readingKo": "아타마 가 스코시 이타이 데스",
+      "readingParts": [
+        {
+          "text": "아타마",
+          "isParticleHa": false
+        },
+        {
+          "text": " ",
+          "isParticleHa": false
+        },
+        {
+          "text": "가",
+          "isParticleHa": false
+        },
+        {
+          "text": " ",
+          "isParticleHa": false
+        },
+        {
+          "text": "스코시",
+          "isParticleHa": false
+        },
+        {
+          "text": " ",
+          "isParticleHa": false
+        },
+        {
+          "text": "이타이",
+          "isParticleHa": false
+        },
+        {
+          "text": " ",
+          "isParticleHa": false
+        },
+        {
+          "text": "데스",
+          "isParticleHa": false
+        }
+      ],
+      "meaningKo": "머리가 좀 아파요",
+      "toneTag": "존댓말",
+      "situationTag": "건강/배려",
+      "nuanceNote": "컨디션 안 좋을 때 가볍게 알리는 말이에요.",
+      "acceptedTranscripts": [
+        "あたまがすこしいたいです",
+        "頭が少し痛いです"
+      ],
+      "tokens": [
+        {
+          "jp": "あたま",
+          "readingKo": "아타마",
+          "meaningKo": "머리",
+          "pos": "명사",
+          "particleNote": ""
+        },
+        {
+          "jp": "が",
+          "readingKo": "가",
+          "meaningKo": "~이/가",
+          "pos": "조사",
+          "particleNote": ""
+        },
+        {
+          "jp": "すこし",
+          "readingKo": "스코시",
+          "meaningKo": "조금/잠깐",
+          "pos": "표현",
+          "particleNote": ""
+        },
+        {
+          "jp": "いたい",
+          "readingKo": "이타이",
+          "meaningKo": "있고 싶다/아프다",
+          "pos": "표현",
+          "particleNote": ""
+        },
+        {
+          "jp": "です",
+          "readingKo": "데스",
+          "meaningKo": "~입니다/~예요",
+          "pos": "표현",
+          "particleNote": ""
+        }
+      ],
+      "distractorsReading": [
+        "아타마 가 즈코시 이타이 데스",
+        "아다마 가 스코시 이타이 데스",
+        "아타마 카 스코시 이타이 데스"
+      ],
+      "distractorsMeaning": [
+        "정말 대단하시네요",
+        "빨리 집에 가고 싶어요",
+        "어디 가고 싶어요?"
+      ],
+      "id": "ext-r-286"
+    },
+    {
+      "level": "advanced",
+      "jp": "つぎ の やすみ に あいます",
+      "jpCompact": "つぎのやすみにあいます",
+      "readingKo": "츠기 노 야스미 니 아이마스",
+      "readingParts": [
+        {
+          "text": "츠기",
+          "isParticleHa": false
+        },
+        {
+          "text": " ",
+          "isParticleHa": false
+        },
+        {
+          "text": "노",
+          "isParticleHa": false
+        },
+        {
+          "text": " ",
+          "isParticleHa": false
+        },
+        {
+          "text": "야스미",
+          "isParticleHa": false
+        },
+        {
+          "text": " ",
+          "isParticleHa": false
+        },
+        {
+          "text": "니",
+          "isParticleHa": false
+        },
+        {
+          "text": " ",
+          "isParticleHa": false
+        },
+        {
+          "text": "아이마스",
+          "isParticleHa": false
+        }
+      ],
+      "meaningKo": "다음 휴일에 만나요",
+      "toneTag": "존댓말",
+      "situationTag": "밥 약속",
+      "nuanceNote": "일정 잡고 마무리할 때 자주 써요.",
+      "acceptedTranscripts": [
+        "つぎのやすみにあいます",
+        "次の休みに会います"
+      ],
+      "tokens": [
+        {
+          "jp": "つぎ",
+          "readingKo": "츠기",
+          "meaningKo": "다음",
+          "pos": "명사",
+          "particleNote": ""
+        },
+        {
+          "jp": "の",
+          "readingKo": "노",
+          "meaningKo": "~의/~거",
+          "pos": "조사",
+          "particleNote": ""
+        },
+        {
+          "jp": "やすみ",
+          "readingKo": "야스미",
+          "meaningKo": "쉬는 날/휴일",
+          "pos": "명사",
+          "particleNote": ""
+        },
+        {
+          "jp": "に",
+          "readingKo": "니",
+          "meaningKo": "~에/~로",
+          "pos": "조사",
+          "particleNote": ""
+        },
+        {
+          "jp": "あいます",
+          "readingKo": "아이마스",
+          "meaningKo": "만나요",
+          "pos": "표현",
+          "particleNote": ""
+        }
+      ],
+      "distractorsReading": [
+        "츠기 노 야즈미 니 아이마스",
+        "츠키 노 야스미 니 아이마스",
+        "츠기 노 야스미 니 아에마스"
+      ],
+      "distractorsMeaning": [
+        "일찍 자고 싶어요",
+        "바다 보고 싶어요",
+        "감기에 걸렸어요"
+      ],
+      "id": "ext-r-287"
+    },
+    {
+      "level": "advanced",
+      "jp": "きのう は おそく ねました",
+      "jpCompact": "きのうはおそくねました",
+      "readingKo": "키노우 와 오소쿠 네마시타",
+      "readingParts": [
+        {
+          "text": "키노우",
+          "isParticleHa": false
+        },
+        {
+          "text": " ",
+          "isParticleHa": false
+        },
+        {
+          "text": "와",
+          "isParticleHa": true,
+          "label": "조사 は→와"
+        },
+        {
+          "text": " ",
+          "isParticleHa": false
+        },
+        {
+          "text": "오소쿠",
+          "isParticleHa": false
+        },
+        {
+          "text": " ",
+          "isParticleHa": false
+        },
+        {
+          "text": "네마시타",
+          "isParticleHa": false
+        }
+      ],
+      "meaningKo": "어제는 늦게 잤어요",
+      "toneTag": "존댓말",
+      "situationTag": "밤 인사",
+      "nuanceNote": "아침에 피곤한 이유 말할 때 딱 맞아요.",
+      "acceptedTranscripts": [
+        "きのうはおそくねました",
+        "昨日は遅く寝ました"
+      ],
+      "tokens": [
+        {
+          "jp": "きのう",
+          "readingKo": "키노우",
+          "meaningKo": "어제",
+          "pos": "명사",
+          "particleNote": ""
+        },
+        {
+          "jp": "は",
+          "readingKo": "와",
+          "meaningKo": "~은/는",
+          "pos": "조사",
+          "particleNote": "조사 は는 \"와\"로 발음"
+        },
+        {
+          "jp": "おそく",
+          "readingKo": "오소쿠",
+          "meaningKo": "늦게",
+          "pos": "형용사",
+          "particleNote": ""
+        },
+        {
+          "jp": "ねました",
+          "readingKo": "네마시타",
+          "meaningKo": "잤어요",
+          "pos": "표현",
+          "particleNote": ""
+        }
+      ],
+      "distractorsReading": [
+        "키노우 하 오소쿠 네마시타",
+        "키노우 와 오소쿠 네마시다",
+        "키노우 와 오소쿠 네마지타"
+      ],
+      "distractorsMeaning": [
+        "일본에 살고 싶어요",
+        "배가 아파요",
+        "내일 뭐 해요?"
+      ],
+      "id": "ext-r-288"
+    },
+    {
+      "level": "advanced",
+      "jp": "けさ は はやく おきました",
+      "jpCompact": "けさははやくおきました",
+      "readingKo": "케사 와 하야쿠 오키마시타",
+      "readingParts": [
+        {
+          "text": "케사",
+          "isParticleHa": false
+        },
+        {
+          "text": " ",
+          "isParticleHa": false
+        },
+        {
+          "text": "와",
+          "isParticleHa": true,
+          "label": "조사 は→와"
+        },
+        {
+          "text": " ",
+          "isParticleHa": false
+        },
+        {
+          "text": "하야쿠",
+          "isParticleHa": false
+        },
+        {
+          "text": " ",
+          "isParticleHa": false
+        },
+        {
+          "text": "오키마시타",
+          "isParticleHa": false
+        }
+      ],
+      "meaningKo": "오늘 아침엔 일찍 일어났어요",
+      "toneTag": "존댓말",
+      "situationTag": "안부",
+      "nuanceNote": "けさ(오늘 아침)는 일상에서 정말 많이 쓰는 단어예요.",
+      "acceptedTranscripts": [
+        "けさははやくおきました",
+        "今朝は早く起きました"
+      ],
+      "tokens": [
+        {
+          "jp": "けさ",
+          "readingKo": "케사",
+          "meaningKo": "오늘 아침",
+          "pos": "명사",
+          "particleNote": ""
+        },
+        {
+          "jp": "は",
+          "readingKo": "와",
+          "meaningKo": "~은/는",
+          "pos": "조사",
+          "particleNote": "조사 は는 \"와\"로 발음"
+        },
+        {
+          "jp": "はやく",
+          "readingKo": "하야쿠",
+          "meaningKo": "빨리/일찍",
+          "pos": "표현",
+          "particleNote": "단어 속 は는 \"하\"로 발음"
+        },
+        {
+          "jp": "おきました",
+          "readingKo": "오키마시타",
+          "meaningKo": "일어났어요",
+          "pos": "표현",
+          "particleNote": ""
+        }
+      ],
+      "distractorsReading": [
+        "케사 하 하야쿠 오키마시타",
+        "케사 와 하야쿠 오키마시다",
+        "케사 와 하야쿠 오키마지타"
+      ],
+      "distractorsMeaning": [
+        "언제가 좋으세요?",
+        "이제 시간이 없어요",
+        "여기 좀 봐주세요"
+      ],
+      "id": "ext-r-289"
+    },
+    {
+      "level": "advanced",
+      "jp": "でんわ に でません",
+      "jpCompact": "でんわにでません",
+      "readingKo": "덴와 니 데마센",
+      "readingParts": [
+        {
+          "text": "덴와",
+          "isParticleHa": false
+        },
+        {
+          "text": " ",
+          "isParticleHa": false
+        },
+        {
+          "text": "니",
+          "isParticleHa": false
+        },
+        {
+          "text": " ",
+          "isParticleHa": false
+        },
+        {
+          "text": "데마센",
+          "isParticleHa": false
+        }
+      ],
+      "meaningKo": "전화를 안 받아요",
+      "toneTag": "존댓말",
+      "situationTag": "일상 대화",
+      "nuanceNote": "전화 받다는 일본어로 \"でんわ に でる\"라고 해요.",
+      "acceptedTranscripts": [
+        "でんわにでません",
+        "電話に出ません"
+      ],
+      "tokens": [
+        {
+          "jp": "でんわ",
+          "readingKo": "덴와",
+          "meaningKo": "전화",
+          "pos": "명사",
+          "particleNote": ""
+        },
+        {
+          "jp": "に",
+          "readingKo": "니",
+          "meaningKo": "~에/~로",
+          "pos": "조사",
+          "particleNote": ""
+        },
+        {
+          "jp": "でません",
+          "readingKo": "데마센",
+          "meaningKo": "안 받아요",
+          "pos": "표현",
+          "particleNote": ""
+        }
+      ],
+      "distractorsReading": [
+        "덴와 니 테마센",
+        "덴와 니 데마센 데스",
+        "덴와니데마센"
+      ],
+      "distractorsMeaning": [
+        "잠시만 기다려 주세요",
+        "여기 열어도 돼요?",
+        "여기에 둬도 돼요?"
+      ],
+      "id": "ext-r-290"
+    },
+    {
+      "level": "advanced",
+      "jp": "めがね を さがして います",
+      "jpCompact": "めがねをさがしています",
+      "readingKo": "메가네 오 사가시테 이마스",
+      "readingParts": [
+        {
+          "text": "메가네",
+          "isParticleHa": false
+        },
+        {
+          "text": " ",
+          "isParticleHa": false
+        },
+        {
+          "text": "오",
+          "isParticleHa": true,
+          "label": "조사 を→오"
+        },
+        {
+          "text": " ",
+          "isParticleHa": false
+        },
+        {
+          "text": "사가시테",
+          "isParticleHa": false
+        },
+        {
+          "text": " ",
+          "isParticleHa": false
+        },
+        {
+          "text": "이마스",
+          "isParticleHa": false
+        }
+      ],
+      "meaningKo": "안경을 찾고 있어요",
+      "toneTag": "존댓말",
+      "situationTag": "일상 대화",
+      "nuanceNote": "물건 잃어버렸을 때 〜を さがして います 패턴!",
+      "acceptedTranscripts": [
+        "めがねをさがしています",
+        "眼鏡を探しています"
+      ],
+      "tokens": [
+        {
+          "jp": "めがね",
+          "readingKo": "메가네",
+          "meaningKo": "안경",
+          "pos": "명사",
+          "particleNote": ""
+        },
+        {
+          "jp": "を",
+          "readingKo": "오",
+          "meaningKo": "~을/를",
+          "pos": "조사",
+          "particleNote": "조사 を는 \"오\"로 발음"
+        },
+        {
+          "jp": "さがして",
+          "readingKo": "사가시테",
+          "meaningKo": "찾고",
+          "pos": "표현",
+          "particleNote": ""
+        },
+        {
+          "jp": "います",
+          "readingKo": "이마스",
+          "meaningKo": "있습니다/있어요",
+          "pos": "표현",
+          "particleNote": ""
+        }
+      ],
+      "distractorsReading": [
+        "메가네 워 사가시테 이마스",
+        "메가네 오 사가시테 이마즈",
+        "메카네 오 사가시테 이마스"
+      ],
+      "distractorsMeaning": [
+        "불 좀 켜 주세요",
+        "무리하지 마세요",
+        "지금은 아무것도 하기 싫어요"
+      ],
+      "id": "ext-r-291"
+    },
+    {
+      "level": "advanced",
+      "jp": "かぎ を なくしました",
+      "jpCompact": "かぎをなくしました",
+      "readingKo": "카기 오 나쿠시마시타",
+      "readingParts": [
+        {
+          "text": "카기",
+          "isParticleHa": false
+        },
+        {
+          "text": " ",
+          "isParticleHa": false
+        },
+        {
+          "text": "오",
+          "isParticleHa": true,
+          "label": "조사 を→오"
+        },
+        {
+          "text": " ",
+          "isParticleHa": false
+        },
+        {
+          "text": "나쿠시마시타",
+          "isParticleHa": false
+        }
+      ],
+      "meaningKo": "열쇠를 잃어버렸어요",
+      "toneTag": "존댓말",
+      "situationTag": "일상 대화",
+      "nuanceNote": "なくす(잃어버리다)의 과거형으로 자주 써요.",
+      "acceptedTranscripts": [
+        "かぎをなくしました",
+        "鍵をなくしました"
+      ],
+      "tokens": [
+        {
+          "jp": "かぎ",
+          "readingKo": "카기",
+          "meaningKo": "열쇠",
+          "pos": "명사",
+          "particleNote": ""
+        },
+        {
+          "jp": "を",
+          "readingKo": "오",
+          "meaningKo": "~을/를",
+          "pos": "조사",
+          "particleNote": "조사 を는 \"오\"로 발음"
+        },
+        {
+          "jp": "なくしました",
+          "readingKo": "나쿠시마시타",
+          "meaningKo": "잃어버렸어요",
+          "pos": "표현",
+          "particleNote": ""
+        }
+      ],
+      "distractorsReading": [
+        "카기 워 나쿠시마시타",
+        "카기 오 나쿠시마시다",
+        "가기 오 나쿠시마시타"
+      ],
+      "distractorsMeaning": [
+        "알기 쉽게 알려 주세요",
+        "아직 돌아가기 싫어요",
+        "아직 조금밖에 못 해요"
+      ],
+      "id": "ext-r-292"
+    },
+    {
+      "level": "advanced",
+      "jp": "おもしろい えいが でした",
+      "jpCompact": "おもしろいえいがでした",
+      "readingKo": "오모시로이 에이가 데시타",
+      "readingParts": [
+        {
+          "text": "오모시로이",
+          "isParticleHa": false
+        },
+        {
+          "text": " ",
+          "isParticleHa": false
+        },
+        {
+          "text": "에이가",
+          "isParticleHa": false
+        },
+        {
+          "text": " ",
+          "isParticleHa": false
+        },
+        {
+          "text": "데시타",
+          "isParticleHa": false
+        }
+      ],
+      "meaningKo": "재밌는 영화였어요",
+      "toneTag": "존댓말",
+      "situationTag": "취미/여가",
+      "nuanceNote": "영화 보고 나와서 소감 나눌 때 쓰는 말이에요.",
+      "acceptedTranscripts": [
+        "おもしろいえいがでした",
+        "面白い映画でした"
+      ],
+      "tokens": [
+        {
+          "jp": "おもしろい",
+          "readingKo": "오모시로이",
+          "meaningKo": "재미있다",
+          "pos": "형용사",
+          "particleNote": ""
+        },
+        {
+          "jp": "えいが",
+          "readingKo": "에이가",
+          "meaningKo": "영화",
+          "pos": "명사",
+          "particleNote": ""
+        },
+        {
+          "jp": "でした",
+          "readingKo": "데시타",
+          "meaningKo": "~였어요",
+          "pos": "표현",
+          "particleNote": ""
+        }
+      ],
+      "distractorsReading": [
+        "오모시로이 에이가 데시다",
+        "오모시로이 에이카 데시타",
+        "오모시로이 에이가 테시타"
+      ],
+      "distractorsMeaning": [
+        "바다 근처에 살고 싶어요",
+        "뜻을 모르겠어요",
+        "쉬는 날엔 뭐 하세요?"
+      ],
+      "id": "ext-r-293"
+    },
+    {
+      "level": "advanced",
+      "jp": "うた を きく の が すき です",
+      "jpCompact": "うたをきくのがすきです",
+      "readingKo": "우타 오 키쿠 노 가 스키 데스",
+      "readingParts": [
+        {
+          "text": "우타",
+          "isParticleHa": false
+        },
+        {
+          "text": " ",
+          "isParticleHa": false
+        },
+        {
+          "text": "오",
+          "isParticleHa": true,
+          "label": "조사 を→오"
+        },
+        {
+          "text": " ",
+          "isParticleHa": false
+        },
+        {
+          "text": "키쿠",
+          "isParticleHa": false
+        },
+        {
+          "text": " ",
+          "isParticleHa": false
+        },
+        {
+          "text": "노",
+          "isParticleHa": false
+        },
+        {
+          "text": " ",
+          "isParticleHa": false
+        },
+        {
+          "text": "가",
+          "isParticleHa": false
+        },
+        {
+          "text": " ",
+          "isParticleHa": false
+        },
+        {
+          "text": "스키",
+          "isParticleHa": false
+        },
+        {
+          "text": " ",
+          "isParticleHa": false
+        },
+        {
+          "text": "데스",
+          "isParticleHa": false
+        }
+      ],
+      "meaningKo": "노래 듣는 걸 좋아해요",
+      "toneTag": "존댓말",
+      "situationTag": "취미/여가",
+      "nuanceNote": "취미 소개할 때 〜の が すき です 만능 공식!",
+      "acceptedTranscripts": [
+        "うたをきくのがすきです",
+        "歌を聴くのが好きです"
+      ],
+      "tokens": [
+        {
+          "jp": "うた",
+          "readingKo": "우타",
+          "meaningKo": "노래",
+          "pos": "명사",
+          "particleNote": ""
+        },
+        {
+          "jp": "を",
+          "readingKo": "오",
+          "meaningKo": "~을/를",
+          "pos": "조사",
+          "particleNote": "조사 を는 \"오\"로 발음"
+        },
+        {
+          "jp": "きく",
+          "readingKo": "키쿠",
+          "meaningKo": "듣다",
+          "pos": "표현",
+          "particleNote": ""
+        },
+        {
+          "jp": "の",
+          "readingKo": "노",
+          "meaningKo": "~의/~거",
+          "pos": "조사",
+          "particleNote": ""
+        },
+        {
+          "jp": "が",
+          "readingKo": "가",
+          "meaningKo": "~이/가",
+          "pos": "조사",
+          "particleNote": ""
+        },
+        {
+          "jp": "すき",
+          "readingKo": "스키",
+          "meaningKo": "좋아함",
+          "pos": "형용사",
+          "particleNote": ""
+        },
+        {
+          "jp": "です",
+          "readingKo": "데스",
+          "meaningKo": "~입니다/~예요",
+          "pos": "표현",
+          "particleNote": ""
+        }
+      ],
+      "distractorsReading": [
+        "우타 워 키쿠 노 가 스키 데스",
+        "우타 오 키쿠 노 가 즈키 데스",
+        "우다 오 키쿠 노 가 스키 데스"
+      ],
+      "distractorsMeaning": [
+        "다시 한번 여쭤봐도 될까요?",
+        "어디에서 일하세요?",
+        "다음 휴일에 만나요"
+      ],
+      "id": "ext-r-294"
+    },
+    {
+      "level": "advanced",
+      "jp": "ごはん を つくる の が すき です",
+      "jpCompact": "ごはんをつくるのがすきです",
+      "readingKo": "고한 오 츠쿠루 노 가 스키 데스",
+      "readingParts": [
+        {
+          "text": "고한",
+          "isParticleHa": false
+        },
+        {
+          "text": " ",
+          "isParticleHa": false
+        },
+        {
+          "text": "오",
+          "isParticleHa": true,
+          "label": "조사 を→오"
+        },
+        {
+          "text": " ",
+          "isParticleHa": false
+        },
+        {
+          "text": "츠쿠루",
+          "isParticleHa": false
+        },
+        {
+          "text": " ",
+          "isParticleHa": false
+        },
+        {
+          "text": "노",
+          "isParticleHa": false
+        },
+        {
+          "text": " ",
+          "isParticleHa": false
+        },
+        {
+          "text": "가",
+          "isParticleHa": false
+        },
+        {
+          "text": " ",
+          "isParticleHa": false
+        },
+        {
+          "text": "스키",
+          "isParticleHa": false
+        },
+        {
+          "text": " ",
+          "isParticleHa": false
+        },
+        {
+          "text": "데스",
+          "isParticleHa": false
+        }
+      ],
+      "meaningKo": "요리하는 걸 좋아해요",
+      "toneTag": "존댓말",
+      "situationTag": "취미/여가",
+      "nuanceNote": "자신의 취미를 자연스럽게 말하는 표현이에요.",
+      "acceptedTranscripts": [
+        "ごはんをつくるのがすきです",
+        "ご飯を作るのが好きです"
+      ],
+      "tokens": [
+        {
+          "jp": "ごはん",
+          "readingKo": "고한",
+          "meaningKo": "밥/식사",
+          "pos": "명사",
+          "particleNote": "단어 속 は는 \"하\"로 발음"
+        },
+        {
+          "jp": "を",
+          "readingKo": "오",
+          "meaningKo": "~을/를",
+          "pos": "조사",
+          "particleNote": "조사 を는 \"오\"로 발음"
+        },
+        {
+          "jp": "つくる",
+          "readingKo": "츠쿠루",
+          "meaningKo": "만들다",
+          "pos": "표현",
+          "particleNote": ""
+        },
+        {
+          "jp": "の",
+          "readingKo": "노",
+          "meaningKo": "~의/~거",
+          "pos": "조사",
+          "particleNote": ""
+        },
+        {
+          "jp": "が",
+          "readingKo": "가",
+          "meaningKo": "~이/가",
+          "pos": "조사",
+          "particleNote": ""
+        },
+        {
+          "jp": "すき",
+          "readingKo": "스키",
+          "meaningKo": "좋아함",
+          "pos": "형용사",
+          "particleNote": ""
+        },
+        {
+          "jp": "です",
+          "readingKo": "데스",
+          "meaningKo": "~입니다/~예요",
+          "pos": "표현",
+          "particleNote": ""
+        }
+      ],
+      "distractorsReading": [
+        "고한 워 츠쿠루 노 가 스키 데스",
+        "고한 오 츠쿠루 노 가 즈키 데스",
+        "고한 오 츠쿠루 노 카 스키 데스"
+      ],
+      "distractorsMeaning": [
+        "정말 즐거운 시간이었어요",
+        "오늘 아침엔 일찍 일어났어요",
+        "노래 듣는 걸 좋아해요"
+      ],
+      "id": "ext-r-295"
+    },
+    {
+      "level": "advanced",
+      "jp": "そら が すごく きれい です",
+      "jpCompact": "そらがすごくきれいです",
+      "readingKo": "소라 가 스고쿠 키레이 데스",
+      "readingParts": [
+        {
+          "text": "소라",
+          "isParticleHa": false
+        },
+        {
+          "text": " ",
+          "isParticleHa": false
+        },
+        {
+          "text": "가",
+          "isParticleHa": false
+        },
+        {
+          "text": " ",
+          "isParticleHa": false
+        },
+        {
+          "text": "스고쿠",
+          "isParticleHa": false
+        },
+        {
+          "text": " ",
+          "isParticleHa": false
+        },
+        {
+          "text": "키레이",
+          "isParticleHa": false
+        },
+        {
+          "text": " ",
+          "isParticleHa": false
+        },
+        {
+          "text": "데스",
+          "isParticleHa": false
+        }
+      ],
+      "meaningKo": "하늘이 엄청 예쁘네요",
+      "toneTag": "존댓말",
+      "situationTag": "날씨/계절",
+      "nuanceNote": "맑은 날 하늘 올려다보며 건네는 한마디예요.",
+      "acceptedTranscripts": [
+        "そらがすごくきれいです",
+        "空がすごく綺麗です"
+      ],
+      "tokens": [
+        {
+          "jp": "そら",
+          "readingKo": "소라",
+          "meaningKo": "하늘",
+          "pos": "명사",
+          "particleNote": ""
+        },
+        {
+          "jp": "が",
+          "readingKo": "가",
+          "meaningKo": "~이/가",
+          "pos": "조사",
+          "particleNote": ""
+        },
+        {
+          "jp": "すごく",
+          "readingKo": "스고쿠",
+          "meaningKo": "엄청/진짜",
+          "pos": "표현",
+          "particleNote": ""
+        },
+        {
+          "jp": "きれい",
+          "readingKo": "키레이",
+          "meaningKo": "예쁘다/깨끗하다",
+          "pos": "형용사",
+          "particleNote": ""
+        },
+        {
+          "jp": "です",
+          "readingKo": "데스",
+          "meaningKo": "~입니다/~예요",
+          "pos": "표현",
+          "particleNote": ""
+        }
+      ],
+      "distractorsReading": [
+        "소라 가 즈고쿠 키레이 데스",
+        "소라 카 스고쿠 키레이 데스",
+        "소라 가 스코쿠 키레이 데스"
+      ],
+      "distractorsMeaning": [
+        "안경을 찾고 있어요",
+        "봉투는 괜찮아요",
+        "여기서 내릴게요"
+      ],
+      "id": "ext-r-296"
+    },
+    {
+      "level": "advanced",
+      "jp": "かぜ が つめたい です",
+      "jpCompact": "かぜがつめたいです",
+      "readingKo": "카제 가 츠메타이 데스",
+      "readingParts": [
+        {
+          "text": "카제",
+          "isParticleHa": false
+        },
+        {
+          "text": " ",
+          "isParticleHa": false
+        },
+        {
+          "text": "가",
+          "isParticleHa": false
+        },
+        {
+          "text": " ",
+          "isParticleHa": false
+        },
+        {
+          "text": "츠메타이",
+          "isParticleHa": false
+        },
+        {
+          "text": " ",
+          "isParticleHa": false
+        },
+        {
+          "text": "데스",
+          "isParticleHa": false
+        }
+      ],
+      "meaningKo": "바람이 차갑네요",
+      "toneTag": "존댓말",
+      "situationTag": "날씨/계절",
+      "nuanceNote": "가을·겨울 저녁에 자주 쓰는 날씨 표현이에요.",
+      "acceptedTranscripts": [
+        "かぜがつめたいです",
+        "風が冷たいです"
+      ],
+      "tokens": [
+        {
+          "jp": "かぜ",
+          "readingKo": "카제",
+          "meaningKo": "바람/감기",
+          "pos": "명사",
+          "particleNote": ""
+        },
+        {
+          "jp": "が",
+          "readingKo": "가",
+          "meaningKo": "~이/가",
+          "pos": "조사",
+          "particleNote": ""
+        },
+        {
+          "jp": "つめたい",
+          "readingKo": "츠메타이",
+          "meaningKo": "차갑다",
+          "pos": "형용사",
+          "particleNote": ""
+        },
+        {
+          "jp": "です",
+          "readingKo": "데스",
+          "meaningKo": "~입니다/~예요",
+          "pos": "표현",
+          "particleNote": ""
+        }
+      ],
+      "distractorsReading": [
+        "카제 가 츠메타이 데즈",
+        "카제 가 츠메다이 데스",
+        "가제 가 츠메타이 데스"
+      ],
+      "distractorsMeaning": [
+        "밤엔 조금 추워요",
+        "이거 하나 주세요",
+        "이제 곧 도착해요"
+      ],
+      "id": "ext-r-297"
+    },
+    {
+      "level": "advanced",
+      "jp": "よる は すこし さむい です",
+      "jpCompact": "よるはすこしさむいです",
+      "readingKo": "요루 와 스코시 사무이 데스",
+      "readingParts": [
+        {
+          "text": "요루",
+          "isParticleHa": false
+        },
+        {
+          "text": " ",
+          "isParticleHa": false
+        },
+        {
+          "text": "와",
+          "isParticleHa": true,
+          "label": "조사 は→와"
+        },
+        {
+          "text": " ",
+          "isParticleHa": false
+        },
+        {
+          "text": "스코시",
+          "isParticleHa": false
+        },
+        {
+          "text": " ",
+          "isParticleHa": false
+        },
+        {
+          "text": "사무이",
+          "isParticleHa": false
+        },
+        {
+          "text": " ",
+          "isParticleHa": false
+        },
+        {
+          "text": "데스",
+          "isParticleHa": false
+        }
+      ],
+      "meaningKo": "밤엔 조금 추워요",
+      "toneTag": "존댓말",
+      "situationTag": "날씨/계절",
+      "nuanceNote": "일교차 큰 날 겉옷 챙기라고 말할 때 좋아요.",
+      "acceptedTranscripts": [
+        "よるはすこしさむいです",
+        "夜は少し寒いです"
+      ],
+      "tokens": [
+        {
+          "jp": "よる",
+          "readingKo": "요루",
+          "meaningKo": "밤",
+          "pos": "명사",
+          "particleNote": ""
+        },
+        {
+          "jp": "は",
+          "readingKo": "와",
+          "meaningKo": "~은/는",
+          "pos": "조사",
+          "particleNote": "조사 は는 \"와\"로 발음"
+        },
+        {
+          "jp": "すこし",
+          "readingKo": "스코시",
+          "meaningKo": "조금/잠깐",
+          "pos": "표현",
+          "particleNote": ""
+        },
+        {
+          "jp": "さむい",
+          "readingKo": "사무이",
+          "meaningKo": "춥다",
+          "pos": "형용사",
+          "particleNote": ""
+        },
+        {
+          "jp": "です",
+          "readingKo": "데스",
+          "meaningKo": "~입니다/~예요",
+          "pos": "표현",
+          "particleNote": ""
+        }
+      ],
+      "distractorsReading": [
+        "요루 하 스코시 사무이 데스",
+        "요루 와 즈코시 사무이 데스",
+        "요루 와 스고시 사무이 데스"
+      ],
+      "distractorsMeaning": [
+        "먹고 갈게요",
+        "지금 외출해요",
+        "미안, 깜빡했어!"
+      ],
+      "id": "ext-r-298"
     },
   ];
 
